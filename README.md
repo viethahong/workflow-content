@@ -120,9 +120,12 @@ Quy ước đặt tên và các nguyên tắc khác: [AGENTS.md](AGENTS.md#khi-s
 
 ## Nhóm
 
-| Vai trò | Thành viên | Phụ trách |
+Nhóm trưởng **Hạ Hồng Việt**: bao quát và chịu trách nhiệm chung.
+
+| Team | Thành viên | Phụ trách |
 |---|---|---|
-| Dữ liệu | [bổ sung] | Bước 1 |
-| Chiến lược | [bổ sung] | Bước 2–4, duyệt thêm |
-| Content | [bổ sung] | Bước 5–7 |
-| Kiểm duyệt và đăng | [bổ sung] | Bước 8–9 |
+| Team 1 · Xây dựng quy trình | Lê Thị Thắm, Hà Thị Thanh Huệ, Nguyễn Huy Hoàng | 9 bước, 4 vai trò, câu lệnh, mẫu, skill, quy tắc chung |
+| Team 2 · Thử nghiệm và đối sánh | Hà Thị Diệu Linh, Chu Ngọc Quỳnh | Làm nội dung khi có và không có quy trình, đưa ra đối sánh |
+| Team 3 · Kiểm thử và đánh giá | Nguyễn Tiến Anh, Phùng Thị Bích Hải, Phạm Hạnh Quyên | Kiểm thử quy trình theo nhiều hướng, đánh giá ưu nhược, giới hạn, rủi ro |
+
+4 vai trò trong bảng "Vai trò" ở trên là vai trò khi áp dụng quy trình thật, khác với cách chia team làm bài tập.

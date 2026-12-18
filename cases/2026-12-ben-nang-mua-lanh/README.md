@@ -8,15 +8,16 @@
 |---|---|---|
 | 1 · Dữ liệu | Rà lại thư mục Drive ngày 18/12, lấy 7 SKU của chiến dịch | [data.md](data.md) |
 | 2–3 · Research, chiến lược | Chốt sẵn, không làm | Mục "Brief đã chốt" dưới đây |
-| 4 · Brief và lịch đăng | 17 ấn phẩm, mỗi ấn phẩm 1 phiếu | [content-calendar.csv](content-calendar.csv), [phieu/](tickets/) |
+| 4 · Brief và lịch đăng | 17 ấn phẩm, mỗi ấn phẩm 1 phiếu | [content-calendar.csv](content-calendar.csv), [tickets/](tickets/) |
 | 5 · Viết bài | Đợt 1: 6 ấn phẩm đầu (22/12 – 04/01) | Phần B trong phiếu BNML-01 → 06 |
 | 6 · Làm ảnh | Brief ảnh cho 4 bài Facebook đợt 1, chờ người làm ảnh chạy ChatGPT | Phần C trong phiếu |
 | 7 · Làm video | Kịch bản 2 video TikTok đợt 1 | Phần D trong phiếu BNML-02, 04 |
 | 8 · Kiểm duyệt | Rà mẫu 2 ấn phẩm bằng 8 tiêu chí | Phần E trong phiếu BNML-04, 06 |
 | 9 · Đăng, theo dõi | Bảng theo dõi đã có 17 dòng, số liệu bổ sung sau khi đăng | [tracking-sheet.csv](tracking-sheet.csv) |
+| Kết quả | 5 bài, 5 ảnh, 3 video animatic, rà 8 tiêu chí | [results/README.md](results/README.md) |
 | Báo cáo | Bổ sung sau | [report.md](report.md) |
 
-Mọi bài trong case đang ở trạng thái NHÁP. AI soạn, người phụ trách từng bước tự kiểm rồi mới chuyển CHỜ DUYỆT.
+Trạng thái từng ấn phẩm xem ở [tracking-sheet.csv](tracking-sheet.csv). Chưa ấn phẩm nào READY. AI soạn, người phụ trách từng bước tự kiểm rồi mới chuyển CHỜ DUYỆT.
 
 ## Brief đã chốt
 

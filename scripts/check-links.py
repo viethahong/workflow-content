@@ -4,9 +4,11 @@
     python3 scripts/check-links.py
 
 Báo link trỏ tới file hoặc thư mục không tồn tại, và tiêu đề (#anchor) không có trong file đích.
+Link tới file bị .gitignore chặn (ảnh, video để trên Drive) chỉ được đếm, không tính là lỗi.
 """
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 
@@ -28,7 +30,7 @@ def anchors(path):
 
 
 def main():
-    bad = []
+    bad, skipped = [], []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if not d.startswith(".")]
         for fn in filenames:
@@ -47,10 +49,14 @@ def main():
                 dest = os.path.normpath(os.path.join(dirpath, file_part)) if file_part else path
                 rel = os.path.relpath(path, ROOT)
                 if not os.path.exists(dest):
-                    bad.append(f"{rel}: không có {target}")
+                    ignored = subprocess.run(["git", "check-ignore", "-q", dest], cwd=ROOT).returncode == 0
+                    (skipped if ignored else bad).append(f"{rel}: {target}")
                 elif anchor and dest.endswith(".md") and slug(anchor) not in anchors(dest):
                     bad.append(f"{rel}: không có tiêu đề #{anchor} trong {file_part or fn}")
+    if skipped:
+        print(f"Bỏ qua {len(skipped)} link tới file được .gitignore chủ ý để ngoài repo (ảnh, video trên Drive).")
     if bad:
+        print("Link hỏng:")
         print("\n".join(bad))
         print(f"\n{len(bad)} link hỏng.")
         sys.exit(1)
