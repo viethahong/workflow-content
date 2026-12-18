@@ -39,14 +39,14 @@ Còn bạn, món gì giữ ấm bạn mỗi tối mùa đông?
 #teemoon #BenNangMuaLanh
 ```
 
-- Nguồn: Ngày Đông chí 22/12/2026 theo giờ Việt Nam [cần xác minh]. Không có thông số sản phẩm.
-- Trạng thái: NHÁP
+- Nguồn: Đông chí 2026 rơi vào sáng 22/12 giờ Việt Nam (đã kiểm). Không có thông số sản phẩm.
+- Trạng thái: CHỜ DUYỆT
 
 ## C. Ảnh (bước 6 · Người làm ảnh)
 
 - Hướng dẫn từ trưởng nhóm: T09 Quiet Ritual · 1080×1350 · 1 ảnh. Nền kem, ánh đèn vàng, cốc nước gừng, tất len, hộp P06 góc phải dưới (ảnh gốc). Headline trên, logo navy góc dưới trái.
-- Ảnh gốc, logo, câu lệnh, file xuất: người làm ảnh điền khi làm
-- Trạng thái: Chưa làm
+- Ảnh gốc, logo, câu lệnh, file xuất: xem ket_qua/KET_QUA.md và ket_qua/anh/
+- Trạng thái: CHỜ DUYỆT
 
 ## D. Video
 
