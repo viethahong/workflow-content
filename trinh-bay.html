@@ -127,6 +127,15 @@ kbd{font:600 13px ui-monospace,Menlo,monospace;border:1px solid var(--line);bord
 .lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .lv.hi{background:color-mix(in srgb,var(--n) 15%,transparent);color:var(--n)}
 .lv.md{background:color-mix(in srgb,var(--or) 15%,transparent);color:var(--orink)}
+.tm{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid currentColor;color:var(--mute);letter-spacing:0}
+.boss{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--or);border-radius:6px 18px 18px 6px;padding:16px 22px}
+.boss b{font-size:19px}
+.mem{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;padding:0;list-style:none}
+.mem li{font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--alt)}
+.team-c .lbl{font-size:13px;font-weight:700;color:var(--mute);margin-top:12px}
+.team-c p{margin:2px 0 0}
+.pend{border:2px dashed var(--line);border-radius:20px;padding:22px 26px;margin-top:24px;font-size:17px;color:var(--mute)}
+.pend ol{margin:10px 0 0;padding-left:22px;color:var(--ink)}
 .lead-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--or);color:#fff;margin-left:6px;vertical-align:2px}
 
 /* web vs repo */
@@ -212,7 +221,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     <p class="sub">Từ phân tích đề bài đến quy trình 9 bước, chạy thử trên chiến dịch “Bên nàng mùa lạnh”, và những gì nhóm rút ra về AI.</p>
     <div class="meta">
       <div><b>Nhóm trưởng</b>Hạ Hồng Việt</div>
-      <div><b>Thành viên</b>9 người</div>
+      <div><b>Thành viên</b>9 người · 3 team</div>
       <div><b>Thương hiệu thực nghiệm</b>Teemoon · Shopee Mall teemoon.vn</div>
       <div><b>Cập nhật</b>12/2026</div>
     </div>
@@ -225,7 +234,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
       <li><a href="#quy-trinh"><b>6</b>Quy trình</a></li>
       <li><a href="#thuc-nghiem"><b>7</b>Thực nghiệm, đối sánh</a></li>
       <li><a href="#bai-hoc"><b>8</b>Bài học, giới hạn, rủi ro</a></li>
-      <li><a href="#quan-diem"><b>9</b>Quan điểm</a></li>
+      <li><a href="#quan-diem"><b>9</b>Quan điểm (đang tổng hợp)</a></li>
     </ul>
     <p class="hint">Bấm <kbd>→</kbd> <kbd>←</kbd> hoặc <kbd>Space</kbd> để chuyển trang, hoặc cuộn như trang web thường.</p>
   </div>
@@ -320,7 +329,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 6 · DỮ LIỆU -->
 <section class="slide" id="du-lieu" aria-label="Dữ liệu">
   <div class="w">
-    <div class="k"><i>3</i>Dữ liệu</div>
+    <div class="k"><i>3</i>Dữ liệu<span class="tm">Team 1</span></div>
     <h2>Gom trên Drive, lọc về một nguồn chuẩn rồi mới cho AI đọc</h2>
     <div class="dl">
       <div class="c d">
@@ -352,29 +361,49 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <section class="slide" id="con-nguoi" aria-label="Con người">
   <div class="w">
     <div class="k"><i>4</i>Con người</div>
-    <h2>9 người, 4 vai trò, người làm khác người duyệt</h2>
+    <h2>9 người, 3 team: xây quy trình, thử nghiệm, kiểm thử</h2>
+    <p class="lead">Chia việc theo đúng thứ tự đề bài cần: đưa ra quy trình, thử nghiệm khi có và không có quy trình, kiểm thử theo nhiều hướng rồi đánh giá.</p>
+    <div class="boss"><span class="lead-tag" style="margin:0">Nhóm trưởng</span><b>Hạ Hồng Việt</b><span class="mute">Bao quát và chịu trách nhiệm chung: điều phối 3 team, chốt phạm vi, tổng hợp báo cáo cuối.</span></div>
+    <div class="g3">
+      <div class="c d team-c">
+        <h3>Team 1 · Xây dựng quy trình</h3>
+        <ul class="mem"><li>Lê Thị Thắm</li><li>Hà Thị Thanh Huệ</li><li>Nguyễn Huy Hoàng</li></ul>
+        <div class="lbl">Việc cụ thể</div><p>Dựng 9 bước và 4 vai trò, viết câu lệnh từng bước, mẫu bài, ảnh, video, skill và quy tắc chung.</p>
+        <div class="lbl">Kỹ năng cần</div><p>Hiểu nghiệp vụ làm nội dung, viết hướng dẫn rõ ràng, dùng AI để soạn và chuẩn hóa tài liệu.</p>
+        <div class="lbl">Đầu ra</div><p>Repo quy trình và website.</p>
+      </div>
+      <div class="c top team-c">
+        <h3>Team 2 · Thử nghiệm và đối sánh</h3>
+        <ul class="mem"><li>Hà Thị Diệu Linh</li><li>Chu Ngọc Quỳnh</li></ul>
+        <div class="lbl">Việc cụ thể</div><p>Làm nội dung khi có và khi không có quy trình, ghi lại khác biệt về chất lượng, lỗi, số lần phải sửa.</p>
+        <div class="lbl">Kỹ năng cần</div><p>Viết nội dung, quan sát và ghi chép có hệ thống.</p>
+        <div class="lbl">Đầu ra</div><p>Kết quả thử nghiệm và bảng đối sánh.</p>
+      </div>
+      <div class="c r team-c">
+        <h3>Team 3 · Kiểm thử và đánh giá</h3>
+        <ul class="mem"><li>Nguyễn Tiến Anh</li><li>Phùng Thị Bích Hải</li><li>Phạm Hạnh Quyên</li></ul>
+        <div class="lbl">Việc cụ thể</div><p>Chạy quy trình theo nhiều hướng khác nhau, tìm chỗ vướng, chỗ AI sai, chỗ quy trình còn thiếu.</p>
+        <div class="lbl">Kỹ năng cần</div><p>Tỉ mỉ, đặt được tình huống khó, đánh giá theo tiêu chí.</p>
+        <div class="lbl">Đầu ra</div><p>Đánh giá ưu, nhược điểm, giới hạn, rủi ro.</p>
+      </div>
+    </div>
     <div class="tbl"><table>
-      <thead><tr><th>Thành viên</th><th>Vai trò</th><th>Bước</th><th>Kỹ năng cần</th><th>Việc cụ thể</th><th>AI dùng</th></tr></thead>
+      <thead><tr><th>Khi áp dụng thật, quy trình cần</th><th>Bước</th><th>Kỹ năng cần</th><th>AI dùng</th></tr></thead>
       <tbody>
-        <tr><td>Hạ Hồng Việt<span class="lead-tag">Nhóm trưởng</span></td><td><span class="dot" style="background:var(--c)"></span>Chiến lược</td><td>2–4</td><td>Ra quyết định, viết brief, thiết kế quy trình</td><td>Chốt chiến lược, brief, lịch 17 ấn phẩm; chốt các điểm còn treo; dựng repo và website</td><td>Opus 5.5, Claude Code</td></tr>
-        <tr><td>Chu Ngọc Quỳnh</td><td><span class="dot" style="background:var(--c)"></span>Chiến lược</td><td>2–4</td><td>Research, tổng hợp insight</td><td>Research khách hàng, mùa vụ; viết 17 phiếu ấn phẩm</td><td>Opus 5.5</td></tr>
-        <tr><td>Phùng Thị Bích Hải</td><td><span class="dot" style="background:var(--d)"></span>Dữ liệu</td><td>1</td><td>Bảng tính, đối chiếu số, cẩn thận</td><td>Đối chiếu giá, quy cách, thông số giữa file, bao bì, Shopee; giữ bảng P01–P16</td><td>Haiku 5.5</td></tr>
-        <tr><td>Nguyễn Huy Hoàng</td><td><span class="dot" style="background:var(--d)"></span>Dữ liệu</td><td>1</td><td>Thu thập, xử lý dữ liệu</td><td>Tổng hợp 16 sản phẩm, 819 đánh giá Shopee; kiểm kê thư mục ảnh</td><td>Haiku 5.5</td></tr>
-        <tr><td>Hà Thị Diệu Linh</td><td><span class="dot" style="background:var(--n)"></span>Content · viết</td><td>5</td><td>Viết ngắn, tự nhiên, đúng giọng</td><td>Bài, caption, chữ trên ảnh theo mẫu B01–B12</td><td>Sonnet 5.5</td></tr>
-        <tr><td>Phạm Hạnh Quyên</td><td><span class="dot" style="background:var(--n)"></span>Content · ảnh</td><td>6</td><td>Bố cục, màu, công cụ thiết kế</td><td>Ảnh đơn theo format T01–T12, giữ đúng bao bì gốc</td><td>ChatGPT Astra 6.3</td></tr>
-        <tr><td>Hà Thị Thanh Huệ</td><td><span class="dot" style="background:var(--n)"></span>Content · ảnh</td><td>6</td><td>Bố cục, tách nền, thiết kế carousel</td><td>Carousel, tách nền ảnh sản phẩm, gắn nhãn nội dung AI</td><td>ChatGPT Astra 6.3</td></tr>
-        <tr><td>Nguyễn Tiến Anh</td><td><span class="dot" style="background:var(--n)"></span>Content · video</td><td>7</td><td>Quay dựng bằng điện thoại</td><td>Kịch bản theo V01–V10, animatic, quay cảnh thật</td><td>Opus 5.5</td></tr>
-        <tr><td>Lê Thị Thắm</td><td><span class="dot" style="background:var(--r)"></span>Duyệt &amp; đăng</td><td>8–9</td><td>Tỉ mỉ, chắc chính tả, nắm luật nền tảng</td><td>Rà 8 tiêu chí, ghi READY, đăng đúng lịch, cập nhật bảng theo dõi</td><td>Haiku 5.5</td></tr>
+        <tr><td><span class="dot" style="background:var(--d)"></span>Chuyên viên dữ liệu</td><td>1</td><td>Bảng tính, đối chiếu số, cẩn thận</td><td>Claude Haiku 5.5</td></tr>
+        <tr><td><span class="dot" style="background:var(--c)"></span>Trưởng nhóm nội dung</td><td>2–4</td><td>Research, ra quyết định, viết brief</td><td>Claude Opus 5.5</td></tr>
+        <tr><td><span class="dot" style="background:var(--n)"></span>Chuyên viên content</td><td>5–7</td><td>Viết ngắn, tự nhiên; bố cục, màu; quay dựng bằng điện thoại</td><td>Sonnet 5.5 · ChatGPT Astra 6.3 · Opus 5.5</td></tr>
+        <tr><td><span class="dot" style="background:var(--r)"></span>Chuyên viên kiểm duyệt</td><td>8–9</td><td>Tỉ mỉ, chắc chính tả, nắm luật nền tảng</td><td>Claude Haiku 5.5</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Đo vai trò bằng kết quả: 0 lỗi giá trên bài đăng (dữ liệu) · từ 70% ấn phẩm duyệt ngay vòng 1 (viết) · 0 lỗi bao bì, logo (ảnh) · duyệt trong 1 ngày làm việc (kiểm duyệt).</p>
+    <p class="note">Người làm và người duyệt luôn là hai người khác nhau.</p>
   </div>
 </section>
 
 <!-- 8 · CÔNG CỤ -->
 <section class="slide" id="cong-cu" aria-label="Công cụ">
   <div class="w">
-    <div class="k"><i>5</i>Công cụ và phiên bản</div>
+    <div class="k"><i>5</i>Công cụ và phiên bản<span class="tm">Team 1</span></div>
     <h2>Mỗi việc một công cụ, mỗi vai trò một Project AI riêng</h2>
     <div class="tbl"><table>
       <thead><tr><th>Công cụ · phiên bản</th><th>Dùng ở</th><th>Vì sao chọn</th></tr></thead>
@@ -395,7 +424,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 9 · QUY TRÌNH -->
 <section class="slide" id="quy-trinh" aria-label="Quy trình và câu lệnh">
   <div class="w">
-    <div class="k"><i>6</i>Quy trình và bộ câu lệnh</div>
+    <div class="k"><i>6</i>Quy trình và bộ câu lệnh<span class="tm">Team 1</span></div>
     <h2>9 bước, mỗi bước cùng một khuôn</h2>
     <div class="g4" style="margin-top:22px">
       <div class="c"><div class="num">9</div>bước, từ dữ liệu đến bài đăng</div>
@@ -423,7 +452,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 10 · WEB + REPO -->
 <section class="slide" id="web-repo" aria-label="Vì sao website và repo GitHub">
   <div class="w">
-    <div class="k"><i>6</i>Cách trình bày quy trình</div>
+    <div class="k"><i>6</i>Cách trình bày quy trình<span class="tm">Team 1</span></div>
     <h2>Website để xem, repo GitHub để làm</h2>
     <div class="g2 vs">
       <div class="c top">
@@ -457,7 +486,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 11 · THỰC NGHIỆM -->
 <section class="slide" id="thuc-nghiem" aria-label="Thực nghiệm">
   <div class="w">
-    <div class="k"><i>7</i>Thực nghiệm</div>
+    <div class="k"><i>7</i>Thực nghiệm<span class="tm">Team 2</span></div>
     <h2>Chạy quy trình trên chiến dịch “Bên nàng mùa lạnh”</h2>
     <p class="lead">22/12/2026 – 31/01/2027 · 17 ấn phẩm: 10 bài Facebook, 7 video TikTok · link mua về Shopee Mall.</p>
     <div class="g4">
@@ -472,14 +501,14 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
       <figure><img src="ket-qua/BNML-12_T06.jpg" alt="Ảnh BNML-12: Hộp quà yêu thương" loading="lazy" width="1080" height="1350"><figcaption>BNML-12 · Hộp quà</figcaption></figure>
       <figure><img src="ket-qua/BNML-04_V04_poster.jpg" alt="Khung hình video BNML-04: Dán ở đâu mới đúng" loading="lazy" width="720" height="1280"><figcaption>BNML-04 · Video đúng và sai</figcaption></figure>
     </div>
-    <p class="note">Tình trạng ngày 18/12/2026, trước ngày chiến dịch bắt đầu: chưa đăng bài nào, nên phần đo lường (view, tương tác) chưa có số. <a href="./#ket-qua">Xem đủ bài, ảnh, video và bảng rà duyệt</a>.</p>
+    <p class="note">Trọng tâm của thực nghiệm là quy trình chạy được và đầu ra đạt tiêu chí; số đo sau khi đăng không phải mục tiêu của giai đoạn này. Tình trạng ngày 18/12/2026. <a href="./#ket-qua">Xem đủ bài, ảnh, video và bảng rà duyệt</a>.</p>
   </div>
 </section>
 
 <!-- 12 · ĐỐI SÁNH -->
 <section class="slide" id="doi-sanh" aria-label="Đối sánh">
   <div class="w">
-    <div class="k"><i>7</i>Đối sánh</div>
+    <div class="k"><i>7</i>Đối sánh<span class="tm">Team 2</span></div>
     <h2>Trước và sau khi có quy trình</h2>
     <div class="cmp">
       <div class="hdr"><span class="hd">Trước</span><span></span><span class="hd">Sau</span><span class="hd">Nhóm nhận ra</span></div>
@@ -494,14 +523,13 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 13 · BÀI HỌC -->
 <section class="slide" id="bai-hoc" aria-label="Rút kinh nghiệm">
   <div class="w">
-    <div class="k"><i>8</i>Rút kinh nghiệm cho project sau</div>
-    <h2>Sáu điều sẽ làm khác ngay từ đầu</h2>
+    <div class="k"><i>8</i>Rút kinh nghiệm cho project sau<span class="tm">Team 3</span></div>
+    <h2>Năm điều sẽ làm khác ngay từ đầu</h2>
     <ol class="lessons">
       <li><b>Chốt dữ liệu và claim trước khi viết</b>Mọi thông số phải có trạng thái duyệt trước ngày sản xuất. Lần này nhiều bài phải treo vì claim còn CHỜ DUYỆT.</li>
       <li><b>Xin bộ ảnh sản phẩm chụp thật, nền trong</b>Phần lớn ảnh trong kho đã in chữ, icon cũ. Thiếu ảnh sạch là nút thắt lớn nhất của bước làm ảnh.</li>
       <li><b>Thống nhất mã mẫu trước khi nhận mẫu mới</b>Mẫu bài T01–T10 trùng mã với format ảnh T01–T12, phải đổi thành B01–B12.</li>
       <li><b>Chạy thử một ấn phẩm qua đủ 9 bước</b>Trước khi vào chiến dịch, để lộ chỗ vướng khi còn sửa rẻ.</li>
-      <li><b>Đo thời gian từng bước từ ấn phẩm đầu tiên</b>Lần này chưa đo, nên chưa nói được AI tiết kiệm bao nhiêu thời gian.</li>
       <li><b>Sửa ở file gốc, rồi đóng gói lại</b>Quy tắc chung, câu lệnh, skill chỉ sửa một nơi trong repo; không sửa riêng trong từng Project.</li>
     </ol>
   </div>
@@ -510,7 +538,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 14 · ƯU NHƯỢC -->
 <section class="slide" id="uu-nhuoc" aria-label="Ưu điểm, nhược điểm">
   <div class="w">
-    <div class="k"><i>8</i>Đánh giá</div>
+    <div class="k"><i>8</i>Đánh giá<span class="tm">Team 3</span></div>
     <h2>Làm tốt gì, ưu điểm và nhược điểm</h2>
     <div class="g3 pc">
       <div class="c r">
@@ -538,7 +566,6 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
           <li>Thiết lập ban đầu tốn công: 6 Project, kit, 34 mẫu.</li>
           <li>Đầu ra chỉ tốt bằng dữ liệu đầu vào.</li>
           <li>Ảnh và video có sản phẩm vẫn phải làm tay.</li>
-          <li>Chưa có số đo hiệu quả vì chưa đăng.</li>
           <li>Nhiều công cụ: tốn phí thuê bao, cần người biết GitHub.</li>
         </ul>
       </div>
@@ -549,7 +576,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 15 · GIỚI HẠN, RỦI RO -->
 <section class="slide" id="gioi-han" aria-label="Giới hạn và rủi ro">
   <div class="w">
-    <div class="k"><i>8</i>Giới hạn và rủi ro</div>
+    <div class="k"><i>8</i>Giới hạn và rủi ro<span class="tm">Team 3</span></div>
     <h2>Chỗ AI chưa làm được, và chỗ có thể gây hại</h2>
     <div class="g2">
       <div class="c d">
@@ -585,23 +612,13 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 16 · QUAN ĐIỂM, XU HƯỚNG -->
 <section class="slide" id="quan-diem" aria-label="Quan điểm và xu hướng">
   <div class="w">
-    <div class="k"><i>9</i>Quan điểm và xu hướng</div>
+    <div class="k"><i>9</i>Quan điểm và xu hướng <span class="tm">Đang tổng hợp</span></div>
     <h2>Nhóm nghĩ gì về AI trong sản xuất nội dung</h2>
-    <div class="g3">
-      <div class="c top"><p class="view" style="margin:0">AI làm nháp, người chịu trách nhiệm.</p><p>Giá trị lớn nhất nhóm thấy không nằm ở tốc độ viết, mà ở chỗ AI buộc cả nhóm chuẩn hóa dữ liệu và quy tắc.</p></div>
-      <div class="c top"><p class="view" style="margin:0">Quy trình quan trọng hơn câu lệnh.</p><p>Câu lệnh hay mà dữ liệu sai thì chỉ ra bài sai nhanh hơn. Đầu tư vào tầng dữ liệu và tầng duyệt trước.</p></div>
-      <div class="c top"><p class="view" style="margin:0">Chữ đi trước, hình theo sau.</p><p>AI viết đã dùng được hằng ngày. Ảnh, video có sản phẩm thật vẫn cần người làm và quay thật.</p></div>
-    </div>
-    <div class="c" style="margin-top:16px">
-      <h3>Xu hướng nhóm dự đoán cho việc làm nội dung, 1–3 năm tới</h3>
-      <ul class="trend">
-        <li>AI đọc thẳng kho dữ liệu của doanh nghiệp (Drive, sàn thương mại điện tử) thay cho việc chép dán.</li>
-        <li>Bộ nhận diện, quy tắc, skill trở thành tài sản thương hiệu: thương hiệu “đóng gói” giọng nói của mình cho AI.</li>
-        <li>AI rà duyệt lớp đầu (từ cấm, số liệu, kích thước) thành mặc định; người giữ lớp duyệt cuối.</li>
-        <li>Video AI giữ đúng sản phẩm thật sẽ khá lên, nhưng cảnh cần lòng tin vẫn quay thật.</li>
-        <li>Quy định về nhãn nội dung AI và quảng cáo sức khỏe chặt hơn.</li>
-        <li>Người làm content chuyển dần sang biên tập, kiểm chứng và đạo diễn.</li>
-      </ul>
+    <div class="pend">Phần này nhóm sẽ họp và tổng hợp sau khi có đủ kết quả đối sánh của Team 2 và đánh giá của Team 3. Hai nội dung sẽ trình bày:
+      <ol>
+        <li>Suy nghĩ và nhận định của nhóm khi đưa AI vào quy trình sản xuất nội dung.</li>
+        <li>Phán đoán về xu hướng ứng dụng AI trong những việc nhóm đang thực nghiệm.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -614,7 +631,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     <div class="answers">
       <div><b>AI làm được việc này không?</b><span>Có với chữ. Được một phần với ảnh và video: AI làm nền, cảnh phụ; sản phẩm vẫn cần ảnh gốc và quay thật.</span></div>
       <div><b>Người khác làm lại được không?</b><span>Được. Dữ liệu, vai trò, công cụ, câu lệnh, mẫu và skill đều nằm trong repo; website là bản xem nhanh.</span></div>
-      <div><b>Nên dùng AI tới đâu?</b><span>AI làm nháp, đối chiếu, rà lớp đầu. Người giữ dữ liệu chuẩn, claim, hình ảnh sản phẩm và quyết định đăng.</span></div>
+      <div><b>Nên dùng AI tới đâu?</b><span>Từ đối sánh và kiểm thử: AI làm nháp, đối chiếu, rà lớp đầu; người giữ dữ liệu chuẩn, claim, hình ảnh sản phẩm và quyết định đăng. Quan điểm đầy đủ: nhóm đang tổng hợp.</span></div>
     </div>
     <div class="links">
       <a class="btn" href="./">Xem quy trình đầy đủ</a>
