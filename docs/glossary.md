@@ -9,8 +9,11 @@ Một chỗ duy nhất định nghĩa mọi mã dùng trong repo. Người và A
 | **B** | Bài viết (chữ) | B01–B12 | [templates/copy.md](../templates/copy.md) |
 | **T** | Ảnh | T01–T12 | [templates/image.md](../templates/image.md) |
 | **V** | Video | V01–V10 | [templates/video.md](../templates/video.md) |
+| **D** | Kiểu dựng video bằng AI | D01–D09 | [templates/video-production.md](../templates/video-production.md) |
 
-Ghép mã theo [templates/combos.md](../templates/combos.md). Cách ghi: `B04 + T09`, `B11 + V01`.
+Ghép mã theo [templates/combos.md](../templates/combos.md). Cách ghi: `B04 + T09`, `B11 + V01`, `B11 + V10 + D01`.
+
+Mã **D01–D09** là cách làm ra video, ghi ở trường `kieu_dung` của phiếu. Đừng nhầm với **phần D** của phiếu (phần video): kiểu dựng được điền trong phần D.
 
 ### Mã cũ → mã mới
 
@@ -31,6 +34,9 @@ Ghép mã theo [templates/combos.md](../templates/combos.md). Cách ghi: `B04 + 
 | FB, IG, TT, SP, WEB | Kênh: Facebook, Instagram, TikTok, Shopee, website | |
 | Bước 1–9 | Bước trong quy trình, xem [README](../README.md#sơ-đồ). Thư mục `workflow/` đánh số theo bước đầu tiên: `06-image` là bước 6, `08-review-publish` là bước 8–9 | |
 | Phần A–F | Phần của [phiếu ấn phẩm](../templates/forms/content-ticket.md): A brief, B chữ, C ảnh, D video, E duyệt, F đăng | |
+| Tầng 1, 2, 3 | Ai làm phần nào khi dựng video bằng AI: Project AI lên kế hoạch, agent có máy thực thi, người quay và duyệt. Xem [video-production.md](../templates/video-production.md#ai-làm-phần-nào) | |
+| Spec dựng | Tờ YAML bàn giao từ tầng 1 sang tầng 2: [forms/production-spec.md](../templates/forms/production-spec.md) | `20261224_TT_P01_BNML-02_spec.yaml` |
+| Khối đồ hoạ | Thành phần đồ hoạ dùng lại khi dựng: `MapRoute`, `ProcessSteps`, `KeyStat`… Xem [video-production.md](../templates/video-production.md#khối-đồ-hoạ-dùng-chung) | |
 | Câu lệnh 6.1, 7.2… | Số bước + số thứ tự câu lệnh trong `workflow/*/prompts.md` | 6.1 = bước 6, câu lệnh 1 |
 
 ## Trạng thái ấn phẩm
@@ -46,6 +52,7 @@ Nhãn trong nội dung:
 | `GIẢ ĐỊNH – CHỜ DUYỆT` | Giá, ưu đãi giả định đặt trên ảnh |
 | `CONCEPT` | Ảnh thử phong cách, không phải bản nháp để duyệt |
 | `CHƯA THIẾT KẾ` | AI chỉ trả bố cục và câu lệnh, chưa xuất ảnh |
+| `BẢN NHÁP — CHƯA DUYỆT` | Nhãn góc trên video dựng bằng AI (D01–D09) khi chưa READY |
 
 ## Thư mục Drive
 

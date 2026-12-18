@@ -24,4 +24,22 @@ Cách ghi trong phiếu và lịch đăng: `B04 + T09`, `B11 + V01`.
 
 Mọi video V01–V10 dùng template bài **B11** cho caption. Ba video lấy ý từ template bài khác: V04 lấy đáp án theo B03, V07 theo B08, V09 theo B09. Sản phẩm hợp với từng video: bảng chọn nhanh trong [video.md](video.md).
 
-Chi tiết từng mã: [copy.md](copy.md) · [image.md](image.md) · [video.md](video.md). Mã cũ (TB1–TB6, TV1–TV5, T01–T10 của bộ bài trên Drive) đổi theo [docs/glossary.md](../docs/glossary.md).
+## Video ↔ kiểu dựng
+
+Ấn phẩm video có thể thêm một mã **D** khi AI dựng video ([video-production.md](video-production.md)). Không có mã D nghĩa là người làm tự quay và dựng như cũ. Cách ghi: `B11 + V10 + D01`.
+
+| Video | Kiểu dựng nên dùng | Thay thế | Ghi chú |
+|---|---|---|---|
+| V01 POV một khoảnh khắc | D01 | D07 (bản teaser) | |
+| V02 ASMR mở gói | (tự dựng) | D07 | ASMR cần tiếng thật, không chèn đồ hoạ |
+| V03 2–3 món cho một hoàn cảnh | D01 | D02 | Dùng `ProductPop` cho từng món |
+| V04 Đúng và sai | D06 | D03 | Cách sai bằng `CompareSplit`, không quay cảnh sai |
+| V05 Routine buổi tối | D01 | D05 | Dùng `ProcessSteps` cho các bước |
+| V06 Giải đáp nỗi lo tế nhị | D03 | D01 | Hoạt hình giúp nói chuyện tế nhị kín đáo hơn |
+| V07 Gói quà, viết thiệp | D01 | D07 | |
+| V08 Thử thật sản phẩm | D01 | D06, D08 | Cảnh thử phải là footage thật |
+| V09 Tiểu phẩm 2 người | D01 | D05 (sitcom hoạt hình) | |
+| V10 Trả lời bình luận | D01 | D03, D06 | Câu khách hỏi giữ nguyên văn, đã ẩn tên |
+| (phim sự kiện, đối tác) | D09 | D08 | Không theo V |
+
+Chi tiết từng mã: [copy.md](copy.md) · [image.md](image.md) · [video.md](video.md) · [video-production.md](video-production.md). Mã cũ (TB1–TB6, TV1–TV5, T01–T10 của bộ bài trên Drive) đổi theo [docs/glossary.md](../docs/glossary.md).

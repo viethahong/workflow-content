@@ -39,7 +39,7 @@ Tôi chọn phương án [X], chỉnh thêm: [...]. Viết bản chiến lược
 Đây là chiến lược đã chốt: [dán]. Triển khai cho [tên chiến dịch, thời gian].
 
 1. Campaign brief theo campaign-brief.md.
-2. Lịch ấn phẩm theo cột của content-calendar.csv. Mã ấn phẩm dạng [VIẾT TẮT CHIẾN DỊCH]-01. Mỗi ấn phẩm có mã template (B01–B12, T01–T12, V01–V10, ghép theo combos.md). Hạn nộp duyệt sớm hơn ngày đăng ít nhất 2 ngày. Mỗi người tối đa [3 bài / 2 bộ ảnh / 1 video] mỗi ngày.
+2. Lịch ấn phẩm theo cột của content-calendar.csv. Mã ấn phẩm dạng [VIẾT TẮT CHIẾN DỊCH]-01. Mỗi ấn phẩm có mã template (B01–B12, T01–T12, V01–V10, thêm D01–D09 nếu AI dựng video, ghép theo combos.md). Hạn nộp duyệt sớm hơn ngày đăng ít nhất 2 ngày. Mỗi người tối đa [3 bài / 2 bộ ảnh / 1 video] mỗi ngày.
 3. Cuối bảng, đếm số ấn phẩm theo định dạng và theo người.
 ```
 

@@ -7,6 +7,8 @@
 
 AI viết kịch bản, danh sách cảnh, phụ đề và caption. Người làm quay bằng sản phẩm thật và dựng. Không dùng AI tạo cảnh có sản phẩm, vì bao bì và cách dán phải đúng như thật.
 
+Nếu phiếu có mã kiểu dựng **D01–D09**, AI dựng luôn video theo [templates/video-production.md](../../templates/video-production.md). Xem mục "Khi AI dựng video" bên dưới.
+
 ## Cài đặt một lần
 
 1. Tạo Project tên **Teemoon · Video** (Claude hoặc ChatGPT), model theo [docs/models.md](../../docs/models.md).
@@ -44,9 +46,30 @@ File gốc của Instructions là [instruction.md](instruction.md). Sửa ở đ
 ### Khi bị trả lại
 Sửa đúng các dòng "bắt buộc sửa". Nếu phải quay lại cảnh, chỉ quay cảnh đó. Tăng số phiên bản.
 
+## Khi AI dựng video (phiếu có mã D01–D09)
+
+Việc chia cho 3 tầng ([video-production.md](../../templates/video-production.md#ai-làm-phần-nào)):
+
+1. **Tầng 1 · Project "Teemoon · Video"**
+   - Chạy câu lệnh 7.1 để có kịch bản. Bỏ qua bước này với D06, D07, D08 nếu kịch bản đã nằm trong spec.
+   - Chạy câu lệnh 7.8 để kiểm kiểu dựng đã hợp chưa.
+   - Chạy câu lệnh 7.9 để Project viết **spec dựng** ([production-spec.md](../../templates/forms/production-spec.md)).
+2. **Người làm video:** quay các cảnh spec yêu cầu (nếu có). Gom file nguồn vào một thư mục cùng spec.
+3. **Tầng 2 · Agent có máy** (cài skill [video-production](../../skills/video-production/SKILL.md)): dán câu lệnh 7.10. Agent dựng, tự kiểm, nộp bản nháp có nhãn và ghi các chỗ cần người kiểm vào spec.
+4. **Người làm video:**
+   - Xem từng chỗ trong `can_nguoi_kiem`, nghe lại mọi điểm ghép giọng.
+   - Chỉnh tay trên CapCut nếu cần.
+   - Đi hết [checklist.md](checklist.md), phần "Nếu AI dựng".
+   - Nộp như bước 8 ở trên.
+5. **Bị trả lại:** chạy câu lệnh 7.11. Agent chỉ sửa những dòng bị nêu, tăng `phien_ban`.
+
+Agent cần máy có ffmpeg, Python, Node.js. Danh sách công cụ nằm trong skill. Một spec dùng được cho Claude Code hay Codex CLI như nhau.
+
 ## Lỗi hay gặp
 - 3 giây đầu là logo hoặc lời chào. Mở bằng câu hỏi hoặc tình huống.
 - Dùng lại video cũ trên YouTube có cảnh dán miếng nhiệt lên da.
 - Lời nói dài, đọc như văn viết. Câu nói dưới 12 chữ.
 - Quay cảnh nhăn nhó vì đau.
 - Nhạc có bản quyền không dùng được trên kênh doanh nghiệp. Dùng thư viện nhạc thương mại của nền tảng.
+- Giao agent một câu "dựng video này cho đẹp" mà không có spec: agent sẽ tự đoán màu, chữ, nhịp. Luôn có spec trước.
+- Agent dựng lại bao bì bằng 3D hoặc AI cho đẹp hơn: trả lại, bao bì chỉ là footage hoặc ảnh gốc.

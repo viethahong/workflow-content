@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quy trình nội dung Teemoon</title>
-<meta name="claude:search" content="Trang web giới thiệu quy trình làm nội dung 9 bước của nhóm Teemoon, chia cho 4 vai trò: dữ liệu, chiến lược, content, kiểm duyệt và đăng bài. Có sơ đồ 4 làn, thẻ từng bước ghi đầu vào, người làm, AI làm, đầu ra, điều kiện hoàn thành và câu lệnh sao chép được; phần kết quả chạy thử chiến dịch Tết Dương lịch 2027; phụ lục 34 template (12 template bài, 12 template ảnh, 10 template video) và 3 skill và 8 tiêu chí kiểm tra. Bài tập dự án môn Phương tiện truyền thông và Công nghệ số. Còn gọi là SOP nội dung, content workflow, playbook.">
+<meta name="claude:search" content="Trang web giới thiệu quy trình làm nội dung 9 bước của nhóm Teemoon, chia cho 4 vai trò: dữ liệu, chiến lược, content, kiểm duyệt và đăng bài. Có sơ đồ 4 làn, thẻ từng bước ghi đầu vào, người làm, AI làm, đầu ra, điều kiện hoàn thành và câu lệnh sao chép được; phần kết quả chạy thử chiến dịch Tết Dương lịch 2027; phụ lục 43 template (12 template bài, 12 template ảnh, 10 template video, 9 kiểu dựng video bằng AI) và 4 skill và 8 tiêu chí kiểm tra. Bài tập dự án môn Phương tiện truyền thông và Công nghệ số. Còn gọi là SOP nội dung, content workflow, playbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -370,7 +370,7 @@ table.ra th small,table.ra td small{font-weight:500;color:var(--mute)}
   <div class="always">
     <div><b>9 bước</b><span>từ dữ liệu đến bài đăng</span></div>
     <div><b>4 vai trò</b><span>mỗi vai trò dùng công cụ AI riêng</span></div>
-    <div><b>34 template</b><span>12 template bài, 12 template ảnh, 10 template video · 3 skill</span></div>
+    <div><b>43 template</b><span>12 template bài, 12 template ảnh, 10 template video, 9 kiểu dựng video · 4 skill</span></div>
   </div>
 </header>
 
@@ -810,7 +810,7 @@ Sau khi đăng, đây là các bình luận (đã bỏ tên người viết): [d
     <p class="lead mute">Tra cứu khi làm bước 5 đến 8.</p>
 
     <div class="apx">
-      <h3>A. 34 template <small>dùng ở bước 5, 6, 7</small></h3>
+      <h3>A. 43 template <small>dùng ở bước 5, 6, 7</small></h3>
 
       <div class="gal" data-g id="tpl-bai">
         <div class="head"><h4>12 template bài B01–B12</h4><button class="nb" data-dir="-1" aria-label="Trước">‹</button><button class="nb" data-dir="1" aria-label="Sau">›</button></div>
@@ -874,7 +874,24 @@ Sau khi đăng, đây là các bình luận (đã bỏ tên người viết): [d
         </div>
       </div>
 
-      <p class="note" id="skills">Bài B01–B10 và video V01–V10 lấy từ hai bộ mẫu trên Drive (18/12/2026), đã sửa câu chữ trái quy tắc, gắn [CHỜ DUYỆT] cho số liệu chưa duyệt. Câu lệnh ảnh và video AI chỉ tạo nền, cảnh phụ: không chữ, không logo, không bao bì, không miếng dán trên da. Đi kèm 3 skill trong thư mục <code class="f">skills/</code>: <code class="f">teemoon-copy</code>, <code class="f">teemoon-image</code>, <code class="f">teemoon-video</code> (bản cài đặt ở <code class="f">dist/skills/</code>).</p>
+
+      <div class="gal" data-g id="tpl-dung">
+        <div class="head"><h4>9 kiểu dựng video bằng AI D01–D09</h4><button class="nb" data-dir="-1" aria-label="Trước">‹</button><button class="nb" data-dir="1" aria-label="Sau">›</button></div>
+        <div class="track" tabindex="0">
+          <div class="tc"><span class="code">D01</span><h5>Dựng creator cho video nói</h5><span class="meta">9:16 · cần quay</span><p>Lọc giọng người nhắc, 3 phương án Hook, jump-cut, chữ sau người, B-roll đồ hoạ theo chủ đề.</p></div>
+          <div class="tc"><span class="code">D02</span><h5>Ghép lại từ kho video đã đăng</h5><span class="meta">9:16 · không cần quay</span><p>Tìm câu theo chủ đề, tách giọng khỏi nhạc, kiểm ai đang nói, giữ nguyên lời.</p></div>
+          <div class="tc"><span class="code">D03</span><h5>Hoạt hình nét vẽ cả video</h5><span class="meta">9:16 · giữ thời lượng gốc</span><p>Giấy kem, nét mực rung. Người nói trong ô tròn bám mặt. Mỗi ý một hình.</p></div>
+          <div class="tc"><span class="code">D04</span><h5>Chèn đoạn hoạt hình nét vẽ</h5><span class="meta">3–6 giây mỗi đoạn</span><p>Chèn vào chỗ chỉ thấy mặt người mà lời đang nói về khái niệm.</p></div>
+          <div class="tc"><span class="code">D05</span><h5>Đổi phong cách hình</h5><span class="meta">9:16 · giữ thời lượng gốc</span><p>Bút sáp, pixel, rối bóng, gạch đồ chơi, risograph, blueprint.</p></div>
+          <div class="tc"><span class="code">D06</span><h5>Motion graphic có giọng đọc</h5><span class="meta">9:16 và 1:1 · 30–60 giây</span><p>Mọi chữ trong một file nội dung. Nhãn bản nháp. Checklist duyệt từng claim.</p></div>
+          <div class="tc"><span class="code">D07</span><h5>Teaser 15 giây theo phách</h5><span class="meta">15 giây · không cần quay</span><p>Hỏi → bối cảnh → khoảnh khắc → kêu gọi. Mỗi phách một sự kiện hình.</p></div>
+          <div class="tc"><span class="code">D08</span><h5>Mô hình 3D không gian</h5><span class="meta">9:16 hoặc 16:9</span><p>Nhà xưởng, cửa hàng dựng theo mặt bằng thật. Kèm bản sạch không chữ.</p></div>
+          <div class="tc"><span class="code">D09</span><h5>Phim ngang giới thiệu doanh nghiệp</h5><span class="meta">16:9 · 1–3 phút</span><p>Đổi giọng đọc thì hình tự khớp lại. Bản đồ có Hoàng Sa, Trường Sa.</p></div>
+        </div>
+      </div>
+      <p class="note">V cho biết quay gì, D cho biết AI làm ra video thế nào. Ghi cùng nhau, ví dụ <code class="f">B11 + V10 + D01</code>. Project AI viết spec dựng, agent có máy (Claude Code, Codex CLI) đọc spec và dựng. Chi tiết: <code class="f">templates/video-production.md</code>.</p>
+
+      <p class="note" id="skills">Bài B01–B10 và video V01–V10 lấy từ hai bộ mẫu trên Drive (18/12/2026), đã sửa câu chữ trái quy tắc, gắn [CHỜ DUYỆT] cho số liệu chưa duyệt. Câu lệnh ảnh và video AI chỉ tạo nền, cảnh phụ: không chữ, không logo, không bao bì, không miếng dán trên da. Đi kèm 4 skill trong thư mục <code class="f">skills/</code>: <code class="f">teemoon-copy</code>, <code class="f">teemoon-image</code>, <code class="f">teemoon-video</code>, <code class="f">video-production</code> (bản cài đặt ở <code class="f">dist/skills/</code>).</p>
     </div>
 
     <div class="apx" id="tieu-chi">

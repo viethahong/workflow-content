@@ -8,6 +8,8 @@ Bộ này lấy từ thư mục Drive "Teemoon_10 Template Video" (tạo 18/12/2
 - Số liệu chưa duyệt gắn `[CHỜ DUYỆT]`.
 - Không quay cảnh ôm bụng đau quá mức.
 
+Muốn AI dựng video thay vì chỉ viết kịch bản (dựng footage, hoạt hình hoá, motion graphic, phim ngang), ghép thêm một kiểu dựng D01–D09 trong [video-production.md](video-production.md).
+
 Mã cũ (TV1–TV5) đổi theo [docs/glossary.md](../docs/glossary.md). Mọi video dùng template bài B11 cho caption ([combos.md](combos.md)).
 
 ## Bảng chọn nhanh

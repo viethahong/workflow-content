@@ -17,10 +17,11 @@ Bộ quy trình làm nội dung mạng xã hội có ứng dụng AI cho thươn
 | `docs/setup.md` | Việc làm một lần: phân vai, tạo Project, Drive | ✅ |
 | `workflow/NN-<bước>/` | `01-data`, `02-strategy` (bước 2–4), `05-copy`, `06-image`, `07-video`, `08-review-publish` (bước 8–9). Mỗi thư mục 4 file cùng tên: `README.md` (cho người), `instruction.md` (dán vào Project), `prompts.md` (câu lệnh), `checklist.md` | ✅ |
 | `templates/copy.md` · `image.md` · `video.md` | Template B01–B12 · T01–T12 · V01–V10, cùng một khuôn | ✅ |
+| `templates/video-production.md` | 9 kiểu dựng D01–D09, 3 tầng thực thi, khối đồ hoạ, phong cách. Trung lập với thương hiệu | ✅ |
 | `templates/combos.md` | Bảng ghép B ↔ T ↔ V | ✅ |
 | `templates/forms/` | Mẫu đầu ra: phiếu ấn phẩm, brief, lịch đăng, bảng theo dõi… | ✅ |
 | `brand/` | Nhận diện, logo PNG, bảng sản phẩm, danh mục ảnh gốc | ✅ Nguồn về sản phẩm và nhận diện |
-| `skills/<tên>/SKILL.md` | 3 skill: `teemoon-copy`, `teemoon-image`, `teemoon-video` | ✅ |
+| `skills/<tên>/SKILL.md` | 4 skill: `teemoon-copy`, `teemoon-image`, `teemoon-video`, `video-production` | ✅ |
 | `cases/` | Case áp dụng quy trình vào chiến dịch cụ thể | Ví dụ, không phải quy tắc |
 | `dist/` | File `.zip` tải lên từng Project và từng skill | ❌ **Tự sinh, không sửa tay** |
 | `website/index.html` | Trang giới thiệu quy trình | Bản trình bày |
@@ -42,6 +43,13 @@ Mâu thuẫn thì dừng phần đó, ghi `[cần xác minh]` và hỏi. Không 
 3. Dùng đúng template ghi trong phiếu. Gặp mã cũ (TB…, TV…) thì đổi theo `docs/glossary.md`.
 4. Không bao giờ ghi `READY`. AI chỉ được ghi `NHÁP` hoặc `CHỜ DUYỆT`.
 5. Không bịa giá, thông số, công dụng, review, khuyến mại, chứng nhận.
+
+## Khi được giao dựng video (mã D01–D09)
+
+1. Bạn là tầng 2 nếu chạy được lệnh trên máy, tầng 1 nếu chỉ chat (xem [templates/video-production.md](templates/video-production.md#ai-làm-phần-nào)).
+2. Tầng 1 viết **spec dựng** ([templates/forms/production-spec.md](templates/forms/production-spec.md)), không render. Tầng 2 dùng skill [video-production](skills/video-production/SKILL.md) và chỉ làm theo spec.
+3. Lời trong spec là nguyên văn đã duyệt. Bao bì chỉ là footage hoặc ảnh gốc. Bản chưa READY mang nhãn "BẢN NHÁP — CHƯA DUYỆT".
+4. Không commit video, ảnh khung hình, file render vào repo. Lưu trên Drive `30_BanNhap/video/`.
 
 ## Quy tắc nội dung
 

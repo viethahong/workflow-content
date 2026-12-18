@@ -23,6 +23,10 @@ Bước 7 của quy trình. Mô hình: xem docs/models.md của repo cho kịch 
 6. Viết phụ đề có thời điểm và caption theo B11 (references/templates-copy.md).
 7. Đi hết references/checklist.md, tự kiểm 8 tiêu chí (references/review-criteria.md). Tiêu chí 4, 7, 8 chỉ chấm được khi đã có video; ghi rõ "chấm sau khi dựng". Trạng thái: CHỜ DUYỆT.
 
+## Khi phiếu có kiểu dựng D01–D09
+
+Skill này dừng ở kịch bản. Bước dựng giao cho skill `video-production`, chạy trên agent có máy: chạy câu lệnh 7.9 trong references/prompts.md để viết spec dựng, rồi bàn giao.
+
 ## Quy tắc không thương lượng
 
 - P01–P05: có cảnh dán lên lớp áo. Không có cảnh miếng dán trên da, kể cả để minh họa cách sai: dùng thẻ chữ ❌.

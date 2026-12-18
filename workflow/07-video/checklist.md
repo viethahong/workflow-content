@@ -16,6 +16,14 @@
 - [ ] Không có từ cấm, không có doanh số, không có khuyến mại chưa duyệt.
 - [ ] Nhạc dùng được cho kênh doanh nghiệp.
 
+## Nếu AI dựng (D01–D09)
+- [ ] Có spec dựng, video khớp spec: khổ, thời lượng, các nhịp.
+- [ ] Lời trong video đúng nguyên văn đã duyệt. Không có giọng người nhắc, không có giọng người khác.
+- [ ] Bao bì là footage hoặc ảnh gốc, không phải hình AI hay mockup 3D.
+- [ ] Chữ lớn không mất dấu tiếng Việt (xem ảnh khung hình cỡ thật).
+- [ ] Nhãn "BẢN NHÁP — CHƯA DUYỆT" còn trên bản nộp duyệt.
+- [ ] Đã xử lý hết mục `can_nguoi_kiem`. `nhan_ai` đúng thực tế.
+
 ## Bàn giao
 - [ ] Caption theo B11, dưới 150 ký tự.
 - [ ] Lưu `30_BanNhap/video/`, tên file đúng quy tắc, kèm file phụ đề.

@@ -7,6 +7,7 @@ sku:              # P01–P16, nhiều sản phẩm ghi MIX
 template_bai:     # B01–B12 (templates/copy.md)
 template_anh:     # T01–T12 (templates/image.md), trống nếu không có ảnh
 template_video:   # V01–V10 (templates/video.md), trống nếu không có video
+kieu_dung:        # D01–D09 (templates/video-production.md), trống nếu người tự quay và dựng
 trang_thai: NHÁP  # NHÁP | CHỜ DUYỆT | READY | ĐÃ ĐĂNG
 phien_ban: v01
 vong_duyet: 0     # 0, 1, 2
@@ -25,7 +26,7 @@ Phiếu này gộp "brief ấn phẩm" của quy trình 9 bước và mẫu `Pos
 - Mã ấn phẩm:
 - Ngày đăng / kênh / giai đoạn chiến dịch:
 - Định dạng: bài ảnh đơn / carousel / story / video / mô tả Shopee
-- Template: B… (bài) · T… (ảnh) · V… (video), chọn theo [combos.md](../combos.md)
+- Template: B… (bài) · T… (ảnh) · V… (video) · D… (kiểu dựng, nếu AI dựng), chọn theo [combos.md](../combos.md)
 - Mục tiêu (1 câu):
 - Khách hàng / insight:
 - Sản phẩm (SKU):
@@ -66,6 +67,9 @@ Phiếu này gộp "brief ấn phẩm" của quy trình 9 bước và mẫu `Pos
 ## D. Video (bước 7 · Người làm video)
 
 - Template / thời lượng:
+- Kiểu dựng (D01–D09) và link spec dựng (nếu AI dựng):
+- Khối đồ hoạ đã dùng:
+- Chỗ agent đề nghị người kiểm lại (`can_nguoi_kiem` trong spec):
 - Câu mở 3 giây đầu:
 - Link kịch bản và danh sách cảnh:
 - Cảnh dán lên lớp áo có ở giây thứ: (bắt buộc với P01–P05)

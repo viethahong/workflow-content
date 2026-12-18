@@ -11,6 +11,7 @@ Cập nhật: 18/12/2026.
 | 5 | Viết bài | Teemoon · Viết bài | Claude | Claude Sonnet 5.5 | Viết tiếng Việt tự nhiên, cân bằng chất lượng và tốc độ |
 | 6 | Làm ảnh | Teemoon · Làm ảnh | ChatGPT (tạo và ghép ảnh) | ChatGPT Astra 6.3 | Tạo nền ảnh trong cùng Project |
 | 7 | Kịch bản video | Teemoon · Video | Claude; Veo hoặc Kling cho cảnh phụ | Claude Opus 5.5 | Kịch bản theo giây, nhiều ràng buộc an toàn |
+| 7 | Dựng video D01–D09 (tầng 2) | Không dùng Project: agent chạy trên máy người làm video, cài skill `video-production` | Claude Code (hoặc Codex CLI) | Claude Opus 5.5 | Chạy lệnh, đọc ảnh khung hình để tự kiểm, nhiều bước nối nhau |
 | 8–9 | Duyệt, đăng, trả lời bình luận | Teemoon · Duyệt & đăng | Claude | Claude Haiku 5.5 | Kiểm theo checklist cố định |
 
 ## Chạy chéo Claude và ChatGPT

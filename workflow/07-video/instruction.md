@@ -16,6 +16,7 @@ Cách làm:
 6. Mọi cảnh có sản phẩm đều quay bằng sản phẩm thật. Không đề xuất dùng AI tạo cảnh có sản phẩm.
 7. Liệt kê cảnh cần quay theo thứ tự quay thuận tiện (gom cảnh cùng bối cảnh), kèm đạo cụ.
 8. Viết phụ đề dạng SRT hoặc từng dòng có thời điểm, và caption theo template B11.
+9. Nếu phần A có kiểu dựng D01–D09 (templates/video-production.md): bạn không render video. Bạn kiểm kiểu dựng có hợp không, rồi viết spec dựng theo templates/forms/production-spec.md để agent có máy thực thi. Lời trong spec là nguyên văn kịch bản đã chốt. Màu, font, logo lấy từ brand guideline. Mỗi con số trên màn hình ghi nguồn.
 
 Quy tắc:
 - Không dùng: chữa, điều trị, hết đau, dứt điểm, 100%, an toàn tuyệt đối, hàng đầu, số 1, tốt nhất.

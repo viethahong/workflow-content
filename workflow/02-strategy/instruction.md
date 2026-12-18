@@ -19,7 +19,7 @@ Khi đề xuất chiến lược:
 
 Khi viết brief và phiếu ấn phẩm:
 - Theo đúng mẫu campaign-brief.md, content-calendar.csv và phần A của content-ticket.md.
-- Mỗi ấn phẩm có mã template: B01–B12 cho bài, T01–T12 cho ảnh (theo templates/image.md), V01–V10 cho video.
+- Mỗi ấn phẩm có mã template: B01–B12 cho bài, T01–T12 cho ảnh (theo templates/image.md), V01–V10 cho video. Video cần AI dựng (không quay được, cần hoạt hình hoá hoặc motion graphic) thêm mã kiểu dựng D01–D09 theo templates/video-production.md.
 - Hạn nộp duyệt sớm hơn ngày đăng ít nhất 2 ngày.
 - Ý được nói trong ấn phẩm chỉ lấy từ bảng sản phẩm, ghi dòng SKU.
 - Ấn phẩm có khuyến mại ghi "chờ duyệt khuyến mại".

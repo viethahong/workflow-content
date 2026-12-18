@@ -55,7 +55,7 @@ Model AI cho từng bước: [docs/models.md](docs/models.md).
 | Trưởng nhóm nội dung (chiến lược) | 2, 3, 4 | [workflow/02-strategy](workflow/02-strategy/README.md) | |
 | Chuyên viên content, viết bài | 5 | [workflow/05-copy](workflow/05-copy/README.md) | [teemoon-copy](skills/teemoon-copy/SKILL.md) |
 | Chuyên viên content, làm ảnh | 6 | [workflow/06-image](workflow/06-image/README.md) | [teemoon-image](skills/teemoon-image/SKILL.md) |
-| Chuyên viên content, làm video | 7 | [workflow/07-video](workflow/07-video/README.md) | [teemoon-video](skills/teemoon-video/SKILL.md) |
+| Chuyên viên content, làm video | 7 | [workflow/07-video](workflow/07-video/README.md) | [teemoon-video](skills/teemoon-video/SKILL.md), [video-production](skills/video-production/SKILL.md) (dựng bằng agent) |
 | Chuyên viên kiểm duyệt | 8, 9 | [workflow/08-review-publish](workflow/08-review-publish/README.md) | |
 
 Ba việc viết bài, làm ảnh, làm video có thể do một người làm hoặc chia cho 2–3 người. Người duyệt phải khác người làm.
@@ -75,11 +75,12 @@ workflow/           Đánh số theo bước; mỗi thư mục cùng 4 file
 templates/          Template nội dung, cùng một khuôn
   copy.md             12 template bài viết B01–B12
   image.md            12 template ảnh T01–T12
-  video.md            10 template video V01–V10
-  combos.md           Bảng ghép B ↔ T ↔ V
-  forms/              Mẫu đầu ra: phiếu ấn phẩm, brief, lịch đăng, bảng theo dõi…
+  video.md            10 template video V01–V10 (quay gì)
+  video-production.md 9 kiểu dựng D01–D09 (AI làm ra video thế nào)
+  combos.md           Bảng ghép B ↔ T ↔ V ↔ D
+  forms/              Mẫu đầu ra: phiếu ấn phẩm, spec dựng video, brief, lịch đăng…
 brand/              Nhận diện, 3 logo PNG, bảng sản phẩm, danh mục ảnh gốc
-skills/             3 skill: teemoon-copy, teemoon-image, teemoon-video
+skills/             4 skill: teemoon-copy, teemoon-image, teemoon-video, video-production
 cases/              Case áp dụng: "Bên nàng mùa lạnh", brief giả định Tết Dương lịch 2027
 dist/               Tự sinh: file .zip tải lên từng Project và từng skill
 scripts/            build.py (sinh dist/), check-links.py (kiểm link)
@@ -91,7 +92,8 @@ website/            Trang giới thiệu quy trình
 - **Một nguồn quy tắc:** [AGENTS.md](AGENTS.md) cho AI đọc repo (Claude Code đọc qua [CLAUDE.md](CLAUDE.md)); [docs/rules.md](docs/rules.md) cho Project AI. Không chép quy tắc sang chỗ khác.
 - **Một gói cho mỗi Project:** mỗi file `.zip` trong [dist/](dist/README.md) có sẵn Instructions và file cần tải, dùng như nhau trên Claude Projects và ChatGPT Projects.
 - **Một tờ bàn giao:** [phiếu ấn phẩm](templates/forms/content-ticket.md) có phần đầu máy đọc được (mã, SKU, template, trạng thái, phiên bản). Bước trước dán phiếu vào Project của bước sau, dù bước đó chạy Claude hay ChatGPT.
-- **Một bộ mã:** B (bài), T (ảnh), V (video), định nghĩa ở [docs/glossary.md](docs/glossary.md).
+- **Một bộ mã:** B (bài), T (ảnh), V (video), D (kiểu dựng video bằng AI), định nghĩa ở [docs/glossary.md](docs/glossary.md).
+- **Một tờ cho máy dựng:** video do AI dựng có thêm [spec dựng](templates/forms/production-spec.md) dạng YAML. Project AI viết spec, agent có máy (Claude Code, Codex CLI) đọc spec và dựng. Xem 3 tầng ở [templates/video-production.md](templates/video-production.md#ai-làm-phần-nào).
 
 ## Sửa repo
 
