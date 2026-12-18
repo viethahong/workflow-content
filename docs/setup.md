@@ -19,16 +19,16 @@ Làm một lần trước chiến dịch đầu tiên. Trưởng nhóm phụ tr�
 
 ## 2. Tạo 6 Project AI
 
-Model cho từng Project lấy theo [models.md](models.md). Cách nhanh nhất: mỗi Project tải đúng một thư mục trong [dist/](../dist/), trong đó có `README.md` hướng dẫn dán gì, tải gì.
+Model cho từng Project lấy theo [models.md](models.md). Mỗi Project tải đúng một file `.zip` trong [dist/](../dist/README.md); trong gói có `README.md` hướng dẫn dán gì, tải gì.
 
 | Project | Ai dùng | Instructions | Gói tải lên |
 |---|---|---|---|
-| Teemoon · Dữ liệu | Dữ liệu | [workflow/01-data/instruction.md](../workflow/01-data/instruction.md) | [dist/01-data](../dist/01-data/) |
-| Teemoon · Chiến lược | Trưởng nhóm | [workflow/02-strategy/instruction.md](../workflow/02-strategy/instruction.md) | [dist/02-strategy](../dist/02-strategy/) |
-| Teemoon · Viết bài | Content (viết) | [workflow/03-copy/instruction.md](../workflow/03-copy/instruction.md) | [dist/03-copy](../dist/03-copy/) |
-| Teemoon · Làm ảnh | Content (ảnh) | [workflow/04-image/instruction.md](../workflow/04-image/instruction.md) | [dist/04-image](../dist/04-image/) |
-| Teemoon · Video | Content (video) | [workflow/05-video/instruction.md](../workflow/05-video/instruction.md) | [dist/05-video](../dist/05-video/) |
-| Teemoon · Duyệt & đăng | Kiểm duyệt | [workflow/06-review-publish/instruction.md](../workflow/06-review-publish/instruction.md) | [dist/06-review-publish](../dist/06-review-publish/) |
+| Teemoon · Dữ liệu | Dữ liệu | [workflow/01-data/instruction.md](../workflow/01-data/instruction.md) | [01-data.zip](../dist/projects/01-data.zip) |
+| Teemoon · Chiến lược | Trưởng nhóm | [workflow/02-strategy/instruction.md](../workflow/02-strategy/instruction.md) | [02-strategy.zip](../dist/projects/02-strategy.zip) |
+| Teemoon · Viết bài | Content (viết) | [workflow/05-copy/instruction.md](../workflow/05-copy/instruction.md) | [05-copy.zip](../dist/projects/05-copy.zip) |
+| Teemoon · Làm ảnh | Content (ảnh) | [workflow/06-image/instruction.md](../workflow/06-image/instruction.md) | [06-image.zip](../dist/projects/06-image.zip) |
+| Teemoon · Video | Content (video) | [workflow/07-video/instruction.md](../workflow/07-video/instruction.md) | [07-video.zip](../dist/projects/07-video.zip) |
+| Teemoon · Duyệt & đăng | Kiểm duyệt | [workflow/08-review-publish/instruction.md](../workflow/08-review-publish/instruction.md) | [08-review-publish.zip](../dist/projects/08-review-publish.zip) |
 
 Tách Project theo vai trò để mỗi AI chỉ đọc tài liệu và quy tắc của việc mình, câu lệnh ngắn hơn và ít nhầm hơn. Danh sách tài liệu cần tải vào từng Project nằm ở mục "Cài đặt một lần" trong README của từng thư mục.
 
@@ -60,4 +60,4 @@ Theo mục 4 và 6 của [docs/rules.md](rules.md). In ra dán cạnh bàn làm 
 
 ## 5. Chạy thử một ấn phẩm
 
-Trước khi vào chiến dịch, cả nhóm chạy một ấn phẩm đi hết 9 bước, dùng [phieu-an-pham.md](../templates/forms/phieu-an-pham.md). Ghi lại chỗ vướng, sửa quy trình trước khi làm thật.
+Trước khi vào chiến dịch, cả nhóm chạy một ấn phẩm đi hết 9 bước, dùng [content-ticket.md](../templates/forms/content-ticket.md). Ghi lại chỗ vướng, sửa quy trình trước khi làm thật.

@@ -6,15 +6,15 @@
 
 | Bước | Trong case này | Đầu ra |
 |---|---|---|
-| 1 · Dữ liệu | Rà lại thư mục Drive ngày 18/12, lấy 7 SKU của chiến dịch | [du-lieu.md](du-lieu.md) |
+| 1 · Dữ liệu | Rà lại thư mục Drive ngày 18/12, lấy 7 SKU của chiến dịch | [data.md](data.md) |
 | 2–3 · Research, chiến lược | Chốt sẵn, không làm | Mục "Brief đã chốt" dưới đây |
-| 4 · Brief và lịch đăng | 17 ấn phẩm, mỗi ấn phẩm 1 phiếu | [lich-dang.csv](lich-dang.csv), [phieu/](phieu/) |
+| 4 · Brief và lịch đăng | 17 ấn phẩm, mỗi ấn phẩm 1 phiếu | [content-calendar.csv](content-calendar.csv), [phieu/](tickets/) |
 | 5 · Viết bài | Đợt 1: 6 ấn phẩm đầu (22/12 – 04/01) | Phần B trong phiếu BNML-01 → 06 |
 | 6 · Làm ảnh | Brief ảnh cho 4 bài Facebook đợt 1, chờ người làm ảnh chạy ChatGPT | Phần C trong phiếu |
 | 7 · Làm video | Kịch bản 2 video TikTok đợt 1 | Phần D trong phiếu BNML-02, 04 |
 | 8 · Kiểm duyệt | Rà mẫu 2 ấn phẩm bằng 8 tiêu chí | Phần E trong phiếu BNML-04, 06 |
-| 9 · Đăng, theo dõi | Bảng theo dõi đã có 17 dòng, số liệu bổ sung sau khi đăng | [bang-theo-doi.csv](bang-theo-doi.csv) |
-| Báo cáo | Bổ sung sau | [bao-cao.md](bao-cao.md) |
+| 9 · Đăng, theo dõi | Bảng theo dõi đã có 17 dòng, số liệu bổ sung sau khi đăng | [tracking-sheet.csv](tracking-sheet.csv) |
+| Báo cáo | Bổ sung sau | [report.md](report.md) |
 
 Mọi bài trong case đang ở trạng thái NHÁP. AI soạn, người phụ trách từng bước tự kiểm rồi mới chuyển CHỜ DUYỆT.
 
@@ -76,4 +76,4 @@ Mọi bài trong case đang ở trạng thái NHÁP. AI soạn, người phụ t
 
 ## Brief này thay cho brief Tết Dương lịch
 
-Brief "Năm mới, thương mình hơn" (21/12/2026 – 05/01/2027) ([campaign-brief.md](../2027-01-tet-duong-lich-gia-dinh/campaign-brief.md)) là bản giả định, chưa duyệt. Chiến dịch "Bên nàng mùa lạnh" thay thế nó. Tết Dương lịch trở thành một ấn phẩm (BNML-05) trong giai đoạn 1.
+Brief "Năm mới, thương mình hơn" (21/12/2026 – 05/01/2027) ([campaign-brief.md](../2027-01-tet-duong-lich-draft/campaign-brief.md)) là bản giả định, chưa duyệt. Chiến dịch "Bên nàng mùa lạnh" thay thế nó. Tết Dương lịch trở thành một ấn phẩm (BNML-05) trong giai đoạn 1.

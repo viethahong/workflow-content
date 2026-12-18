@@ -12,7 +12,7 @@ Bài tập dự án môn Phương tiện truyền thông & Công nghệ số. C�
 |---|---|
 | Người mới vào nhóm | README này → [docs/rules.md](docs/rules.md) → thư mục bước của mình trong [workflow/](workflow/) |
 | Trưởng nhóm, lần đầu dựng quy trình | [docs/setup.md](docs/setup.md) |
-| Người tạo Project AI | Tải đúng một thư mục trong [dist/](dist/README.md), làm theo `README.md` trong đó |
+| Người tạo Project AI | Tải đúng một file `.zip` trong [dist/](dist/README.md), làm theo `README.md` trong đó |
 | Gặp mã lạ (B05, T09, V04, TB1…) | [docs/glossary.md](docs/glossary.md) |
 
 ## Sơ đồ
@@ -43,7 +43,7 @@ flowchart LR
   B8 -. Chưa đạt, tối đa 2 vòng .-> B5
 ```
 
-Bước 5 và 7 chạy song song. Với ấn phẩm có ảnh, bước 5 viết chữ trên ảnh và caption trước, bước 6 dùng đúng chữ đó để thiết kế. Mỗi ấn phẩm có một [phiếu ấn phẩm](templates/forms/phieu-an-pham.md) đi từ bước 4 đến bước 9; mỗi bước điền phần của mình.
+Bước 5 và 7 chạy song song. Với ấn phẩm có ảnh, bước 5 viết chữ trên ảnh và caption trước, bước 6 dùng đúng chữ đó để thiết kế. Mỗi ấn phẩm có một [phiếu ấn phẩm](templates/forms/content-ticket.md) đi từ bước 4 đến bước 9; mỗi bước điền phần của mình.
 
 Model AI cho từng bước: [docs/models.md](docs/models.md).
 
@@ -53,10 +53,10 @@ Model AI cho từng bước: [docs/models.md](docs/models.md).
 |---|---|---|---|
 | Chuyên viên dữ liệu | 1 | [workflow/01-data](workflow/01-data/README.md) | |
 | Trưởng nhóm nội dung (chiến lược) | 2, 3, 4 | [workflow/02-strategy](workflow/02-strategy/README.md) | |
-| Chuyên viên content, viết bài | 5 | [workflow/03-copy](workflow/03-copy/README.md) | [teemoon-copy](skills/teemoon-copy/SKILL.md) |
-| Chuyên viên content, làm ảnh | 6 | [workflow/04-image](workflow/04-image/README.md) | [teemoon-image](skills/teemoon-image/SKILL.md) |
-| Chuyên viên content, làm video | 7 | [workflow/05-video](workflow/05-video/README.md) | [teemoon-video](skills/teemoon-video/SKILL.md) |
-| Chuyên viên kiểm duyệt | 8, 9 | [workflow/06-review-publish](workflow/06-review-publish/README.md), [workflow/07-tracking](workflow/07-tracking/README.md) | |
+| Chuyên viên content, viết bài | 5 | [workflow/05-copy](workflow/05-copy/README.md) | [teemoon-copy](skills/teemoon-copy/SKILL.md) |
+| Chuyên viên content, làm ảnh | 6 | [workflow/06-image](workflow/06-image/README.md) | [teemoon-image](skills/teemoon-image/SKILL.md) |
+| Chuyên viên content, làm video | 7 | [workflow/07-video](workflow/07-video/README.md) | [teemoon-video](skills/teemoon-video/SKILL.md) |
+| Chuyên viên kiểm duyệt | 8, 9 | [workflow/08-review-publish](workflow/08-review-publish/README.md) | |
 
 Ba việc viết bài, làm ảnh, làm video có thể do một người làm hoặc chia cho 2–3 người. Người duyệt phải khác người làm.
 
@@ -65,14 +65,13 @@ Ba việc viết bài, làm ảnh, làm video có thể do một người làm h
 ```
 AGENTS.md           Hướng dẫn cho mọi AI (CLAUDE.md trỏ về đây)
 docs/               Quy tắc chung, 8 tiêu chí duyệt, bảng mã, model, cài đặt ban đầu
-workflow/           Mỗi bước một thư mục, cùng 4 file:
-  01-data/            README.md     quy trình cho người làm
-  02-strategy/        instruction.md  dán vào Instructions của Project AI
-  03-copy/            prompts.md    câu lệnh từng thao tác
-  04-image/           checklist.md  tự kiểm trước khi bàn giao
-  05-video/
-  06-review-publish/
-  07-tracking/
+workflow/           Đánh số theo bước; mỗi thư mục cùng 4 file
+  01-data/            bước 1      README.md       quy trình cho người làm
+  02-strategy/        bước 2–4    instruction.md  dán vào Instructions của Project AI
+  05-copy/            bước 5      prompts.md      câu lệnh (6.1 = bước 6, câu lệnh 1)
+  06-image/           bước 6      checklist.md    tự kiểm trước khi bàn giao
+  07-video/           bước 7
+  08-review-publish/  bước 8–9 (gồm bảng theo dõi)
 templates/          Template nội dung, cùng một khuôn
   copy.md             12 template bài viết B01–B12
   image.md            12 template ảnh T01–T12
@@ -82,16 +81,16 @@ templates/          Template nội dung, cùng một khuôn
 brand/              Nhận diện, 3 logo PNG, bảng sản phẩm, danh mục ảnh gốc
 skills/             3 skill: teemoon-copy, teemoon-image, teemoon-video
 cases/              Case áp dụng: "Bên nàng mùa lạnh", brief giả định Tết Dương lịch 2027
-dist/               Tự sinh: gói tải lên từng Project, skill đóng gói .zip
-scripts/            build.py (sinh dist/), check_links.py (kiểm link)
+dist/               Tự sinh: file .zip tải lên từng Project và từng skill
+scripts/            build.py (sinh dist/), check-links.py (kiểm link)
 website/            Trang giới thiệu quy trình
 ```
 
 ## Claude và ChatGPT dùng chung thế nào
 
 - **Một nguồn quy tắc:** [AGENTS.md](AGENTS.md) cho AI đọc repo (Claude Code đọc qua [CLAUDE.md](CLAUDE.md)); [docs/rules.md](docs/rules.md) cho Project AI. Không chép quy tắc sang chỗ khác.
-- **Một gói cho mỗi Project:** [dist/](dist/README.md) có sẵn Instructions và file cần tải, dùng như nhau trên Claude Projects và ChatGPT Projects.
-- **Một tờ bàn giao:** [phiếu ấn phẩm](templates/forms/phieu-an-pham.md) có phần đầu máy đọc được (mã, SKU, template, trạng thái, phiên bản). Bước trước dán phiếu vào Project của bước sau, dù bước đó chạy Claude hay ChatGPT.
+- **Một gói cho mỗi Project:** mỗi file `.zip` trong [dist/](dist/README.md) có sẵn Instructions và file cần tải, dùng như nhau trên Claude Projects và ChatGPT Projects.
+- **Một tờ bàn giao:** [phiếu ấn phẩm](templates/forms/content-ticket.md) có phần đầu máy đọc được (mã, SKU, template, trạng thái, phiên bản). Bước trước dán phiếu vào Project của bước sau, dù bước đó chạy Claude hay ChatGPT.
 - **Một bộ mã:** B (bài), T (ảnh), V (video), định nghĩa ở [docs/glossary.md](docs/glossary.md).
 
 ## Sửa repo
@@ -100,7 +99,7 @@ website/            Trang giới thiệu quy trình
 2. Chạy:
    ```bash
    python3 scripts/build.py
-   python3 scripts/check_links.py
+   python3 scripts/check-links.py
    ```
 3. Commit cả file gốc và `dist/`. Muốn GitHub tự kiểm ở mỗi lần đẩy lên, chép [scripts/github-actions-check.yml](scripts/github-actions-check.yml) vào `.github/workflows/check.yml`.
 

@@ -4,8 +4,9 @@
     python3 scripts/build.py           # sinh lại dist/
     python3 scripts/build.py --check   # chỉ kiểm dist/ có khớp file gốc không (dùng trong CI)
 
-dist/<bước>/   gói phẳng để tải lên một Project AI (Claude hoặc ChatGPT)
-dist/skills/   3 skill: thư mục (SKILL.md + references/) và file .zip để cài
+dist/projects/<bước>.zip   gói để tải lên một Project AI (Claude hoặc ChatGPT)
+dist/skills/<skill>.zip    skill để cài (SKILL.md + references/)
+dist/README.md             mỗi file .zip chứa gì
 
 Không sửa tay trong dist/. Sửa file gốc rồi chạy lại script.
 """
@@ -25,7 +26,7 @@ REPO_URL = "https://github.com/viethahong/workflow-content/blob/main/"
 COMMON = {
     "rules.md": "docs/rules.md",
     "glossary.md": "docs/glossary.md",
-    "phieu-an-pham.md": "templates/forms/phieu-an-pham.md",
+    "content-ticket.md": "templates/forms/content-ticket.md",
 }
 REVIEW = {"review-criteria.md": "docs/review-criteria.md"}
 CLAIMS = {"product-claims.xlsx": "brand/product-claims.xlsx"}
@@ -43,18 +44,18 @@ PACKS = {
     "01-data": {
         "title": "Teemoon · Dữ liệu",
         "files": {**COMMON, **step("01-data"), **CLAIMS,
-                  "bang-san-pham-cot.md": "templates/forms/bang-san-pham-cot.md",
-                  "bao-cao-doi-chieu.md": "templates/forms/bao-cao-doi-chieu.md"},
+                  "product-table-columns.md": "templates/forms/product-table-columns.md",
+                  "data-reconciliation-report.md": "templates/forms/data-reconciliation-report.md"},
         "drive": ["Kết nối Google Drive của nhóm vào Project (thư mục `Teemoon Content`)."],
     },
     "02-strategy": {
         "title": "Teemoon · Chiến lược",
         "files": {**COMMON, **step("02-strategy"), **CLAIMS,
                   "campaign-brief.md": "templates/forms/campaign-brief.md",
-                  "chien-luoc-1-trang.md": "templates/forms/chien-luoc-1-trang.md",
+                  "strategy-one-pager.md": "templates/forms/strategy-one-pager.md",
                   "research.md": "templates/forms/research.md",
-                  "lich-dang.csv": "templates/forms/lich-dang.csv",
-                  "bang-theo-doi.csv": "templates/forms/bang-theo-doi.csv",
+                  "content-calendar.csv": "templates/forms/content-calendar.csv",
+                  "tracking-sheet.csv": "templates/forms/tracking-sheet.csv",
                   "templates-copy.md": "templates/copy.md",
                   "templates-image.md": "templates/image.md",
                   "templates-video.md": "templates/video.md",
@@ -62,39 +63,39 @@ PACKS = {
                   "design-guide.md": "brand/design-guide.md"},
         "drive": ["Brand guideline PDF", "Hồ sơ thương hiệu V3", "Đánh giá khách hàng Shopee (đã xóa tên)", "Số liệu đối thủ"],
     },
-    "03-copy": {
+    "05-copy": {
         "title": "Teemoon · Viết bài",
-        "files": {**COMMON, **step("03-copy"), **REVIEW, **CLAIMS,
+        "files": {**COMMON, **step("05-copy"), **REVIEW, **CLAIMS,
                   "templates-copy.md": "templates/copy.md",
                   "combos.md": "templates/combos.md"},
         "drive": ["Brand guideline PDF", "Campaign brief đang chạy", "Đánh giá khách hàng Shopee (đã xóa tên)"],
     },
-    "04-image": {
+    "06-image": {
         "title": "Teemoon · Làm ảnh",
-        "files": {**COMMON, **step("04-image"), **REVIEW, **CLAIMS, **LOGOS,
+        "files": {**COMMON, **step("06-image"), **REVIEW, **CLAIMS, **LOGOS,
                   "templates-image.md": "templates/image.md",
                   "combos.md": "templates/combos.md",
                   "design-guide.md": "brand/design-guide.md",
                   "asset-index.csv": "brand/assets/asset-index.csv"},
         "drive": ["Brand guideline PDF (`Nhân viên design/01_Brand/`)", "Ảnh bao bì gốc của các SKU đang chạy (`04_Assets/Teemoon_website_product/`)", "Campaign brief đang chạy"],
     },
-    "05-video": {
+    "07-video": {
         "title": "Teemoon · Video",
-        "files": {**COMMON, **step("05-video"), **REVIEW, **CLAIMS,
+        "files": {**COMMON, **step("07-video"), **REVIEW, **CLAIMS,
                   "templates-video.md": "templates/video.md",
                   "templates-copy.md": "templates/copy.md",
-                  "danh-sach-canh.md": "templates/forms/danh-sach-canh.md"},
+                  "shot-list.md": "templates/forms/shot-list.md"},
         "drive": ["Brand guideline PDF", "Campaign brief đang chạy", "Đánh giá khách hàng Shopee (đã xóa tên)"],
     },
-    "06-review-publish": {
+    "08-review-publish": {
         "title": "Teemoon · Duyệt & đăng",
-        "files": {**COMMON, **step("06-review-publish"), **REVIEW, **CLAIMS,
-                  "tra-loi-binh-luan.md": "templates/forms/tra-loi-binh-luan.md",
+        "files": {**COMMON, **step("08-review-publish"), **REVIEW, **CLAIMS,
+                  "comment-replies.md": "templates/forms/comment-replies.md",
                   "templates-copy.md": "templates/copy.md",
                   "templates-image.md": "templates/image.md",
                   "templates-video.md": "templates/video.md",
                   "design-guide.md": "brand/design-guide.md",
-                  "bang-theo-doi.csv": "templates/forms/bang-theo-doi.csv"},
+                  "tracking-sheet.csv": "templates/forms/tracking-sheet.csv"},
         "drive": ["Brand guideline PDF"],
     },
 }
@@ -102,18 +103,21 @@ PACKS = {
 SKILLS = {
     "teemoon-copy": {**COMMON, **REVIEW,
                      "templates-copy.md": "templates/copy.md",
-                     "prompts.md": "workflow/03-copy/prompts.md"},
+                     "prompts.md": "workflow/05-copy/prompts.md",
+                     "checklist.md": "workflow/05-copy/checklist.md"},
     "teemoon-image": {**COMMON, **REVIEW, **LOGOS,
                       "templates-image.md": "templates/image.md",
                       "combos.md": "templates/combos.md",
                       "design-guide.md": "brand/design-guide.md",
                       "asset-index.csv": "brand/assets/asset-index.csv",
-                      "prompts.md": "workflow/04-image/prompts.md"},
+                      "prompts.md": "workflow/06-image/prompts.md",
+                      "checklist.md": "workflow/06-image/checklist.md"},
     "teemoon-video": {**COMMON, **REVIEW,
                       "templates-video.md": "templates/video.md",
                       "templates-copy.md": "templates/copy.md",
-                      "danh-sach-canh.md": "templates/forms/danh-sach-canh.md",
-                      "prompts.md": "workflow/05-video/prompts.md"},
+                      "shot-list.md": "templates/forms/shot-list.md",
+                      "prompts.md": "workflow/07-video/prompts.md",
+                      "checklist.md": "workflow/07-video/checklist.md"},
 }
 
 LINK = re.compile(r"(\]\()([^)\s#]+)(#[^)]*)?(\))")
@@ -224,29 +228,50 @@ def build_skill(name, refs, out):
     if os.path.isdir(agents):
         shutil.copytree(agents, os.path.join(dest, "agents"))
     zip_dir(dest, os.path.join(out, "skills", f"{name}.zip"))
+    shutil.rmtree(dest)
 
 
 def build(out):
     if os.path.exists(out):
         shutil.rmtree(out)
-    os.makedirs(out)
-    for key, pack in PACKS.items():
-        build_pack(key, pack, out)
-    for name, refs in SKILLS.items():
-        build_skill(name, refs, out)
+    os.makedirs(os.path.join(out, "projects"))
+    os.makedirs(os.path.join(out, "skills"))
+    lines = []
+    with tempfile.TemporaryDirectory() as stage:
+        for key, pack in PACKS.items():
+            build_pack(key, pack, stage)
+            folder = os.path.join(stage, key)
+            zip_dir(folder, os.path.join(out, "projects", f"{key}.zip"))
+            names = ", ".join(f"`{n}`" for n in ["INSTRUCTIONS.txt"] + sorted(pack["files"]))
+            lines.append(f"| [projects/{key}.zip](projects/{key}.zip) | Project \"{pack['title']}\" | {names} |")
+        for name, refs in SKILLS.items():
+            build_skill(name, refs, stage)
+            shutil.move(os.path.join(stage, "skills", f"{name}.zip"), os.path.join(out, "skills", f"{name}.zip"))
+            names = ", ".join(f"`references/{n}`" for n in sorted(refs))
+            lines.append(f"| [skills/{name}.zip](skills/{name}.zip) | Skill `{name}` | `SKILL.md`, {names} |")
     write(os.path.join(out, "README.md"), """<!-- Tự sinh bởi scripts/build.py. Không sửa tay. -->
 
-# dist/ · Gói tải lên Project AI
+# dist/ · File tải lên Project AI
 
 **Tự sinh, không sửa tay.** Sửa file gốc trong `docs/`, `workflow/`, `templates/`, `brand/`, `skills/` rồi chạy `python3 scripts/build.py`.
 
-| Thư mục | Dùng cho |
-|---|---|
-""" + "\n".join(f"| [{k}/]({k}/README.md) | Project \"{p['title']}\" |" for k, p in PACKS.items()) + """
-| [skills/](skills/) | 3 skill. Claude: tải file `.zip` lên phần Skills. ChatGPT: cài nếu tài khoản hỗ trợ skill; nếu không, dán `SKILL.md` vào Instructions và tải thư mục `references/` |
+## Cách dùng
 
-Tải một thư mục từ GitHub: mở thư mục, bấm nút tải (Download) hoặc tải cả repo bằng **Code → Download ZIP**.
-""")
+**Project** (Claude Projects hoặc ChatGPT Projects):
+
+1. Mở file `.zip` của bước mình bên dưới, bấm **Download raw file**, giải nén.
+2. Đọc `README.md` trong đó: chép `INSTRUCTIONS.txt` vào Instructions của Project, tải các file còn lại lên kho tài liệu, tải thêm file từ Drive theo danh sách.
+
+**Skill:**
+
+- Claude: tải nguyên file `.zip` lên phần Skills.
+- ChatGPT: nếu tài khoản có phần Skills thì tải file `.zip`; nếu chưa, giải nén, dán `SKILL.md` vào Instructions của Project và tải các file trong `references/`.
+
+## Nội dung từng file
+
+| File | Dùng cho | Gồm |
+|---|---|---|
+""" + "\n".join(lines) + "\n")
 
 
 def same_tree(a, b):

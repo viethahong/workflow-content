@@ -18,8 +18,8 @@ Cập nhật: 18/12/2026.
 Mọi Instructions, câu lệnh và skill trong repo viết trung lập: không phụ thuộc tính năng riêng của một hãng. Muốn đổi công cụ cho một bước (ví dụ làm ảnh bằng Claude, viết bài bằng ChatGPT):
 
 1. Tạo Project ở công cụ mới, dán cùng file `workflow/<bước>/instruction.md`.
-2. Tải cùng gói `dist/<bước>/`.
-3. Skill: Claude cài file `.zip` trong `dist/skills/`; ChatGPT cài nếu tài khoản hỗ trợ skill, nếu không thì dán `SKILL.md` vào Instructions và tải thư mục `references/`.
+2. Tải cùng gói `dist/projects/<bước>.zip`.
+3. Skill: cài file `.zip` trong `dist/skills/` (cách cài ở `skills/README.md`).
 4. Ghi lại thay đổi vào bảng trên.
 
-Hai công cụ trao đổi qua **phiếu ấn phẩm** (`templates/forms/phieu-an-pham.md`): người làm bước trước dán phiếu đã điền vào Project của bước sau. Phần đầu YAML của phiếu (mã, SKU, template, trạng thái, phiên bản) là phần cả hai AI phải đọc và cập nhật giống nhau.
+Hai công cụ trao đổi qua **phiếu ấn phẩm** (`templates/forms/content-ticket.md`): người làm bước trước dán phiếu đã điền vào Project của bước sau. Phần đầu YAML của phiếu (mã, SKU, template, trạng thái, phiên bản) là phần cả hai AI phải đọc và cập nhật giống nhau.

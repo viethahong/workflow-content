@@ -16,4 +16,4 @@ jobs:
       - name: dist/ khớp file gốc
         run: python3 scripts/build.py --check
       - name: Không có link hỏng
-        run: python3 scripts/check_links.py
+        run: python3 scripts/check-links.py

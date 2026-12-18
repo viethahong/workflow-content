@@ -13,8 +13,8 @@ AI chỉ tạo nền và bối cảnh. Bao bì, logo, chữ tiếng Việt lấy
 
 ## Đầu vào bắt buộc
 
-1. Phần A (brief) và phần B (chữ trên ảnh, caption) của Phiếu ấn phẩm — mẫu ở `references/phieu-an-pham.md`.
-2. Mã template T… (hoặc dạng bài B… để tra).
+1. Phần A (brief) và phần B (chữ trên ảnh, caption) của Phiếu ấn phẩm — mẫu ở `references/content-ticket.md`.
+2. Mã template ảnh T…. Phiếu chỉ ghi template bài B… thì tra `references/combos.md`.
 3. Ảnh bao bì gốc đúng SKU (tra `references/asset-index.csv`) và logo trong `references/`.
 
 Chưa có phần B thì dừng: "Chưa có chữ từ bước 5, cần người viết hoàn thành phần B." Chỉ làm tiếp khi người dùng nói rõ là bản concept, và ghi CONCEPT lên ảnh.
@@ -22,11 +22,11 @@ Chưa có phần B thì dừng: "Chưa có chữ từ bước 5, cần người 
 ## Cách làm
 
 1. Đọc `references/rules.md` và `references/design-guide.md` mỗi phiên.
-2. Mở `references/templates-image.md`, lấy đúng mục T…: mạch ảnh, kích thước, phong cách, bố cục, câu lệnh nền. Phiếu chỉ ghi B… thì tra bảng "theo dạng bài" hoặc `references/combos.md`.
+2. Mở `references/templates-image.md`, lấy đúng mục T…: mạch ảnh, kích thước, phong cách, bố cục, câu lệnh nền. Phiếu chưa ghi T… thì tra `references/combos.md`.
 3. Lập bố cục từng slide (câu lệnh 6.1 trong `references/prompts.md`): vùng chữ (nguyên văn phần B), vùng sản phẩm, logo bản nào và vì sao, nền, vùng chừa trống.
 4. Tạo nền (6.2, 6.7; nhiều ảnh dùng 6.8). Luôn gắn đuôi chung: không chữ, không logo, không bao bì, bảng màu, tỷ lệ.
 5. Ghép ảnh bao bì gốc, logo, lớp chữ Be Vietnam Pro (6.4). Nếu công cụ làm đổi logo, xóa vùng đó và đặt lại file gốc.
-6. Kiểm từng ảnh ở kích thước thật theo checklist dưới đây.
+6. Kiểm từng ảnh ở kích thước thật theo `references/checklist.md`.
 7. Điền phần C của phiếu (6.6). Trạng thái: CHỜ DUYỆT.
 
 ## Nhận diện
@@ -47,12 +47,7 @@ Chưa có phần B thì dừng: "Chưa có chữ từ bước 5, cần người 
 
 ## Kiểm tra trước bàn giao
 
-- [ ] Đúng brief, SKU, kênh, số slide, thứ tự, template, kích thước.
-- [ ] Bao bì là ảnh gốc đúng SKU, đúng số miếng; logo gốc đúng bản theo nền, không méo, không vết logo cũ.
-- [ ] Chữ trùng nguyên văn phần B (hoặc bản rút gọn người viết đã đồng ý), đúng dấu, không tràn, đọc được trên điện thoại.
-- [ ] Giá, claim, ưu đãi có nguồn hoặc ghi rõ giả định.
-- [ ] Đủ N file PNG riêng, mở kiểm từng file sau lần chỉnh cuối; preview chỉ để duyệt.
-- [ ] Ghi rõ ảnh nền nào do AI tạo để bật nhãn "nội dung AI".
+Đi hết `references/checklist.md`, rồi tự chấm 8 tiêu chí trong `references/review-criteria.md`.
 
 ## Đầu ra
 

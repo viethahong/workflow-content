@@ -19,7 +19,7 @@ Ghép mã theo [templates/combos.md](../templates/combos.md). Cách ghi: `B04 + 
 | TB1, TB2, TB3, TB4, TB5, TB6 | Bản Excel/Docs đầu tiên | B05, B04, B08, B06, B11, B12 |
 | TV1, TV2, TV3, TV4, TV5 | Bản Excel/Docs đầu tiên | V04, V01, V03, V07, V10 |
 | T01–T10 (mẫu **bài**) | Thư mục Drive "Teemoon_10 Template Bài đăng Social" | B01–B10 |
-| T01–T12 (format **ảnh**) | Kit "Nhân viên design" v2.0 | Giữ nguyên T01–T12 |
+| T01–T12 (format **ảnh**) | Kit "Nhân viên design" v2.0 | Giữ nguyên mã, nay gọi là template ảnh T01–T12 |
 
 ## Mã khác
 
@@ -29,8 +29,8 @@ Ghép mã theo [templates/combos.md](../templates/combos.md). Cách ghi: `B04 + 
 | MIX | Ấn phẩm có nhiều SKU | |
 | `[CHIẾN DỊCH]-NN` | Mã ấn phẩm trong lịch đăng | TET27-08, BNML-04 |
 | FB, IG, TT, SP, WEB | Kênh: Facebook, Instagram, TikTok, Shopee, website | |
-| Bước 1–9 | Bước trong quy trình, xem [README](../README.md#sơ-đồ) | |
-| Phần A–F | Phần của [phiếu ấn phẩm](../templates/forms/phieu-an-pham.md): A brief, B chữ, C ảnh, D video, E duyệt, F đăng | |
+| Bước 1–9 | Bước trong quy trình, xem [README](../README.md#sơ-đồ). Thư mục `workflow/` đánh số theo bước đầu tiên: `06-image` là bước 6, `08-review-publish` là bước 8–9 | |
+| Phần A–F | Phần của [phiếu ấn phẩm](../templates/forms/content-ticket.md): A brief, B chữ, C ảnh, D video, E duyệt, F đăng | |
 | Câu lệnh 6.1, 7.2… | Số bước + số thứ tự câu lệnh trong `workflow/*/prompts.md` | 6.1 = bước 6, câu lệnh 1 |
 
 ## Trạng thái ấn phẩm

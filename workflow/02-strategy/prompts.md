@@ -30,7 +30,7 @@ So sánh 3 phương án theo 4 tiêu chí: bám dữ liệu, khác đối thủ,
 ## 3.2 Bản chốt
 
 ```
-Tôi chọn phương án [X], chỉnh thêm: [...]. Viết bản chiến lược chốt theo chien-luoc-1-trang.md, gọn trong 1 trang.
+Tôi chọn phương án [X], chỉnh thêm: [...]. Viết bản chiến lược chốt theo strategy-one-pager.md, gọn trong 1 trang.
 ```
 
 ## 4.1 Campaign brief và lịch đăng
@@ -39,14 +39,14 @@ Tôi chọn phương án [X], chỉnh thêm: [...]. Viết bản chiến lược
 Đây là chiến lược đã chốt: [dán]. Triển khai cho [tên chiến dịch, thời gian].
 
 1. Campaign brief theo campaign-brief.md.
-2. Lịch ấn phẩm theo cột của lich-dang.csv. Mã ấn phẩm dạng [VIẾT TẮT CHIẾN DỊCH]-01. Mỗi ấn phẩm có mã template (B01–B12, T01–T12, V01–V10, ghép theo combos.md). Hạn nộp duyệt sớm hơn ngày đăng ít nhất 2 ngày. Mỗi người tối đa [3 bài / 2 bộ ảnh / 1 video] mỗi ngày.
+2. Lịch ấn phẩm theo cột của content-calendar.csv. Mã ấn phẩm dạng [VIẾT TẮT CHIẾN DỊCH]-01. Mỗi ấn phẩm có mã template (B01–B12, T01–T12, V01–V10, ghép theo combos.md). Hạn nộp duyệt sớm hơn ngày đăng ít nhất 2 ngày. Mỗi người tối đa [3 bài / 2 bộ ảnh / 1 video] mỗi ngày.
 3. Cuối bảng, đếm số ấn phẩm theo định dạng và theo người.
 ```
 
 ## 4.2 Phiếu ấn phẩm
 
 ```
-Với từng dòng trong lịch đăng, viết phần A của Phiếu ấn phẩm theo phieu-an-pham.md. Thông điệp dưới 15 chữ. Tối đa 3 ý, mỗi ý ghi dòng SKU trong bảng sản phẩm. Ghi rõ "Bắt buộc có" và "Không được có". Ấn phẩm có khuyến mại ghi "chờ duyệt khuyến mại".
+Với từng dòng trong lịch đăng, viết phần A của Phiếu ấn phẩm theo content-ticket.md. Thông điệp dưới 15 chữ. Tối đa 3 ý, mỗi ý ghi dòng SKU trong bảng sản phẩm. Ghi rõ "Bắt buộc có" và "Không được có". Ấn phẩm có khuyến mại ghi "chờ duyệt khuyến mại".
 Làm [5] phiếu một lần, bắt đầu từ mã [...].
 ```
 

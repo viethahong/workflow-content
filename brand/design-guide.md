@@ -57,6 +57,6 @@ PNG được chuyển từ hình logo PDF gốc, giữ hình và dấu đăng k�
 6. Xuất PNG riêng, cùng kích thước trong một carousel, đúng thứ tự. Mỗi nền tảng một layout riêng, không crop bừa. Ưu tiên PNG cho chữ/đồ họa, JPG cho ảnh chụp, hệ màu sRGB.
 7. Ghi nguồn và trạng thái giá/claim vào phần C của phiếu ấn phẩm. Không trộn file nháp với bản chính thức. Không tự duyệt, không tự đăng.
 
-## Giá trong hồ sơ cũ (chỉ để đối chiếu, không phải giá hiện hành)
+## Giá
 
-Hồ sơ chiến dịch 2027 từng dùng: miếng dán giữ nhiệt 7 miếng 106.000đ, mặt nạ mắt 10 miếng 90.000đ, chườm cổ vai gáy 100.000đ, hộp quà Yêu Thương 300.000đ. Chỉ dùng lại sau khi đối chiếu [product-claims.xlsx](product-claims.xlsx) mới nhất. Ưu đãi giả định ghi "GIẢ ĐỊNH – CHỜ DUYỆT" ngay trên ảnh.
+Giá luôn lấy từ [product-claims.xlsx](product-claims.xlsx) mới nhất. Giá và ưu đãi giả định từng dùng cho bộ ảnh mẫu 2027 ghi ở [templates/image-samples.md](../templates/image-samples.md), chỉ để đối chiếu. Ưu đãi giả định ghi "GIẢ ĐỊNH – CHỜ DUYỆT" ngay trên ảnh.

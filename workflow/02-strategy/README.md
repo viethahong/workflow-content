@@ -9,12 +9,12 @@ Trưởng nhóm làm 3 bước liền nhau: research, chốt chiến lược, vi
 
 ## Cài đặt một lần
 
-Cách nhanh: tải thư mục [dist/02-strategy](../../dist/02-strategy/README.md) lên Project, làm theo `README.md` trong đó. Làm tay thì theo các bước dưới.
+1. Tạo Project tên **Teemoon · Chiến lược** (Claude hoặc ChatGPT), model theo [docs/models.md](../../docs/models.md).
+2. Tải [dist/projects/02-strategy.zip](../../dist/projects/02-strategy.zip), giải nén. Chép `INSTRUCTIONS.txt` vào Instructions của Project, tải các file còn lại lên kho tài liệu, tải thêm file từ Drive theo `README.md` trong gói. Gói gồm những file nào: [dist/README.md](../../dist/README.md).
+3. Brief chiến dịch cũ để tham khảo khung: [cases/2027-01-tet-duong-lich-draft/campaign-brief.md](../../cases/2027-01-tet-duong-lich-draft/campaign-brief.md).
+4. Bật tìm kiếm web cho Project (cần ở bước 2).
 
-1. Tạo Project trong Claude tên **Teemoon · Chiến lược**, chọn model theo [docs/models.md](../../docs/models.md).
-2. Dán [instruction.md](instruction.md) vào Project Instructions.
-3. Tải vào kho tài liệu: [docs/rules.md](../../docs/rules.md), [phieu-an-pham.md](../../templates/forms/phieu-an-pham.md), các mẫu trong [templates/forms/](../../templates/forms/), bảng sản phẩm chuẩn, brand guideline, hồ sơ thương hiệu V3, đánh giá khách hàng Shopee (đã xóa tên), số liệu đối thủ, danh mục template ([B01–B12](../../templates/copy.md), [T01–T12](../../templates/image.md), bảng ghép [combos.md](../../templates/combos.md), [V01–V10](../../templates/video.md)).
-4. Brief chiến dịch cũ để tham khảo khung: `cases/2027-01-tet-duong-lich-gia-dinh/campaign-brief.md`.
+File gốc của Instructions là [instruction.md](instruction.md). Sửa ở đó, không sửa trong gói.
 
 ---
 
@@ -45,7 +45,7 @@ Mỗi nhận định có nguồn; có 5 cơ hội nội dung; dữ liệu và gi
 ### Các thao tác
 1. Chạy câu lệnh 3.1: Claude đề xuất 3 phương án và bảng so sánh.
 2. Hỏi lại chỗ chưa rõ. Chọn 1 phương án, ghi chỗ cần chỉnh.
-3. Chạy câu lệnh 3.2 để có bản chốt 1 trang theo [chien-luoc-1-trang.md](../../templates/forms/chien-luoc-1-trang.md).
+3. Chạy câu lệnh 3.2 để có bản chốt 1 trang theo [strategy-one-pager.md](../../templates/forms/strategy-one-pager.md).
 4. Trình người có thẩm quyền duyệt nếu chiến dịch có khuyến mại, ngân sách quảng cáo hoặc thông điệp về công dụng sức khỏe.
 
 ### Đầu ra
@@ -62,11 +62,11 @@ Có mục tiêu đo bằng con số; mỗi luận điểm truy ngược được
 - Bản chiến lược chốt.
 
 ### Các thao tác
-1. Chạy câu lệnh 4.1: Claude viết campaign brief theo [campaign-brief.md](../../templates/forms/campaign-brief.md) và lịch đăng theo [lich-dang.csv](../../templates/forms/lich-dang.csv).
+1. Chạy câu lệnh 4.1: Claude viết campaign brief theo [campaign-brief.md](../../templates/forms/campaign-brief.md) và lịch đăng theo [content-calendar.csv](../../templates/forms/content-calendar.csv).
 2. Kiểm lịch: hạn nộp duyệt sớm hơn ngày đăng ít nhất 2 ngày; mỗi người không quá số ấn phẩm làm được trong ngày (gợi ý: 3 bài, hoặc 2 bộ ảnh, hoặc 1 video).
-3. Chạy câu lệnh 4.2 để tạo phần A của [phiếu ấn phẩm](../../templates/forms/phieu-an-pham.md) cho từng ấn phẩm.
+3. Chạy câu lệnh 4.2 để tạo phần A của [phiếu ấn phẩm](../../templates/forms/content-ticket.md) cho từng ấn phẩm.
 4. Đọc từng phiếu, gán người viết, người làm ảnh, người làm video.
-5. Chép lịch vào [bảng theo dõi](../../templates/forms/bang-theo-doi.csv), trạng thái NHÁP.
+5. Chép lịch vào [bảng theo dõi](../../templates/forms/tracking-sheet.csv), trạng thái NHÁP.
 6. Gửi phiếu cho nhóm content. Ấn phẩm có khuyến mại ghi "chờ duyệt khuyến mại" cho đến khi có duyệt.
 
 ### Đầu ra

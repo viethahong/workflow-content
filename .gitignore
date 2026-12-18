@@ -9,7 +9,7 @@
 *.zip
 *.png
 !brand/logo/logo-*.png
-!dist/**/logo-*.png
+!dist/projects/*.zip
 !dist/skills/*.zip
 
 .DS_Store

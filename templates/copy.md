@@ -1,29 +1,27 @@
 # 12 template bài viết B01–B12
 
-Bộ này gộp 10 mẫu bài trên Drive (thư mục "Teemoon_10 Template Bài đăng Social", tạo 18/12/2026) với 2 khung riêng cho caption video và mô tả Shopee. Mỗi template gồm: dùng khi nào, khung, độ dài, ảnh đi kèm và một bài mẫu đã sửa theo [docs/rules.md](../docs/rules.md).
-
-**Vì sao đổi mã:** trên Drive các mẫu bài đánh mã T01–T10, trùng với 12 format ảnh T01–T12 của kit design. Trong quy trình, bài viết dùng mã **B**, ảnh dùng mã **T**, video dùng mã **V**.
+Bộ này gộp 10 mẫu bài trên Drive (thư mục "Teemoon_10 Template Bài đăng Social", tạo 18/12/2026) với 2 khung riêng cho caption video và mô tả Shopee. Mỗi template gồm: dùng khi nào, khung, độ dài và một bài mẫu đã sửa theo [docs/rules.md](../docs/rules.md).
 
 **Bài mẫu đã sửa gì so với Drive:** bỏ "giảm đau", "ấm sâu", "che tên 100%", "tuyệt đối"; đổi "ngày dâu" thành "ngày ấy"; số liệu chưa duyệt gắn `[CHỜ DUYỆT]`; thông tin mới chưa có trong bảng sản phẩm gắn `[cần xác minh]`.
 
 ## Bảng chọn nhanh
 
-| Mã | Dạng bài | Mục tiêu | Ảnh đi kèm (kit) | Lưu ý |
-|---|---|---|---|---|
-| B01 | Minigame điền từ | Bình luận, tag bạn | T07 | Là khuyến mại có giải: cần thể lệ và trưởng nhóm duyệt |
-| B02 | Chọn A hay B | Bình luận nhanh, biết khách thích gì | T07 | Có quà thì như B01 |
-| B03 | Hướng dẫn dùng an toàn | Lưu bài, giảm lo ngại | T04 | Bắt buộc câu dán lên lớp áo |
-| B04 | Lời nhắn đồng cảm | Thiện cảm, chia sẻ | T02, T09 | Không giá, nhắc sản phẩm tối đa 1 câu |
-| B05 | Thành phần và cách hoạt động | Hiểu sản phẩm, mua | T01, T03 | Chỉ số liệu có trong bảng sản phẩm |
-| B06 | Checklist tự chăm sóc | Lưu bài, bán chéo 3–4 SKU | T05, T12 | |
-| B07 | Review thật và chính sách | Tin tưởng, chốt đơn | T02 | Review phải là đánh giá thật, đã che tên |
-| B08 | Quà tặng | Bán hộp quà P16 | T06, T11 | Hộp có 2 cấu hình, nói đúng cấu hình |
-| B09 | Combo tiết kiệm | Tăng giá trị đơn | T08 | Giá combo, freeship phải đúng ngày đăng |
-| B10 | Đúng hay sai | Bình luận, giáo dục | T03, T07 | Đáp án theo hướng dẫn bao bì |
-| B11 | Caption video | Đi kèm video V01–V10 | — | Dưới 150 ký tự |
-| B12 | Mô tả Shopee, website | Trang sản phẩm | — | Tiêu đề dưới 120 ký tự |
+| Mã | Template bài | Mục tiêu | Lưu ý |
+|---|---|---|---|
+| B01 | Minigame điền từ | Bình luận, tag bạn | Là khuyến mại có giải: cần thể lệ và trưởng nhóm duyệt |
+| B02 | Chọn A hay B | Bình luận nhanh, biết khách thích gì | Có quà thì như B01 |
+| B03 | Hướng dẫn dùng an toàn | Lưu bài, giảm lo ngại | Bắt buộc câu dán lên lớp áo |
+| B04 | Lời nhắn đồng cảm | Thiện cảm, chia sẻ | Không giá, nhắc sản phẩm tối đa 1 câu |
+| B05 | Thành phần và cách hoạt động | Hiểu sản phẩm, mua | Chỉ số liệu có trong bảng sản phẩm |
+| B06 | Checklist tự chăm sóc | Lưu bài, bán chéo 3–4 SKU | |
+| B07 | Review thật và chính sách | Tin tưởng, chốt đơn | Review phải là đánh giá thật, đã che tên |
+| B08 | Quà tặng | Bán hộp quà P16 | Hộp có 2 cấu hình, nói đúng cấu hình |
+| B09 | Combo tiết kiệm | Tăng giá trị đơn | Giá combo, freeship phải đúng ngày đăng |
+| B10 | Đúng hay sai | Bình luận, giáo dục | Đáp án theo hướng dẫn bao bì |
+| B11 | Caption video | Đi kèm video V01–V10 | Dưới 150 ký tự |
+| B12 | Mô tả Shopee, website | Trang sản phẩm | Tiêu đề dưới 120 ký tự |
 
-**Mã cũ:** TB1 → B05 · TB2 → B04 · TB3 → B08 · TB4 → B06 (carousel là cách trình bày, chọn ở bước 6) · TB5 → B11 · TB6 → B12.
+Mã cũ (TB1–TB6, mẫu T01–T10 trên Drive) đổi theo [docs/glossary.md](../docs/glossary.md). Template ảnh đi kèm từng bài: [combos.md](combos.md).
 
 ---
 

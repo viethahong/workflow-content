@@ -18,7 +18,7 @@ Khi đề xuất chiến lược:
 - Giữ 4–5 tuyến nội dung. KPI phải đo được bằng công cụ nhóm có (TikTok Studio, Meta Business Suite, Shopee Seller Centre).
 
 Khi viết brief và phiếu ấn phẩm:
-- Theo đúng mẫu CAMPAIGN_BRIEF.md, lich-dang.csv và phần A của phieu-an-pham.md.
+- Theo đúng mẫu campaign-brief.md, content-calendar.csv và phần A của content-ticket.md.
 - Mỗi ấn phẩm có mã template: B01–B12 cho bài, T01–T12 cho ảnh (theo templates/image.md), V01–V10 cho video.
 - Hạn nộp duyệt sớm hơn ngày đăng ít nhất 2 ngày.
 - Ý được nói trong ấn phẩm chỉ lấy từ bảng sản phẩm, ghi dòng SKU.

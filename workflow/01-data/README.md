@@ -9,12 +9,12 @@ Người làm dữ liệu giữ một thứ quan trọng nhất của cả quy t
 
 ## Cài đặt một lần
 
-Cách nhanh: tải thư mục [dist/01-data](../../dist/01-data/README.md) lên Project, làm theo `README.md` trong đó. Làm tay thì theo các bước dưới.
+1. Tạo Project tên **Teemoon · Dữ liệu** (Claude hoặc ChatGPT), model theo [docs/models.md](../../docs/models.md).
+2. Tải [dist/projects/01-data.zip](../../dist/projects/01-data.zip), giải nén. Chép `INSTRUCTIONS.txt` vào Instructions của Project, tải các file còn lại lên kho tài liệu, tải thêm file từ Drive theo `README.md` trong gói. Gói gồm những file nào: [dist/README.md](../../dist/README.md).
+3. Tạo `10_DuLieuSach/Bang_San_Pham.xlsx` theo cột trong [product-table-columns.md](../../templates/forms/product-table-columns.md). Lấy [brand/product-claims.xlsx](../../brand/product-claims.xlsx) làm bản đầu tiên (đã có P01–P16).
+4. Kết nối Google Drive của nhóm vào Project.
 
-1. Tạo Project trong Claude tên **Teemoon · Dữ liệu**, chọn model theo [docs/models.md](../../docs/models.md), kết nối Google Drive.
-2. Dán [instruction.md](instruction.md) vào Project Instructions.
-3. Tải vào kho tài liệu: [docs/rules.md](../../docs/rules.md), [bang-san-pham-cot.md](../../templates/forms/bang-san-pham-cot.md), [bao-cao-doi-chieu.md](../../templates/forms/bao-cao-doi-chieu.md).
-4. Tạo `10_DuLieuSach/Bang_San_Pham.xlsx` theo cột trong [bang-san-pham-cot.md](../../templates/forms/bang-san-pham-cot.md). Lấy [brand/product-claims.xlsx](../../brand/product-claims.xlsx) làm bản đầu tiên (đã có P01–P16).
+File gốc của Instructions là [instruction.md](instruction.md). Sửa ở đó, không sửa trong gói.
 
 ## Quy trình
 
@@ -32,7 +32,7 @@ Các file gốc: danh mục sản phẩm, giá, thông số, số liệu bán, �
 3. **Đối chiếu.** Chạy câu lệnh 1.2. Claude chỉ ra chỗ các nguồn ghi khác nhau cho từng SKU.
 4. **Kiểm tay những chỗ lệch lớn.** Mở file gốc, mở trang Shopee Mall, xem bao bì thật. Claude chỉ đề xuất; người quyết.
 5. **Cập nhật bảng sản phẩm chuẩn.** Mỗi ô đã sửa ghi nguồn và ngày. Ô chưa chắc ghi `[cần xác minh]`, không để trống.
-6. **Viết báo cáo đối chiếu** theo [bao-cao-doi-chieu.md](../../templates/forms/bao-cao-doi-chieu.md) (câu lệnh 1.3).
+6. **Viết báo cáo đối chiếu** theo [data-reconciliation-report.md](../../templates/forms/data-reconciliation-report.md) (câu lệnh 1.3).
 7. **Phát hành bảng mới.**
    - Lưu bảng và báo cáo vào `10_DuLieuSach/`.
    - Thay file bảng sản phẩm trong cả 6 Project AI (Project design dùng tên `product-claims.xlsx`).

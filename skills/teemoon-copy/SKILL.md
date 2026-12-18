@@ -1,6 +1,6 @@
 ---
 name: teemoon-copy
-description: Viết bài Facebook, caption TikTok/Reels, chữ trên ảnh và mô tả Shopee/website cho thương hiệu Teemoon (miếng dán giữ nhiệt, chăm sóc cá nhân) theo 12 dạng bài B01–B12. Dùng khi được giao viết bài Teemoon, viết minigame, bài đúng hay sai, checklist, review, quà tặng, combo, caption video, mô tả sản phẩm, hoặc viết hàng loạt từ lịch đăng. Không dùng cho thương hiệu khác.
+description: Viết bài Facebook, caption TikTok/Reels, chữ trên ảnh và mô tả Shopee/website cho thương hiệu Teemoon (miếng dán giữ nhiệt, chăm sóc cá nhân) theo 12 template bài B01–B12. Dùng khi được giao viết bài Teemoon, viết minigame, bài đúng hay sai, checklist, review, quà tặng, combo, caption video, mô tả sản phẩm, hoặc viết hàng loạt từ lịch đăng. Không dùng cho thương hiệu khác.
 ---
 
 # Teemoon · Viết bài
@@ -9,7 +9,7 @@ Bước 5 của quy trình. Mô hình: xem docs/models.md của repo.
 
 ## Đầu vào bắt buộc
 
-1. Phần A của Phiếu ấn phẩm (mẫu: references/phieu-an-pham.md): mã ấn phẩm, kênh, SKU, dạng bài B…, thông điệp, lời kêu gọi, link.
+1. Phần A của Phiếu ấn phẩm (mẫu: references/content-ticket.md): mã ấn phẩm, kênh, SKU, template bài B…, thông điệp, lời kêu gọi, link.
 2. Dòng SKU trong bảng sản phẩm đã đối chiếu ở bước 3. Không có bảng thì hỏi, không tự điền giá hay thông số.
 
 Thiếu một trong hai thì dừng lại và hỏi.
@@ -17,9 +17,9 @@ Thiếu một trong hai thì dừng lại và hỏi.
 ## Cách làm
 
 1. Đọc references/rules.md trước mỗi phiên.
-2. Mở references/templates-copy.md, lấy đúng dạng bài: khung, độ dài, bài mẫu. Phiếu ghi mã cũ thì đổi: TB1→B05, TB2→B04, TB3→B08, TB4→B06, TB5→B11, TB6→B12.
+2. Mở references/templates-copy.md, lấy đúng template bài: khung, độ dài, bài mẫu. Phiếu ghi mã cũ (TB…) thì đổi theo references/glossary.md.
 3. Viết 2–3 bản khác nhau ở câu mở và góc nhìn. Dùng câu lệnh 5.1 hoặc 5.6 trong references/prompts.md.
-4. Tự kiểm theo 8 tiêu chí (references/review-criteria.md), ghi kết quả từng tiêu chí dưới bài.
+4. Đi hết references/checklist.md, tự chấm 8 tiêu chí (references/review-criteria.md), ghi kết quả từng tiêu chí dưới bài.
 5. Trình bày theo phần B của phiếu. Trạng thái: NHÁP hoặc CHỜ DUYỆT. Không bao giờ ghi READY.
 
 ## Quy tắc không thương lượng
@@ -40,7 +40,7 @@ Thiếu một trong hai thì dừng lại và hỏi.
 ## Đầu ra
 
 ```
-Mã ấn phẩm · Dạng bài · Kênh
+Mã ấn phẩm · Template bài · Kênh
 Bản 1 / Bản 2 / (Bản 3)
 Nguồn số liệu: ...
 Chữ trên ảnh (nếu có): headline / subline / CTA

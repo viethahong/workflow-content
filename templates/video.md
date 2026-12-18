@@ -8,7 +8,7 @@ Bộ này lấy từ thư mục Drive "Teemoon_10 Template Video" (tạo 18/12/2
 - Số liệu chưa duyệt gắn `[CHỜ DUYỆT]`.
 - Không quay cảnh ôm bụng đau quá mức.
 
-**Mã cũ:** TV1 → V04 · TV2 → V01 · TV3 → V03 · TV4 → V07 · TV5 → V10.
+Mã cũ (TV1–TV5) đổi theo [docs/glossary.md](../docs/glossary.md). Mọi video dùng template bài B11 cho caption ([combos.md](combos.md)).
 
 ## Bảng chọn nhanh
 
@@ -28,7 +28,7 @@ Bộ này lấy từ thư mục Drive "Teemoon_10 Template Video" (tạo 18/12/2
 ## Quy tắc chung khi quay
 
 - **Sản phẩm giữ nhiệt P01–P05:** phải có cảnh dán lên lớp áo. Không có cảnh miếng dán trên da trần, kể cả cảnh minh họa cách sai; cách sai chỉ thể hiện bằng thẻ chữ.
-- **Bao bì:** dùng sản phẩm thật, đúng mặt trước. Video AI (Veo, Kling) chỉ làm cảnh phụ không có sản phẩm, xem [prompts.md](../workflow/05-video/prompts.md) mục 7.7.
+- **Bao bì:** dùng sản phẩm thật, đúng mặt trước. Video AI (Veo, Kling) chỉ làm cảnh phụ không có sản phẩm, xem [prompts.md](../workflow/07-video/prompts.md) mục 7.7.
 - **Chữ trên màn hình:** tối đa 8 chữ một dòng, nằm trong vùng an toàn (cách mép trên 250px, mép dưới 400px).
 
 ---

@@ -9,7 +9,7 @@ Bước 7 của quy trình. Mô hình: xem docs/models.md của repo cho kịch 
 
 ## Đầu vào
 
-- Phần A của Phiếu ấn phẩm: mã, SKU, mẫu V…, thời lượng, thông điệp. Mã cũ đổi: TV1→V04, TV2→V01, TV3→V03, TV4→V07, TV5→V10.
+- Phần A của Phiếu ấn phẩm: mã, SKU, mẫu V…, thời lượng, thông điệp. Mã cũ (TV…) đổi theo references/glossary.md.
 - Dòng SKU trong bảng sản phẩm. Thiếu thì hỏi.
 - V10: câu hỏi thật của khách, đã ẩn tên.
 
@@ -18,10 +18,10 @@ Bước 7 của quy trình. Mô hình: xem docs/models.md của repo cho kịch 
 1. Đọc references/rules.md và references/templates-video.md (mục "Quy tắc chung khi quay").
 2. Viết 3 câu mở cho 3 giây đầu, chọn 1 (câu lệnh 7.2).
 3. Viết kịch bản bảng 5 cột: Giây | Hình ảnh | Lời nói | Chữ trên màn hình | Âm thanh, bám khung giây của mẫu (7.1 hoặc 7.6).
-4. Lập danh sách cảnh theo thứ tự quay thuận tiện (references/danh-sach-canh.md). Đánh dấu cảnh quay thật và cảnh có thể dùng video AI.
+4. Lập danh sách cảnh theo thứ tự quay thuận tiện (references/shot-list.md). Đánh dấu cảnh quay thật và cảnh có thể dùng video AI.
 5. Viết câu lệnh Veo/Kling cho cảnh phụ (7.7).
 6. Viết phụ đề có thời điểm và caption theo B11 (references/templates-copy.md).
-7. Tự kiểm 8 tiêu chí. Tiêu chí 4, 7, 8 chỉ chấm được khi đã có video; ghi rõ "chấm sau khi dựng". Trạng thái: CHỜ DUYỆT.
+7. Đi hết references/checklist.md, tự kiểm 8 tiêu chí (references/review-criteria.md). Tiêu chí 4, 7, 8 chỉ chấm được khi đã có video; ghi rõ "chấm sau khi dựng". Trạng thái: CHỜ DUYỆT.
 
 ## Quy tắc không thương lượng
 

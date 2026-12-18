@@ -2,7 +2,7 @@
 
 Phiên bản: ____ · Trạng thái: NHÁP / ĐÃ DUYỆT · Thời gian: ____ · Kênh: ____
 
-Khung này rút gọn từ brief Tết Dương lịch 2027 ([cases/2027-01-tet-duong-lich-gia-dinh/campaign-brief.md](../../cases/2027-01-tet-duong-lich-gia-dinh/campaign-brief.md)).
+Khung này rút gọn từ brief Tết Dương lịch 2027 ([cases/2027-01-tet-duong-lich-draft/campaign-brief.md](../../cases/2027-01-tet-duong-lich-draft/campaign-brief.md)).
 
 ## 1. Tổng quan
 Tên chiến dịch · Big idea · Thông điệp chính · Tagline · Sản phẩm hero · Sản phẩm bổ trợ · Tone & mood
@@ -34,7 +34,7 @@ Insight (ghi rõ là giả định hay có dữ liệu).
 |---|---|---|---|
 
 ## 8. Hình ảnh
-Phong cách, màu (theo guideline), yếu tố hình ảnh nên dùng, yếu tố không dùng. Format ảnh gợi ý trong T01–T12.
+Phong cách, màu (theo guideline), yếu tố hình ảnh nên dùng, yếu tố không dùng. Template ảnh gợi ý trong T01–T12.
 
 ## 9. Giọng văn
 Nên · Tránh.

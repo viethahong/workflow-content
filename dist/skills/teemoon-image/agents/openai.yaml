@@ -1,4 +1,0 @@
-interface:
-  display_name: "Teemoon · Làm ảnh"
-  short_description: "Làm ảnh social Teemoon theo template T01–T12, đúng nhận diện"
-  default_prompt: "Dùng $teemoon-image để làm bộ ảnh social Teemoon theo Phiếu ấn phẩm và xuất file PNG hoàn chỉnh."

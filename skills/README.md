@@ -12,7 +12,7 @@ Model cho từng bước: [docs/models.md](../docs/models.md).
 
 ## Cài đặt
 
-Bản để cài nằm ở [dist/skills/](../dist/skills/), đã kèm `references/`:
+Bản để cài là file `.zip` trong [dist/skills/](../dist/README.md), đã kèm `references/`:
 
 - **Claude** (claude.ai hoặc Claude Code): tải file `.zip` tương ứng lên phần Skills.
 - **ChatGPT:** nếu tài khoản có phần Skills thì tải file `.zip`; `teemoon-image` có sẵn `agents/openai.yaml`. Nếu chưa có, dán nội dung `SKILL.md` vào Instructions của Project và tải các file trong `references/` lên làm tài liệu.
@@ -21,4 +21,4 @@ Bản để cài nằm ở [dist/skills/](../dist/skills/), đã kèm `reference
 
 - Chỉ sửa `skills/<tên>/SKILL.md` ở thư mục này. File trong `references/` lấy từ file gốc trong `docs/`, `templates/`, `workflow/`, `brand/`; sửa ở file gốc.
 - Danh sách file đưa vào `references/` của từng skill nằm trong `SKILLS` của [scripts/build.py](../scripts/build.py).
-- Sửa xong chạy `python3 scripts/build.py` để sinh lại `dist/skills/`.
+- Sửa xong chạy `python3 scripts/build.py` để sinh lại file `.zip`.

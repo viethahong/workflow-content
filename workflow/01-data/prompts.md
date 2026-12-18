@@ -24,7 +24,7 @@ Chỉ liệt kê những trường có chênh lệch. Thêm mục cảnh báo: n
 
 ```
 Tôi đã quyết như sau cho các chỗ lệch: [dán quyết định].
-Viết báo cáo theo bao-cao-doi-chieu.md: tóm tắt thay đổi, danh sách chỗ đã xử lý, chỗ còn cần xác minh (ai xác minh, hạn), ấn phẩm nào đang làm bị ảnh hưởng.
+Viết báo cáo theo data-reconciliation-report.md: tóm tắt thay đổi, danh sách chỗ đã xử lý, chỗ còn cần xác minh (ai xác minh, hạn), ấn phẩm nào đang làm bị ảnh hưởng.
 ```
 
 ## 1.4 Kiểm giá hằng tuần
