@@ -1,9 +1,17 @@
-# Tài sản nặng và ảnh sản phẩm để trên Google Drive, không đưa lên GitHub
+# Tài sản thương hiệu và file nặng để trên Google Drive, không đưa lên GitHub (xem brand/README.md)
+*.pdf
 *.jpg
 *.jpeg
+*.psd
+*.ai
 *.mp4
 *.mov
 *.zip
-!04_lam_anh/kit_design_v2.0/**/logo_*.png
+*.png
+!brand/logo/logo-*.png
+!dist/**/logo-*.png
+!dist/skills/*.zip
+
 .DS_Store
 ~$*
+__pycache__/

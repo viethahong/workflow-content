@@ -1,4 +1,0 @@
-interface:
-  display_name: "Teemoon Social Design"
-  short_description: "Thiết kế ảnh social Teemoon đúng nhận diện"
-  default_prompt: "Dùng $teemoon-social-design để thiết kế bộ ảnh social Teemoon theo brief và xuất file PNG hoàn chỉnh."

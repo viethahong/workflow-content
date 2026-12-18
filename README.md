@@ -1,26 +1,37 @@
-# Quy trình làm nội dung trên mạng xã hội ứng dụng AI · Teemoon
+# Quy trình làm nội dung mạng xã hội ứng dụng AI · Teemoon
 
-Bài tập dự án: Phương tiện truyền thông & Công nghệ số. Cập nhật 18/12/2026.
+Bộ quy trình 9 bước, 4 vai trò để một nhóm làm nội dung Facebook, TikTok, Shopee cho thương hiệu Teemoon với Claude và ChatGPT. Mỗi bước có hướng dẫn cho người, Instructions dán vào Project AI, câu lệnh, checklist và mẫu bàn giao.
 
-Thư mục này chứa bộ quy trình đủ để một nhóm 4 vai trò triển khai thật: mỗi vai trò có hướng dẫn làm việc, đoạn Instructions dán vào công cụ AI, câu lệnh từng bước, mẫu bàn giao và checklist. Bản xem nhanh nằm ở [website/index.html](website/index.html).
+Bài tập dự án môn Phương tiện truyền thông & Công nghệ số. Cập nhật 18/12/2026. Bản xem nhanh: [website/index.html](website/index.html).
+
+> **AI đọc repo này:** bắt đầu ở [AGENTS.md](AGENTS.md).
+
+## Bắt đầu từ đâu
+
+| Bạn là | Đọc |
+|---|---|
+| Người mới vào nhóm | README này → [docs/rules.md](docs/rules.md) → thư mục bước của mình trong [workflow/](workflow/) |
+| Trưởng nhóm, lần đầu dựng quy trình | [docs/setup.md](docs/setup.md) |
+| Người tạo Project AI | Tải đúng một thư mục trong [dist/](dist/README.md), làm theo `README.md` trong đó |
+| Gặp mã lạ (B05, T09, V04, TB1…) | [docs/glossary.md](docs/glossary.md) |
 
 ## Sơ đồ
 
 ```mermaid
 flowchart LR
   subgraph DL[Dữ liệu]
-    B1[1. Lọc dữ liệu<br/>Haiku 5.5]
+    B1[1. Lọc dữ liệu]
   end
   subgraph CL[Chiến lược]
-    B2[2. Research<br/>Opus 5.5] --> B3[3. Chốt chiến lược<br/>Opus 5.5] --> B4[4. Viết brief<br/>Opus 5.5]
+    B2[2. Research] --> B3[3. Chốt chiến lược] --> B4[4. Viết brief]
   end
   subgraph CT[Content]
-    B5[5. Viết bài<br/>Sonnet 5.5]
-    B6[6. Làm ảnh<br/>ChatGPT Astra 6.3]
-    B7[7. Làm video<br/>Opus 5.5]
+    B5[5. Viết bài · B]
+    B6[6. Làm ảnh · T]
+    B7[7. Làm video · V]
   end
   subgraph DD[Duyệt & đăng]
-    B8[8. Kiểm & duyệt<br/>Haiku 5.5] --> B9[9. Đăng & theo dõi<br/>Haiku 5.5]
+    B8[8. Kiểm & duyệt] --> B9[9. Đăng & theo dõi]
   end
   B1 -- Dữ liệu sạch --> B2
   B4 -- Phiếu ấn phẩm --> B5
@@ -32,66 +43,81 @@ flowchart LR
   B8 -. Chưa đạt, tối đa 2 vòng .-> B5
 ```
 
-Bước 5 và 7 chạy song song. Với ấn phẩm có ảnh, bước 5 viết chữ trên ảnh và caption trước, bước 6 dùng đúng chữ đó để thiết kế.
+Bước 5 và 7 chạy song song. Với ấn phẩm có ảnh, bước 5 viết chữ trên ảnh và caption trước, bước 6 dùng đúng chữ đó để thiết kế. Mỗi ấn phẩm có một [phiếu ấn phẩm](templates/forms/phieu-an-pham.md) đi từ bước 4 đến bước 9; mỗi bước điền phần của mình.
 
-## Ai đọc gì
+Model AI cho từng bước: [docs/models.md](docs/models.md).
 
-| Vai trò | Bước | Thư mục | Công cụ AI |
+## Vai trò
+
+| Vai trò | Bước | Thư mục | Skill |
 |---|---|---|---|
-| Chuyên viên dữ liệu | 1 | [01_du_lieu](01_du_lieu/) | Claude Haiku 5.5 |
-| Trưởng nhóm nội dung (chiến lược) | 2, 3, 4 | [02_chien_luoc](02_chien_luoc/) | Claude Opus 5.5 |
-| Chuyên viên content, viết bài | 5 | [03_viet_bai](03_viet_bai/) | Claude Sonnet 5.5 |
-| Chuyên viên content, làm ảnh | 6 | [04_lam_anh](04_lam_anh/) | ChatGPT Astra 6.3 + kit design v2.0 |
-| Chuyên viên content, làm video | 7 | [05_lam_video](05_lam_video/) | Claude Opus 5.5 |
-| Chuyên viên kiểm duyệt | 8, 9 | [06_duyet_dang](06_duyet_dang/) | Claude Haiku 5.5 |
+| Chuyên viên dữ liệu | 1 | [workflow/01-data](workflow/01-data/README.md) | |
+| Trưởng nhóm nội dung (chiến lược) | 2, 3, 4 | [workflow/02-strategy](workflow/02-strategy/README.md) | |
+| Chuyên viên content, viết bài | 5 | [workflow/03-copy](workflow/03-copy/README.md) | [teemoon-copy](skills/teemoon-copy/SKILL.md) |
+| Chuyên viên content, làm ảnh | 6 | [workflow/04-image](workflow/04-image/README.md) | [teemoon-image](skills/teemoon-image/SKILL.md) |
+| Chuyên viên content, làm video | 7 | [workflow/05-video](workflow/05-video/README.md) | [teemoon-video](skills/teemoon-video/SKILL.md) |
+| Chuyên viên kiểm duyệt | 8, 9 | [workflow/06-review-publish](workflow/06-review-publish/README.md), [workflow/07-tracking](workflow/07-tracking/README.md) | |
 
 Ba việc viết bài, làm ảnh, làm video có thể do một người làm hoặc chia cho 2–3 người. Người duyệt phải khác người làm.
 
-## Mọi người đều đọc
-
-1. [QUY_TAC_CHUNG.md](QUY_TAC_CHUNG.md): từ cấm, lưu ý an toàn, trạng thái NHÁP / CHỜ DUYỆT / READY, đặt tên file, thư mục Drive.
-2. [PHIEU_AN_PHAM.md](PHIEU_AN_PHAM.md): một phiếu đi theo mỗi ấn phẩm từ bước 4 đến bước 9. Mỗi bước điền phần của mình.
-3. [00_chuan_bi](00_chuan_bi/): việc làm một lần trước chiến dịch đầu tiên.
-
-## Cấu trúc thư mục
+## Cấu trúc
 
 ```
-00_chuan_bi/        Tạo 6 Project AI, thư mục Drive, phân vai
-01_du_lieu/         Bước 1
-02_chien_luoc/      Bước 2, 3, 4
-03_viet_bai/        Bước 5 · 12 template bài viết B01–B12
-04_lam_anh/         Bước 6 · ghép từ kit "Nhân viên design" v2.0, 12 format ảnh T01–T12, ảnh theo dạng bài
-05_lam_video/       Bước 7 · 10 template video V01–V10
-06_duyet_dang/      Bước 8, 9 · 8 tiêu chí, phiếu duyệt, xử lý bình luận
-07_theo_doi/        Bảng theo dõi ấn phẩm
-08_case_ben_nang_mua_lanh/  Case áp dụng
-skills/             3 skill: viết bài, làm ảnh, làm video (kèm file zip)
-website/            Trang web giới thiệu quy trình
+AGENTS.md           Hướng dẫn cho mọi AI (CLAUDE.md trỏ về đây)
+docs/               Quy tắc chung, 8 tiêu chí duyệt, bảng mã, model, cài đặt ban đầu
+workflow/           Mỗi bước một thư mục, cùng 4 file:
+  01-data/            README.md     quy trình cho người làm
+  02-strategy/        instruction.md  dán vào Instructions của Project AI
+  03-copy/            prompts.md    câu lệnh từng thao tác
+  04-image/           checklist.md  tự kiểm trước khi bàn giao
+  05-video/
+  06-review-publish/
+  07-tracking/
+templates/          Template nội dung, cùng một khuôn
+  copy.md             12 template bài viết B01–B12
+  image.md            12 template ảnh T01–T12
+  video.md            10 template video V01–V10
+  combos.md           Bảng ghép B ↔ T ↔ V
+  forms/              Mẫu đầu ra: phiếu ấn phẩm, brief, lịch đăng, bảng theo dõi…
+brand/              Nhận diện, 3 logo PNG, bảng sản phẩm, danh mục ảnh gốc
+skills/             3 skill: teemoon-copy, teemoon-image, teemoon-video
+cases/              Case áp dụng: "Bên nàng mùa lạnh", brief giả định Tết Dương lịch 2027
+dist/               Tự sinh: gói tải lên từng Project, skill đóng gói .zip
+scripts/            build.py (sinh dist/), check_links.py (kiểm link)
+website/            Trang giới thiệu quy trình
 ```
 
-Mỗi thư mục vai trò có cùng cấu trúc:
+## Claude và ChatGPT dùng chung thế nào
 
-| File | Dùng để |
-|---|---|
-| `README.md` | Quy trình chi tiết cho người làm: đầu vào, từng thao tác, đầu ra, khi nào là xong, lỗi hay gặp |
-| `INSTRUCTION.md` | Dán vào phần Instructions của Project AI của vai trò đó |
-| `CAU_LENH.md` | Câu lệnh dùng ở từng bước, có chỗ `[...]` để điền |
-| `CHECKLIST.md` | Tự kiểm trước khi bàn giao |
-| `mau/` hoặc `TEMPLATE_*.md` | Mẫu đầu ra, template để AI và người làm điền theo |
+- **Một nguồn quy tắc:** [AGENTS.md](AGENTS.md) cho AI đọc repo (Claude Code đọc qua [CLAUDE.md](CLAUDE.md)); [docs/rules.md](docs/rules.md) cho Project AI. Không chép quy tắc sang chỗ khác.
+- **Một gói cho mỗi Project:** [dist/](dist/README.md) có sẵn Instructions và file cần tải, dùng như nhau trên Claude Projects và ChatGPT Projects.
+- **Một tờ bàn giao:** [phiếu ấn phẩm](templates/forms/phieu-an-pham.md) có phần đầu máy đọc được (mã, SKU, template, trạng thái, phiên bản). Bước trước dán phiếu vào Project của bước sau, dù bước đó chạy Claude hay ChatGPT.
+- **Một bộ mã:** B (bài), T (ảnh), V (video), định nghĩa ở [docs/glossary.md](docs/glossary.md).
 
-## Không có trong thư mục này
+## Sửa repo
 
-Ảnh sản phẩm gốc, ảnh nháp T01–T12, ảnh tham chiếu và file brand guideline đầy đủ nằm trên Google Drive (thư mục "Nhân viên design" và `01_Brand`), không đưa lên GitHub vì dung lượng lớn và là tài sản thương hiệu. Xem [04_lam_anh/README.md](04_lam_anh/README.md) để biết cần tải file nào vào Project.
+1. Sửa file gốc trong `docs/`, `workflow/`, `templates/`, `brand/`, `skills/`. Không sửa `dist/`.
+2. Chạy:
+   ```bash
+   python3 scripts/build.py
+   python3 scripts/check_links.py
+   ```
+3. Commit cả file gốc và `dist/`. Muốn GitHub tự kiểm ở mỗi lần đẩy lên, chép [scripts/github-actions-check.yml](scripts/github-actions-check.yml) vào `.github/workflows/check.yml`.
+
+Quy ước đặt tên và các nguyên tắc khác: [AGENTS.md](AGENTS.md#khi-sửa-repo).
+
+## Không có trong repo
+
+Ảnh sản phẩm gốc, ảnh mẫu T01–T12, ảnh tham chiếu, brand guideline PDF và logo vector nằm trên Google Drive (thư mục "Nhân viên design"), vì dung lượng lớn và là tài sản thương hiệu. Danh sách và đường dẫn: [brand/README.md](brand/README.md).
 
 ## Lưu ý về dữ liệu
 
-- Giá, thông số và công dụng trong bộ này lấy từ dữ liệu trên Drive ngày 17–18/12/2026. `Product_Claims.xlsx` của kit design đánh dấu mọi claim là CHỜ DUYỆT, nên trước khi đăng thật phải có người có thẩm quyền xác nhận.
+- Giá, thông số và công dụng lấy từ dữ liệu trên Drive ngày 17–18/12/2026. [brand/product-claims.xlsx](brand/product-claims.xlsx) đánh dấu mọi claim là CHỜ DUYỆT; trước khi đăng thật phải có người có thẩm quyền xác nhận.
 - Brief Tết Dương lịch 2027 là bản giả định, chưa duyệt.
-
 
 ## Case áp dụng
 
-[08_case_ben_nang_mua_lanh](08_case_ben_nang_mua_lanh/): chạy quy trình cho chiến dịch "Bên nàng mùa lạnh" (22/12/2026 – 31/01/2027). Có brief đã chốt, lịch 17 ấn phẩm, phiếu từng ấn phẩm, bài và kịch bản đợt 1, kết quả rà duyệt mẫu, bảng theo dõi và khung báo cáo.
+[cases/2026-12-ben-nang-mua-lanh](cases/2026-12-ben-nang-mua-lanh/README.md): chạy quy trình cho chiến dịch "Bên nàng mùa lạnh" (22/12/2026 – 31/01/2027). Có brief đã chốt, lịch 17 ấn phẩm, phiếu từng ấn phẩm, bài và kịch bản đợt 1, kết quả rà duyệt mẫu, bảng theo dõi và khung báo cáo.
 
 ## Nhóm
 

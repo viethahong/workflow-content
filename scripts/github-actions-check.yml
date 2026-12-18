@@ -1,0 +1,19 @@
+# Chép file này vào .github/workflows/check.yml (trên GitHub: Add file → Create new file) để bật kiểm tra tự động.
+name: Kiểm tra repo
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: dist/ khớp file gốc
+        run: python3 scripts/build.py --check
+      - name: Không có link hỏng
+        run: python3 scripts/check_links.py
