@@ -1,0 +1,14 @@
+# Mẫu bàn giao một bài social
+- Post ID / kênh / ngày dự kiến / mục tiêu:
+- SKU / đối tượng / insight / angle:
+- Nguồn claim đã duyệt (file, dòng, người duyệt):
+- Headline / subline / CTA trên ảnh:
+- Caption hoàn chỉnh / hashtag / link CTA:
+- Format / kích thước / số slide:
+- Bố cục từng slide (chữ chính xác, vị trí sản phẩm, logo, nền, lề):
+- Asset gốc (đường dẫn cụ thể) / quyền sử dụng:
+- Prompt nền nếu cần (không tạo lại bao bì, logo hoặc chữ):
+- Alt text:
+- File xuất / file nguồn / phiên bản:
+- Trạng thái: NHÁP / CHỜ DUYỆT / READY; người duyệt:
+- Điểm còn thiếu hoặc giả định:

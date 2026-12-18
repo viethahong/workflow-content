@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy trình nội dung Teemoon</title>
+<meta name="claude:search" content="Trang web giới thiệu quy trình làm nội dung 9 bước của nhóm Teemoon, chia cho 4 vai trò: dữ liệu, chiến lược, content, kiểm duyệt và đăng bài. Có sơ đồ 4 làn, thẻ từng bước ghi đầu vào, người làm, AI làm, đầu ra, điều kiện hoàn thành và câu lệnh sao chép được; phần kết quả chạy thử chiến dịch Tết Dương lịch 2027; phụ lục 23 template (gồm 12 format ảnh của kit design) và 8 tiêu chí kiểm tra. Bài tập dự án môn Phương tiện truyền thông và Công nghệ số. Còn gọi là SOP nội dung, content workflow, playbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1325);--alt:light-dark(#FFF6EE,#131c35);--card:light-dark(#ffffff,#18223f);
+--ink:light-dark(#192A56,#f4eee7);--mute:light-dark(#5b6478,#a9b1c6);--line:light-dark(#ece5dc,#28345a);
+--or:#F36E26;--orink:light-dark(#c4501a,#ff9a62);
+--d:light-dark(#192A56,#8ea7ee);--c:#F36E26;--n:#E84A6A;--r:light-dark(#3f8459,#7fc59a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--orink)}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin-inline:auto}
+.alt{background:var(--alt)}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.01em;font-weight:800}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(30px,5vw,44px)}
+h3{font-size:clamp(22px,3vw,28px);font-weight:700}
+h4{margin:0 0 6px;font-size:15px;font-weight:700}
+p{margin:12px 0 0}
+.mute{color:var(--mute)}
+.center{text-align:center}
+.sub{font-size:clamp(18px,2.3vw,22px);line-height:1.4;font-weight:500;max-width:36em;margin:16px auto 0;color:var(--mute)}
+.lead{font-size:18px;max-width:42em}
+.always{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;max-width:1080px;margin:clamp(28px,4vw,44px) auto 0;text-align:center}
+.always b{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--orink)}
+.always span{color:var(--mute);font-size:16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:52px}
+nav b{font-weight:800;white-space:nowrap}
+nav .scroll{display:flex;gap:18px;margin-left:auto;font-size:14px;scrollbar-width:none;overflow-x:auto}
+nav .scroll a{color:var(--ink);text-decoration:none;opacity:.78;white-space:nowrap;padding:14px 0}
+nav .scroll a:hover,nav .scroll a.on{opacity:1;color:var(--orink)}
+
+/* hero + flow */
+.hero{padding-top:clamp(40px,6vw,72px)}
+.links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:18px}
+.links a{text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--or);color:#fff !important}
+.btn:hover{text-decoration:none !important;filter:brightness(1.06)}
+.flowbox{max-width:1160px;margin:clamp(32px,5vw,52px) auto 0;text-align:left}
+.flowbox h2{font-size:clamp(24px,3.4vw,30px)}
+.flowbox .cap{font-size:16px;color:var(--mute);margin-top:8px}
+.flow{margin-top:18px;overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.flow svg{display:block;width:100%;min-width:960px;height:auto}
+.hint{display:none;font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:960px){.hint{display:block}}
+.lane-d{fill:color-mix(in srgb,var(--d) 7%,transparent)}
+.lane-c{fill:color-mix(in srgb,var(--c) 8%,transparent)}
+.lane-n{fill:color-mix(in srgb,var(--n) 7%,transparent)}
+.lane-r{fill:color-mix(in srgb,var(--r) 8%,transparent)}
+.sep{stroke:var(--line);stroke-width:1}
+.box{fill:var(--card);stroke-width:2}
+.st-d{stroke:var(--d)}.st-c{stroke:var(--c)}.st-n{stroke:var(--n)}.st-r{stroke:var(--r)}
+.fd{fill:var(--d)}.fc{fill:var(--orink)}.fn{fill:var(--n)}.fr{fill:var(--r)}
+.t{fill:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.m{fill:var(--mute);font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.ln{fill:none;stroke:var(--mute);stroke-width:2}
+.loop{fill:none;stroke:var(--r);stroke-width:2;stroke-dasharray:6 5}
+.ah{fill:var(--mute)}.ahr{fill:var(--r)}
+.flow a:hover .box,.flow a:focus .box{stroke-width:3.5}
+.flow a:focus{outline:none}
+
+/* prep */
+.prep{counter-reset:p;list-style:none;padding:0;margin:36px 0 0;display:grid;gap:44px}
+.prep>li{counter-increment:p}
+.prep>li>h3::before{content:counter(p) ". ";color:var(--orink)}
+.people{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+@media(min-width:560px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.people{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.person{background:var(--card);border-radius:22px;padding:22px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.person h4{font-size:19px;margin:0}
+.person .k{margin-top:12px;font-size:14px;color:var(--mute)}
+.person .v{font-size:15px;font-weight:600}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:20px}
+.folders div{background:var(--card);border-radius:18px;padding:16px 20px;font-size:15px}
+.folders b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px}
+
+/* cards */
+.phase{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;margin-top:clamp(44px,6vw,64px)}
+.phase .dot{width:12px;height:12px;margin:0}
+.phase span.mute{font-weight:500;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);margin-top:16px;scroll-margin-top:72px}
+.card .top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.bd{background:#192A56}.bc{background:#E2581A}.bn{background:#D63A5A}.br{background:#3a7a52}
+.card .ttl{flex:1 1 260px}
+.card .role{font-size:14px;font-weight:600;color:var(--mute)}
+.done{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.done input{width:18px;height:18px;margin:0;accent-color:#3a7a52}
+.card.is-done{border-color:var(--r)}
+.card.is-done .num{background:#3a7a52}
+.card.is-done .done{border-color:var(--r);color:var(--r)}
+.rows{margin:20px 0 0}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 0;border-top:1px solid var(--line)}
+@media(min-width:700px){.rows>div{grid-template-columns:140px minmax(0,1fr);gap:20px}}
+.rows dt{font-weight:700;font-size:15px}
+.rows dd{margin:0;font-size:16px}
+.rows ol{margin:0;padding-left:20px}
+.rows li+li{margin-top:3px}
+.rows .warn dt{color:var(--orink)}
+.tool{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;background:color-mix(in srgb,var(--or) 14%,transparent);color:var(--orink);margin-right:6px;white-space:nowrap}
+code.f{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--alt);padding:1px 7px;border-radius:6px;white-space:nowrap}
+.prompt{margin-top:18px;border-radius:18px;background:#121a30;color:#e9e4dc;overflow:hidden}
+.prompt .ph{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;font-size:14px;color:#aab3cc;border-bottom:1px solid #26304d}
+.prompt .ph span{flex:1}
+.copy{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#26304d;color:#fff;font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.copy:hover{background:#34406a}
+.copy:focus-visible,button:focus-visible,a:focus-visible,.done:focus-within{outline:3px solid var(--or);outline-offset:2px}
+pre{margin:0;padding:16px 20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+
+.kit{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--alt)}
+.kit summary{cursor:pointer;padding:14px 20px;font-weight:700;font-size:16px;min-height:44px;list-style-position:inside}
+.kit summary:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:18px}
+.kitbody{padding:0 20px 18px;font-size:16px}
+.kitbody h4{margin:16px 0 6px;font-size:15px}
+.kitbody ol,.kitbody ul{margin:0;padding-left:20px}
+.kitbody li+li{margin-top:4px}
+.kitbody p{margin:0}
+.tbl{overflow-x:auto;margin-top:16px}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:14px;color:var(--mute)}
+.tbl tr:last-child td{border-bottom:0}
+
+/* run */
+.run{margin-top:clamp(36px,5vw,52px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--line)}
+.run .tag{font-size:14px;font-weight:700;color:var(--orink)}
+.run h3{font-size:clamp(20px,2.6vw,24px);margin-top:4px}
+.bars{margin-top:20px;display:grid;gap:10px;max-width:720px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.bar.me i,.bars.or i{background:var(--or)}
+.bar.me{font-weight:700}
+.bar b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.issues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px;padding:0;list-style:none}
+.issues li{background:var(--card);border-radius:18px;padding:18px 20px;font-size:16px}
+.issues b{display:block;margin-bottom:4px}
+.ex{margin-top:18px;background:var(--card);border-radius:22px;padding:22px 26px;font-size:17px;max-width:760px}
+
+/* appendix */
+.apx{margin-top:clamp(40px,5vw,56px)}
+.apx>h3 small{font-size:15px;font-weight:600;color:var(--mute);margin-left:8px}
+.gal{margin-top:24px;scroll-margin-top:72px}
+.gal .head{display:flex;align-items:end;gap:12px}
+.gal .head h4{flex:1;font-size:19px;margin:0}
+.nb{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font-size:20px;cursor:pointer}
+.nb:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 8px;scrollbar-width:thin}
+.tc{flex:0 0 min(84%,290px);scroll-snap-align:start;background:var(--alt);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.tc .code{font-weight:800;color:var(--orink);font-size:15px}
+.tc h5{margin:0;font-size:18px;line-height:1.25}
+.tc .meta{font-size:14px;color:var(--mute)}
+.tc p{margin:0;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+.sw div{display:flex;align-items:center;gap:10px;font-size:15px}
+.sw i{width:32px;height:32px;border-radius:50%;border:1px solid var(--line)}
+.crit{counter-reset:c;list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 36px}
+.crit li{counter-increment:c;font-size:16px}
+.crit li::before{content:counter(c);display:block;font-size:40px;font-weight:800;line-height:1;color:var(--or);margin-bottom:6px}
+.crit b{display:block;font-size:18px;margin-bottom:4px}
+
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <b>Teemoon</b>
+    <div class="scroll">
+      <a href="#so-do">Sơ đồ</a>
+      <a href="#chuan-bi">Chuẩn bị</a>
+      <a href="#cac-buoc">9 bước</a>
+      <a href="#chay-thu">Chạy thử</a>
+      <a href="#phu-luc">Phụ lục</a>
+    </div>
+  </div>
+</nav>
+
+<!-- LỚP 1: TỔNG QUAN -->
+<header class="band hero center">
+  <div class="wrap">
+    <h1>Quy trình làm nội dung trên mạng xã hội ứng dụng AI</h1>
+    <p class="sub">Bài tập dự án: Phương tiện truyền thông &amp; Công nghệ số</p>
+    <div class="links">
+      <a class="btn" href="#so-do">Xem sơ đồ</a>
+      <a href="#chuan-bi">Chuẩn bị ban đầu ›</a>
+    </div>
+  </div>
+
+  <div class="flowbox" id="so-do">
+    <h2>Sơ đồ quy trình</h2>
+    <p class="cap">Mỗi làn là một vai trò. Mỗi ô ghi số bước, việc cần làm, công cụ AI dùng và file giao cho bước sau. Bấm vào ô để xem chi tiết bước đó.</p>
+    <div class="flow">
+      <svg viewBox="0 0 1200 645" role="img" aria-labelledby="flowT">
+        <title id="flowT">Sơ đồ 9 bước qua 4 vai trò. Dữ liệu: bước 1. Chiến lược: bước 2 đến 4. Content: bước 5 và 7 làm song song, bước 6 làm ảnh sau khi bước 5 viết xong chữ. Duyệt và đăng: bước 8 và 9. Bài chưa đạt ở bước 8 được trả về bước 5 đến 7 để sửa, tối đa 2 vòng.</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="ah"/></marker>
+          <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="ahr"/></marker>
+        </defs>
+        <!-- lanes -->
+        <rect class="lane-d" x="0" y="10" width="1200" height="110"/>
+        <rect class="lane-c" x="0" y="120" width="1200" height="110"/>
+        <rect class="lane-n" x="0" y="230" width="1200" height="250"/>
+        <rect class="lane-r" x="0" y="480" width="1200" height="110"/>
+        <line class="sep" x1="0" x2="1200" y1="120" y2="120"/>
+        <line class="sep" x1="0" x2="1200" y1="230" y2="230"/>
+        <line class="sep" x1="0" x2="1200" y1="480" y2="480"/>
+        <text class="t" x="18" y="62" font-size="16" font-weight="800">Dữ liệu</text>
+        <text class="m" x="18" y="82" font-size="12.5">Chuyên viên dữ liệu</text>
+        <text class="t" x="18" y="172" font-size="16" font-weight="800">Chiến lược</text>
+        <text class="m" x="18" y="192" font-size="12.5">Trưởng nhóm nội dung</text>
+        <text class="t" x="18" y="345" font-size="16" font-weight="800">Content</text>
+        <text class="m" x="18" y="365" font-size="12.5">Chuyên viên content</text>
+        <text class="t" x="18" y="532" font-size="16" font-weight="800">Duyệt &amp; đăng</text>
+        <text class="m" x="18" y="552" font-size="12.5">Chuyên viên kiểm duyệt</text>
+
+        <!-- connectors -->
+        <path class="ln" d="M291 65 H375 V127" marker-end="url(#ah)"/>
+        <path class="ln" d="M441 175 H457" marker-end="url(#ah)"/>
+        <path class="ln" d="M591 175 H607" marker-end="url(#ah)"/>
+        <path class="ln" d="M675 221 V435"/>
+        <path class="ln" d="M675 275 H753" marker-end="url(#ah)"/>
+        <path class="ln" d="M825 309 V319" marker-end="url(#ah)"/>
+        <path class="ln" d="M675 435 H753" marker-end="url(#ah)"/>
+        <path class="ln" d="M895 275 H975 V487" marker-end="url(#ah)"/>
+        <path class="ln" d="M895 355 H975"/>
+        <path class="ln" d="M895 435 H975"/>
+        <path class="ln" d="M1041 535 H1057" marker-end="url(#ah)"/>
+        <path class="loop" d="M975 581 V612 H825 V471" marker-end="url(#ahr)"/>
+        <text class="fr" x="840" y="634" font-size="12.5" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Chưa đạt: trả lại người làm sửa, tối đa 2 vòng</text>
+
+        <!-- step boxes: normal ±66 x ±46 -->
+        <a href="#b1"><rect class="box st-d" x="159" y="19" width="132" height="92" rx="12"/>
+          <text class="fd" x="225" y="43" text-anchor="middle" font-size="13" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Bước 1</text>
+          <text class="t" x="225" y="63" text-anchor="middle" font-size="14" font-weight="700">Lọc dữ liệu</text>
+          <text class="m" x="225" y="81" text-anchor="middle" font-size="12">Claude Haiku 5.5</text>
+          <text class="t" x="225" y="99" text-anchor="middle" font-size="12" font-weight="600">→ Dữ liệu sạch</text></a>
+
+        <a href="#b2"><rect class="box st-c" x="309" y="129" width="132" height="92" rx="12"/>
+          <text class="fc" x="375" y="153" text-anchor="middle" font-size="13" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Bước 2</text>
+          <text class="t" x="375" y="173" text-anchor="middle" font-size="14" font-weight="700">Research</text>
+          <text class="m" x="375" y="191" text-anchor="middle" font-size="12">Claude Opus 5.5</text>
+          <text class="t" x="375" y="209" text-anchor="middle" font-size="12" font-weight="600">→ Bản research</text></a>
+
+        <a href="#b3"><rect class="box st-c" x="459" y="129" width="132" height="92" rx="12"/>
+          <text class="fc" x="525" y="153" text-anchor="middle" font-size="13" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Bước 3</text>
+          <text class="t" x="525" y="173" text-anchor="middle" font-size="14" font-weight="700">Chốt chiến lược</text>
+          <text class="m" x="525" y="191" text-anchor="middle" font-size="12">Claude Opus 5.5</text>
+          <text class="t" x="525" y="209" text-anchor="middle" font-size="12" font-weight="600">→ Chiến lược chốt</text></a>
+
+        <a href="#b4"><rect class="box st-c" x="609" y="129" width="132" height="92" rx="12"/>
+          <text class="fc" x="675" y="153" text-anchor="middle" font-size="13" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Bước 4</text>
+          <text class="t" x="675" y="173" text-anchor="middle" font-size="14" font-weight="700">Viết brief</text>
+          <text class="m" x="675" y="191" text-anchor="middle" font-size="12">Claude Opus 5.5</text>
+          <text class="t" x="675" y="209" text-anchor="middle" font-size="12" font-weight="600">→ Brief, lịch đăng</text></a>
+
+        <!-- content boxes: ±70 x ±34 -->
+        <a href="#b5"><rect class="box st-n" x="755" y="241" width="140" height="68" rx="12"/>
+          <text class="t" x="825" y="263" text-anchor="middle" font-size="13" font-weight="700"><tspan class="fn" font-weight="800">Bước 5</tspan> · Viết bài</text>
+          <text class="m" x="825" y="281" text-anchor="middle" font-size="12">Claude Sonnet 5.5</text>
+          <text class="t" x="825" y="299" text-anchor="middle" font-size="12" font-weight="600">→ Bài, chữ trên ảnh</text></a>
+
+        <a href="#b6"><rect class="box st-n" x="755" y="321" width="140" height="68" rx="12"/>
+          <text class="t" x="825" y="343" text-anchor="middle" font-size="13" font-weight="700"><tspan class="fn" font-weight="800">Bước 6</tspan> · Làm ảnh</text>
+          <text class="m" x="825" y="361" text-anchor="middle" font-size="12">ChatGPT Astra 6.3</text>
+          <text class="t" x="825" y="379" text-anchor="middle" font-size="12" font-weight="600">→ Ảnh nháp</text></a>
+
+        <a href="#b7"><rect class="box st-n" x="755" y="401" width="140" height="68" rx="12"/>
+          <text class="t" x="825" y="423" text-anchor="middle" font-size="13" font-weight="700"><tspan class="fn" font-weight="800">Bước 7</tspan> · Làm video</text>
+          <text class="m" x="825" y="441" text-anchor="middle" font-size="12">Claude Opus 5.5</text>
+          <text class="t" x="825" y="459" text-anchor="middle" font-size="12" font-weight="600">→ Video nháp</text></a>
+
+        <a href="#b8"><rect class="box st-r" x="909" y="489" width="132" height="92" rx="12"/>
+          <text class="fr" x="975" y="513" text-anchor="middle" font-size="13" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Bước 8</text>
+          <text class="t" x="975" y="533" text-anchor="middle" font-size="14" font-weight="700">Kiểm &amp; duyệt</text>
+          <text class="m" x="975" y="551" text-anchor="middle" font-size="12">Claude Haiku 5.5</text>
+          <text class="t" x="975" y="569" text-anchor="middle" font-size="12" font-weight="600">→ Bản đã duyệt</text></a>
+
+        <a href="#b9"><rect class="box st-r" x="1059" y="489" width="132" height="92" rx="12"/>
+          <text class="fr" x="1125" y="513" text-anchor="middle" font-size="13" font-weight="800" font-family="Be Vietnam Pro, sans-serif">Bước 9</text>
+          <text class="t" x="1125" y="533" text-anchor="middle" font-size="14" font-weight="700">Đăng &amp; theo dõi</text>
+          <text class="m" x="1125" y="551" text-anchor="middle" font-size="12">Claude Haiku 5.5</text>
+          <text class="t" x="1125" y="569" text-anchor="middle" font-size="12" font-weight="600">→ Bài đã đăng</text></a>
+      </svg>
+    </div>
+    <p class="hint">Kéo ngang để xem đủ sơ đồ.</p>
+  </div>
+
+  <div class="always">
+    <div><b>9 bước</b><span>từ dữ liệu đến bài đăng</span></div>
+    <div><b>4 vai trò</b><span>mỗi vai trò dùng công cụ AI riêng</span></div>
+    <div><b>23 template</b><span>6 bài viết, 12 format ảnh, 5 video</span></div>
+  </div>
+</header>
+
+<!-- CHUẨN BỊ -->
+<section class="band alt" id="chuan-bi">
+  <div class="wrap">
+    <h2>Chuẩn bị ban đầu</h2>
+    <p class="lead mute">Làm một lần trước chiến dịch đầu tiên. Các chiến dịch sau dùng lại.</p>
+    <ol class="prep">
+      <li>
+        <h3>Phân 4 vai trò</h3>
+        <p>Người làm bài và người duyệt bài phải là hai người khác nhau. Nếu thiếu người, một người có thể kiêm Dữ liệu và Chiến lược.</p>
+        <div class="people">
+          <div class="person"><h4><span class="dot" style="background:var(--d)"></span>Dữ liệu</h4>
+            <div class="k">Ai làm</div><div class="v">Chuyên viên dữ liệu</div>
+            <div class="k">Phụ trách</div><div class="v">Bước 1</div>
+            <div class="k">AI dùng</div><div class="v">Claude Haiku 5.5</div></div>
+          <div class="person"><h4><span class="dot" style="background:var(--c)"></span>Chiến lược</h4>
+            <div class="k">Ai làm</div><div class="v">Trưởng nhóm nội dung</div>
+            <div class="k">Phụ trách</div><div class="v">Bước 2, 3, 4</div>
+            <div class="k">AI dùng</div><div class="v">Claude Opus 5.5</div></div>
+          <div class="person"><h4><span class="dot" style="background:var(--n)"></span>Content</h4>
+            <div class="k">Ai làm</div><div class="v">Chuyên viên content</div>
+            <div class="k">Phụ trách</div><div class="v">Bước 5, 6, 7</div>
+            <div class="k">AI dùng</div><div class="v">Sonnet 5.5 viết bài · ChatGPT Astra 6.3 làm ảnh · Opus 5.5 làm video</div></div>
+          <div class="person"><h4><span class="dot" style="background:var(--r)"></span>Duyệt &amp; đăng</h4>
+            <div class="k">Ai làm</div><div class="v">Chuyên viên kiểm duyệt</div>
+            <div class="k">Phụ trách</div><div class="v">Bước 8, 9</div>
+            <div class="k">AI dùng</div><div class="v">Claude Haiku 5.5</div></div>
+        </div>
+      </li>
+      <li>
+        <h3>Tạo 6 Project AI, mỗi vai trò một Project</h3>
+        <p>Mỗi AI chỉ đọc tài liệu và quy tắc của việc mình nên câu lệnh ngắn hơn, ít nhầm hơn. Instructions và danh sách tài liệu cần tải của từng Project nằm trong thư mục GitHub <code class="f">teemoon-quy-trinh-noi-dung</code>.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Project</th><th>Công cụ</th><th>Ai dùng</th></tr></thead>
+          <tbody>
+            <tr><td>Teemoon · Dữ liệu</td><td>Claude Haiku 5.5 + Google Drive</td><td>Dữ liệu</td></tr>
+            <tr><td>Teemoon · Chiến lược</td><td>Claude Opus 5.5</td><td>Trưởng nhóm</td></tr>
+            <tr><td>Teemoon · Viết bài</td><td>Claude Sonnet 5.5</td><td>Content (viết)</td></tr>
+            <tr><td>Teemoon Social Content + Design</td><td>ChatGPT Astra 6.3 + kit design v2.0</td><td>Content (ảnh)</td></tr>
+            <tr><td>Teemoon · Video</td><td>Claude Opus 5.5</td><td>Content (video)</td></tr>
+            <tr><td>Teemoon · Duyệt &amp; đăng</td><td>Claude Haiku 5.5</td><td>Kiểm duyệt</td></tr>
+          </tbody>
+        </table></div>
+        <p>Cả 6 Project đều tải file quy tắc chung và bảng sản phẩm chuẩn. Bảng sản phẩm đổi thì người làm dữ liệu thay file trong cả 6 Project.</p>
+      </li>
+      <li>
+        <h3>Tạo thư mục trên Drive</h3>
+        <p>Mỗi bước lưu kết quả vào đúng thư mục để người làm bước sau biết lấy ở đâu.</p>
+        <div class="folders">
+          <div><b>10_DuLieuSach</b>Bảng sản phẩm chuẩn, báo cáo đối chiếu (bước 1)</div>
+          <div><b>20_ChienLuoc</b>Research, chiến lược, brief, lịch đăng, phiếu ấn phẩm (bước 2–4)</div>
+          <div><b>30_BanNhap</b>Thư mục con <code class="f">bai</code>, <code class="f">anh</code>, <code class="f">video</code> (bước 5–7)</div>
+          <div><b>40_DaDuyet</b>Bản READY, dùng để đăng. Chỉ người duyệt ghi (bước 8)</div>
+          <div><b>Nhân viên design</b>Kit design v2.0: brand, ảnh gốc, format ảnh, ảnh mẫu. Không ghi đè</div>
+        </div>
+        <p>Tên file: <code class="f">YYYYMMDD_Kenh_SKU_MaAnPham_v01</code>. Ví dụ, <code class="f">20261228_TT_P01_TET27-08_v02</code> là bản thứ hai của video TikTok mã TET27-08 về miếng dán bụng kinh, đăng ngày 28/12/2026. Ảnh thêm kích thước và số slide trước số phiên bản.</p>
+      </li>
+      <li>
+        <h3>Dùng chung một phiếu ấn phẩm và 4 trạng thái</h3>
+        <p>Mỗi ấn phẩm có một phiếu đi từ bước 4 đến bước 9, mỗi người điền đúng phần của mình: A brief (trưởng nhóm), B chữ (người viết), C ảnh (người làm ảnh), D video (người làm video), E duyệt, F đăng. Phiếu gộp brief ấn phẩm và mẫu <code class="f">Post_Brief.md</code> của kit design.</p>
+        <p>Trạng thái: <b>NHÁP</b> → <b>CHỜ DUYỆT</b> → <b>READY</b> → <b>ĐÃ ĐĂNG</b>. Chỉ người duyệt được ghi READY, AI không bao giờ ghi READY.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- LỚP 2</ol>
+  </div>
+</section>
+
+<!-- LỚP 2: 9 BƯỚC -->
+<section class="band" id="cac-buoc">
+  <div class="wrap">
+    <h2>9 bước</h2>
+    <p class="lead mute">Mỗi bước có cùng một khuôn: nhận gì, người làm gì, AI làm gì, giao gì, khi nào là xong, và câu lệnh để chạy. Mỗi ấn phẩm có một phiếu đi theo từ bước 4 đến bước 9. Đánh dấu "Xong" khi làm xong bước đó.</p>
+
+    <div class="phase"><span class="dot" style="background:var(--d)"></span>Dữ liệu <span class="mute">· bước 1</span></div>
+
+    <article class="card" id="b1">
+      <div class="top"><span class="num bd">1</span><div class="ttl"><div class="role">Chuyên viên dữ liệu</div><h3>Gom, đối chiếu và lọc trùng dữ liệu</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Các file gốc trên Drive: danh mục sản phẩm, giá, thông số, số liệu bán, ảnh, đánh giá của khách, link.</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Đưa dữ liệu mới vào Drive, chạy lại file cào nếu cần.</li><li>Chạy câu lệnh. Mở file gốc kiểm những chỗ lệch lớn: giá, quy cách, thông số.</li><li>Chốt nguồn chuẩn, cập nhật bảng sản phẩm P01–P16.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Haiku 5.5</span>Đọc cả thư mục, liệt kê file trùng, chỉ ra chỗ các nguồn ghi khác nhau, đề xuất nguồn nên dùng.</dd></div>
+        <div><dt>Đầu ra</dt><dd>Bảng dữ liệu sạch và danh sách chỗ lệch đã xử lý. Lưu vào <code class="f">10_DuLieuSach</code>, báo cho trưởng nhóm.</dd></div>
+        <div><dt>Xong khi</dt><dd>Mỗi loại dữ liệu có đúng một nguồn chuẩn. Chỗ lệch nào cũng có cách xử lý.</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Haiku 5.5</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Đọc toàn bộ thư mục Drive [link thư mục].
+
+1. Kiểm kê: mỗi file ghi tên, nội dung chính trong 1 câu, ngày cập nhật.
+2. Lọc trùng: với từng loại dữ liệu (danh mục sản phẩm, giá, thông số, số liệu bán, ảnh, đánh giá, link), cho biết đang nằm ở những file nào, file nào trùng hẳn nhau, và nên chọn file nào làm chuẩn, vì sao.
+3. Đối chiếu: với từng sản phẩm P01–P16, chỉ ra chỗ các nguồn ghi khác nhau về giá, quy cách, số miếng, nhiệt độ, thời gian, tên trên bao bì. Ghi rõ nguồn nào ghi gì và nên dùng số nào.
+4. Cảnh báo: nội dung trái hướng dẫn an toàn, câu chữ chưa có căn cứ, link không phải của shop chính hãng.
+5. File nào mới hoặc thay đổi từ ngày [ngày kiểm lần trước].
+
+Trình bày bằng bảng. Chỉ ghi điều có trong file. File nào không đọc được thì nói rõ.</pre></div>
+    </article>
+
+    <div class="phase"><span class="dot" style="background:var(--c)"></span>Chiến lược <span class="mute">· bước 2 đến 4</span></div>
+
+    <article class="card" id="b2">
+      <div class="top"><span class="num bc">2</span><div class="ttl"><div class="role">Trưởng nhóm nội dung</div><h3>Research thị trường, đối thủ, sản phẩm và khách hàng</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Dữ liệu sạch trong <code class="f">10_DuLieuSach</code> (bước 1) và câu hỏi của chiến dịch: bán gì, cho ai, dịp nào.</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Bật tìm kiếm web, chạy câu lệnh.</li><li>Mở link kiểm những số quan trọng.</li><li>Bỏ nhận định không có nguồn.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Opus 5.5</span>Tổng hợp bốn mảng từ dữ liệu sẵn có và từ web, rút ra 5 cơ hội nội dung.</dd></div>
+        <div><dt>Đầu ra</dt><dd>Bản research khoảng 2 trang. Lưu vào <code class="f">20_ChienLuoc</code>.</dd></div>
+        <div><dt>Xong khi</dt><dd>Mỗi nhận định có nguồn. Dữ liệu và giả thuyết được tách riêng.</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Opus 5.5, bật tìm kiếm web</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Tôi cần research cho [chiến dịch, thời gian]. Dùng dữ liệu trong Project (bảng sản phẩm, 819 đánh giá Shopee, số liệu đối thủ tháng 12/2026, các bài review) và tìm thêm trên web.
+
+1. Thị trường: xu hướng của nhóm [miếng dán giữ nhiệt / chăm sóc cá nhân] ở Việt Nam, mùa vụ trong giai đoạn này, khách thường mua ở kênh nào.
+2. Đối thủ: lập bảng gồm tên đối thủ, sản phẩm cạnh tranh, giá, điểm mạnh, cách họ làm nội dung, và khoảng trống Teemoon có thể chiếm. Tối thiểu gồm [HANGY, Ngải cứu Dưỡng sinh 88, ...].
+3. Sản phẩm Teemoon: điểm mạnh, điểm yếu của từng sản phẩm chính theo đánh giá của khách; giá so với đối thủ.
+4. Khách hàng: chia 3–4 nhóm. Với mỗi nhóm, nêu nhu cầu, điều làm họ ngần ngại, câu hỏi hay gặp (trích nguyên văn đánh giá) và lúc nào họ dùng sản phẩm.
+5. Rút ra 5 cơ hội nội dung.
+
+Mỗi nhận định ghi nguồn. Đánh dấu rõ chỗ nào là dữ liệu, chỗ nào là giả thuyết. Không tự đặt ra số liệu.</pre></div>
+    </article>
+
+    <article class="card" id="b3">
+      <div class="top"><span class="num bc">3</span><div class="ttl"><div class="role">Trưởng nhóm nội dung</div><h3>Đề xuất và chốt chiến lược</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Bản research (bước 2), brand guideline, mục tiêu kinh doanh của chiến dịch.</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Chạy lượt đầu, đọc 3 phương án và bảng so sánh.</li><li>Hỏi lại chỗ chưa rõ, chọn một phương án, chỉnh.</li><li>Chạy lượt hai lấy bản chốt. Trình duyệt nếu cần.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Opus 5.5</span>Đề xuất 3 hướng, so sánh, khuyến nghị một. Viết bản chốt 1 trang.</dd></div>
+        <div><dt>Đầu ra</dt><dd>Bản chiến lược chốt 1 trang. Lưu vào <code class="f">20_ChienLuoc</code>.</dd></div>
+        <div><dt>Xong khi</dt><dd>Có mục tiêu đo bằng con số. Mỗi luận điểm truy ngược được về dữ liệu hoặc research.</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Opus 5.5 · lượt đầu</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Dựa trên bản research, bảng sản phẩm và brand guideline. Mục tiêu: [mục tiêu kinh doanh, thời gian, nguồn lực].
+
+Đề xuất 3 phương án chiến lược khác nhau. Mỗi phương án gồm: ý tưởng chính và thông điệp, sản phẩm trọng tâm, 4–5 tuyến nội dung kèm tỷ trọng, vai trò của từng kênh (Facebook, TikTok, Shopee, website), KPI có con số, và rủi ro chính.
+
+Sau đó so sánh 3 phương án theo 4 tiêu chí: bám dữ liệu đến đâu, khác đối thủ ở đâu, nhóm 4 người có làm nổi không, rủi ro thế nào. Cuối cùng nói phương án nào nên chọn và vì sao.</pre></div>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · lượt hai, sau khi đã chọn</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Tôi chọn phương án [X], chỉnh thêm như sau: [...]. Viết bản chiến lược chốt, gọn trong 1 trang.</pre></div>
+    </article>
+
+    <article class="card" id="b4">
+      <div class="top"><span class="num bc">4</span><div class="ttl"><div class="role">Trưởng nhóm nội dung</div><h3>Viết brief cho từng ấn phẩm</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Bản chiến lược chốt (bước 3).</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Chạy câu lệnh với bản chiến lược chốt.</li><li>Đọc lịch và từng brief, gán người làm.</li><li>Chép lịch vào bảng theo dõi.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Opus 5.5</span>Viết campaign brief, chia lịch đăng, viết brief từng ấn phẩm kèm mã template.</dd></div>
+        <div><dt>Đầu ra</dt><dd>Campaign brief, lịch đăng và phiếu ấn phẩm cho từng ấn phẩm (phần A). Lưu vào <code class="f">20_ChienLuoc</code>, giao cho nhóm content.</dd></div>
+        <div><dt>Xong khi</dt><dd>Ấn phẩm nào cũng có phiếu, mã template (TB, T01–T12, TV), người làm, hạn nộp. Hạn nộp sớm hơn ngày đăng ít nhất 2 ngày.</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Opus 5.5</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Đây là chiến lược đã chốt: [dán]. Hãy triển khai cho [tên chiến dịch, thời gian], theo khung của Campaign Brief Tết Dương lịch 2027.
+
+1. Campaign brief: tên, ý tưởng, thông điệp, tagline, sản phẩm và vai trò của từng sản phẩm, các tuyến nội dung và tỷ trọng, các giai đoạn, danh sách ấn phẩm, KPI, những điều bắt buộc.
+2. Lịch ấn phẩm, mỗi dòng gồm: mã, ngày đăng, kênh, giai đoạn, sản phẩm, định dạng, mã template, ý tưởng trong 1 câu, người làm, hạn nộp duyệt.
+3. Brief cho từng ấn phẩm, không quá nửa trang: mục tiêu, thông điệp dưới 15 chữ, tối đa 3 ý lấy từ bảng sản phẩm, template dùng, ảnh gốc cần dùng, màu, lời kêu gọi và link, điều bắt buộc và điều cấm.
+
+Ấn phẩm nào có khuyến mại thì ghi "chờ duyệt khuyến mại".</pre></div>
+    </article>
+
+    <div class="phase"><span class="dot" style="background:var(--n)"></span>Content <span class="mute">· bước 5 và 7 làm song song; ấn phẩm có ảnh thì bước 5 viết chữ trước, bước 6 làm ảnh sau</span></div>
+
+    <article class="card" id="b5">
+      <div class="top"><span class="num bn">5</span><div class="ttl"><div class="role">Chuyên viên content</div><h3>Viết bài theo template</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Phiếu ấn phẩm, phần A (bước 4), và template bài viết TB1–TB6 ghi trong phiếu. Xem <a href="#tpl-bai">Phụ lục A</a>.</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Mở brief, lấy đúng template.</li><li>Chạy câu lệnh, nhận 3 bản.</li><li>Chọn một, sửa cho tự nhiên, kiểm giá và link.</li><li>Ấn phẩm có ảnh: viết thêm headline, subline, CTA, chữ từng slide cho người làm ảnh.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Sonnet 5.5</span>Viết 3 bản theo đúng khung và độ dài, chỉ dùng thông tin trong bảng sản phẩm.</dd></div>
+        <div><dt>Đầu ra</dt><dd>Bài nháp lưu vào <code class="f">30_BanNhap/bai</code>. Phần B của phiếu: caption, hashtag, chữ trên ảnh, nguồn từng con số. Ấn phẩm có ảnh thì chuyển cho người làm ảnh; còn lại báo người duyệt.</dd></div>
+        <div><dt>Xong khi</dt><dd>Đúng khung, đúng độ dài, tự kiểm đạt 8 tiêu chí (<a href="#tieu-chi">Phụ lục B</a>).</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Sonnet 5.5</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Đây là brief: [dán brief].
+Template dùng là [TB1–TB6]. Khung: [dán khung]. Độ dài: [...]. Bài mẫu: [dán ví dụ].
+
+Viết 3 bản khác nhau theo đúng khung và độ dài trên, cho sản phẩm và thông điệp trong brief. Chỉ dùng giá và thông số có trong bảng sản phẩm. Nếu là sản phẩm giữ nhiệt, phải có câu "Dán lên lớp áo, không dán trực tiếp lên da." Cuối cùng cho biết nên dùng bản nào, vì sao, trong 1 câu.</pre></div>
+    </article>
+
+    <article class="card" id="b6">
+      <div class="top"><span class="num bn">6</span><div class="ttl"><div class="role">Chuyên viên content (ảnh) · dùng kit "Nhân viên design" v2.0</div><h3>Làm ảnh theo template</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Phiếu ấn phẩm đã có phần A (brief) và phần B (chữ trên ảnh, caption từ bước 5). Ảnh gốc của SKU, tra trong <code class="f">Asset_Index.csv</code> của kit. Format ảnh T01–T12 (<a href="#tpl-anh">Phụ lục A</a>).</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Đọc phiếu, chọn format, lấy ảnh gốc và logo đúng nền.</li><li>Cho ChatGPT lập bố cục, rồi tạo nền. Không cho AI vẽ bao bì, logo, chữ.</li><li>Ghép ảnh gốc, logo, chữ nguyên văn phần B. Sửa từng điểm một.</li><li>Tự kiểm theo checklist, xuất từng PNG riêng, điền phần C của phiếu.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">ChatGPT Astra 6.3</span>Chạy trong Project "Teemoon Social Content + Design" với skill <code class="f">$teemoon-social-design</code>: đề xuất bố cục, tạo nền và bối cảnh, ghép lớp chữ thật, tự kiểm theo AGENTS.md.</dd></div>
+        <div><dt>Đầu ra</dt><dd>N file PNG riêng, đúng kích thước, lưu vào <code class="f">30_BanNhap/anh</code>. Phiếu có phần C. Trạng thái CHỜ DUYỆT, báo người duyệt.</dd></div>
+        <div><dt>Xong khi</dt><dd>Bao bì, logo là file gốc, đúng bản theo nền. Chữ trùng nguyên văn phần B, đúng dấu, đọc được trên điện thoại.</dd></div>
+        <div class="warn"><dt>Lưu ý</dt><dd>45 ảnh mẫu T01–T12 trong kit đều là bản nháp hoặc concept, chưa ảnh nào READY, không dùng lại để đăng. Không dùng logo màu chuẩn trên nền cam, đỏ. Sản phẩm giữ nhiệt chỉ xuất hiện trên lớp áo.</dd></div>
+      </dl>
+      <details class="kit">
+        <summary>Ghi chú cho nhân viên làm ảnh với ChatGPT</summary>
+        <div class="kitbody">
+          <h4>Cài đặt Project một lần</h4>
+          <ol>
+            <li>Tạo Project "Teemoon Social Content + Design" trong ChatGPT.</li>
+            <li>Dán <code class="f">INSTRUCTION.md</code> của kit vào Project Instructions, rồi dán tiếp đoạn bổ sung bên dưới vào cuối.</li>
+            <li>Tải vào kho tài liệu: <code class="f">AGENTS.md</code>, quy tắc chung, brand guideline PDF, 3 logo PNG, <code class="f">Product_Claims.xlsx</code> mới nhất, <code class="f">Asset_Index.csv</code> và ảnh gốc của SKU đang chạy, <code class="f">Template_Catalog.md</code>, brief chiến dịch.</li>
+            <li>Cài skill <code class="f">teemoon-social-design</code> từ thư mục <code class="f">08_Skill</code>. Không tải <code class="f">06_Output</code> làm nguồn.</li>
+          </ol>
+          <h4>Chia việc chữ và ảnh</h4>
+          <p>Kit được viết cho một người làm cả chữ lẫn ảnh. Trong quy trình này, headline, subline, CTA, chữ từng slide và caption do người viết làm ở bước 5. Người làm ảnh dùng nguyên văn; chữ dài quá bố cục thì đề xuất bản rút gọn và chờ người viết đồng ý.</p>
+          <h4>Những chỗ quy trình làm khác kit</h4>
+          <ul>
+            <li>Ảnh nháp lưu ở <code class="f">30_BanNhap/anh</code>, không lưu vào <code class="f">06_Output</code>.</li>
+            <li>Tên file: <code class="f">YYYYMMDD_Kenh_SKU_MaAnPham_Kichthuoc_SoSlide_v01</code>.</li>
+            <li>Mẫu <code class="f">Post_Brief.md</code> của kit đã gộp vào phiếu ấn phẩm; người làm ảnh điền phần C.</li>
+            <li>Chỉ ghi NHÁP hoặc CHỜ DUYỆT. READY do người duyệt ghi ở bước 8.</li>
+          </ul>
+        </div>
+      </details>
+      <div class="prompt"><div class="ph"><span>Đoạn bổ sung dán sau INSTRUCTION.md của kit</span><button class="copy" type="button">Sao chép</button></div>
+<pre>## Bổ sung: làm việc trong quy trình 9 bước của nhóm (bản 18/12/2026)
+
+Bạn là bước 6 (làm ảnh) trong quy trình 9 bước. Trước bạn là bước 4 (trưởng nhóm viết brief) và bước 5 (người viết soạn chữ). Sau bạn là bước 8 (người duyệt).
+
+1. Đầu vào là Phiếu ấn phẩm. Phần A là brief, phần B là chữ do người viết soạn. Dùng nguyên văn headline, subline, CTA và chữ từng slide ở phần B. Không tự viết lại. Nếu chữ quá dài so với bố cục, đề xuất bản rút gọn và ghi "đề xuất rút gọn, chờ người viết đồng ý". Không viết caption; caption lấy từ phần B.
+2. Nếu phiếu chưa có phần B, trả lời: "Chưa có chữ từ bước 5, cần người viết hoàn thành phần B." Chỉ làm tiếp khi người dùng nói rõ đây là bản concept, và khi đó ghi CONCEPT lên ảnh.
+3. Kết quả trả về theo phần C của Phiếu ấn phẩm: format, kích thước, bố cục từng slide, ảnh gốc đã dùng (đường dẫn), logo dùng, câu lệnh nền, alt text, file xuất.
+4. Trạng thái chỉ được ghi NHÁP hoặc CHỜ DUYỆT. Không ghi READY. READY do người duyệt ở bước 8 ghi.
+5. Đặt tên file theo dạng YYYYMMDD_Kenh_SKU_MaAnPham_Kichthuoc_SoSlide_v01, ví dụ 20261226_FB_P01_TET27-03_1080x1350_01_v01.png. Cách này thay cho cách đặt tên trong INSTRUCTION của kit.
+6. Ảnh nháp lưu vào thư mục 30_BanNhap/anh. Không lưu vào 06_Output của kit.
+7. Câu chữ cấm và lưu ý an toàn theo QUY_TAC_CHUNG.md. Sản phẩm giữ nhiệt P01–P05 luôn có câu "Dán lên lớp áo, không dán trực tiếp lên da" và không minh họa trên da trần.
+8. Khi người dùng dán phản hồi của người duyệt, chỉ sửa những dòng "bắt buộc sửa" và "nên sửa" được nêu, giữ nguyên phần còn lại, tăng số phiên bản.</pre></div>
+      <div class="prompt"><div class="ph"><span>Câu lệnh 6.1 · lập bố cục · ChatGPT Astra 6.3</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Dùng $teemoon-social-design. Đây là Phiếu ấn phẩm [mã], đã có phần A và phần B:
+---
+[dán phần A và phần B]
+---
+Format: [T01–T12]. Kích thước: [1080x1350 / 1080x1920 / 1080x1080]. Số slide: [N].
+
+Với từng slide, cho tôi:
+1. Chữ đặt ở đâu (lấy nguyên văn phần B), cỡ chữ tương đối, thứ tự đọc.
+2. Sản phẩm đặt ở đâu, dùng ảnh gốc nào trong Asset_Index.csv (ghi đường dẫn).
+3. Nền và bối cảnh: màu (mã HEX), ánh sáng, đạo cụ.
+4. Logo bản nào (standard / navy / white), đặt góc nào, vì sao hợp với nền.
+5. Vùng cần chừa trống.
+
+Nếu chữ ở phần B quá dài cho bố cục, đề xuất bản rút gọn và ghi "chờ người viết đồng ý". Chưa tạo ảnh.</pre></div>
+      <div class="prompt"><div class="ph"><span>Câu lệnh 6.2 · tạo nền · tiếng Anh cho ảnh chính xác hơn</span><button class="copy" type="button">Sao chép</button></div>
+<pre>[Upload ảnh sản phẩm gốc để làm tham chiếu kích thước và ánh sáng]
+
+Create a [1080x1350] background image for a Teemoon social post, format [T0x].
+Scene: [bối cảnh từ bố cục 6.1].
+Colours: [mã HEX].
+Lighting: [ánh sáng].
+Leave empty space for: product at [vị trí], headline at [vị trí], logo at [vị trí].
+Do not draw any product, packaging, logo, text, numbers or watermark. Do not show heat patches on bare skin.
+Style: warm, caring, everyday self-care, at most three small sparkles.</pre></div>
+      <div class="prompt"><div class="ph"><span>Câu lệnh 6.3 · khi cần sửa · mỗi lần một điểm</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Keep everything exactly the same, only change: [điểm cần sửa].</pre></div>
+    </article>
+
+    <article class="card" id="b7">
+      <div class="top"><span class="num bn">7</span><div class="ttl"><div class="role">Chuyên viên content</div><h3>Làm video theo template</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Phiếu ấn phẩm (phần A), template video TV1–TV5 (<a href="#tpl-video">Phụ lục A</a>), sản phẩm thật để quay.</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Lấy template, chạy câu lệnh lấy kịch bản.</li><li>Quay theo danh sách cảnh.</li><li>Dựng video dọc 9:16, gắn phụ đề, caption.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Opus 5.5</span>Viết câu mở, kịch bản theo giây, danh sách cảnh, phụ đề, caption.</dd></div>
+        <div><dt>Đầu ra</dt><dd>Video nháp kèm phụ đề, caption. Lưu vào <code class="f">30_BanNhap/video</code>, điền phần D của phiếu, báo người duyệt.</dd></div>
+        <div><dt>Xong khi</dt><dd>Đúng khung template. Sản phẩm giữ nhiệt có cảnh dán lên lớp áo.</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Opus 5.5</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Đây là brief: [dán brief].
+Template dùng là [TV1–TV5], dài [...] giây. Khung: [dán khung]. Ví dụ: [dán ví dụ].
+
+1. Viết 3 câu mở cho 3 giây đầu và chọn câu tốt nhất.
+2. Viết kịch bản dạng bảng gồm giây, cảnh quay, lời nói (câu ngắn, nói tự nhiên), chữ trên màn hình và âm thanh, bám đúng khung.
+3. Liệt kê các cảnh cần quay và đạo cụ.
+4. Viết phụ đề để dán vào phần mềm dựng.
+5. Viết caption theo template TB5.
+
+Nếu là sản phẩm giữ nhiệt, phải có cảnh dán lên lớp áo. Không quay cảnh đau đớn.</pre></div>
+    </article>
+
+    <div class="phase"><span class="dot" style="background:var(--r)"></span>Duyệt &amp; đăng <span class="mute">· bước 8, 9</span></div>
+
+    <article class="card" id="b8">
+      <div class="top"><span class="num br">8</span><div class="ttl"><div class="role">Chuyên viên kiểm duyệt</div><h3>Kiểm tra, duyệt và góp ý cho người làm</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Bản nháp từ bước 5, 6, 7, brief của ấn phẩm, ảnh gốc sản phẩm (nếu là ảnh) và 8 tiêu chí (<a href="#tieu-chi">Phụ lục B</a>).</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Chạy câu lệnh. Ảnh thì upload kèm ảnh gốc.</li><li>Tự xem ảnh ở kích thước thật, đọc to bài.</li><li>Duyệt, hoặc gửi phản hồi cho người làm.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Haiku 5.5</span>Kiểm theo 8 tiêu chí, trích chỗ sai, viết phản hồi chia "bắt buộc sửa" và "nên sửa".</dd></div>
+        <div><dt>Đầu ra</dt><dd>Đạt: ghi READY ở phần E của phiếu, chuyển bản cuối vào <code class="f">40_DaDuyet</code>. Chưa đạt: gửi phản hồi, người làm sửa lại ở bước 5, 6 hoặc 7. Tối đa 2 vòng sửa.</dd></div>
+        <div><dt>Xong khi</dt><dd>Đạt đủ 8 tiêu chí. Bài nói về công dụng sức khỏe hoặc có khuyến mại được trưởng nhóm duyệt thêm.</dd></div>
+        <div class="warn"><dt>Lưu ý</dt><dd>Người duyệt không duyệt bài do chính mình làm. AI chỉ ra lỗi, người duyệt quyết định.</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Haiku 5.5</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Kiểm tra ấn phẩm [mã], làm theo template [mã template], sẽ đăng trên [kênh]:
+---
+[dán bài / kịch bản / caption]
+---
+[Nếu là ảnh: upload ảnh hoàn chỉnh và ảnh sản phẩm gốc]
+
+Đối chiếu với bảng sản phẩm, template và 8 điều cần kiểm. Lập bảng gồm: điều kiểm, kết quả (đạt / không đạt / cần xác minh), trích chỗ sai, cách sửa.
+
+Kết luận: duyệt được, hay cần sửa.
+
+Nếu cần sửa, viết phản hồi gửi người làm, chia làm hai phần: bắt buộc sửa và nên sửa. Mỗi dòng ghi rõ vị trí và sửa thành gì. Tổng cộng không quá 8 dòng.
+
+Nếu bài có câu về công dụng sức khỏe hoặc có khuyến mại, ghi thêm: "Cần trưởng nhóm duyệt thêm."</pre></div>
+    </article>
+
+    <article class="card" id="b9">
+      <div class="top"><span class="num br">9</span><div class="ttl"><div class="role">Chuyên viên kiểm duyệt</div><h3>Đăng bài và theo dõi bình luận 48 giờ đầu</h3></div><label class="done"><input type="checkbox"> Xong</label></div>
+      <dl class="rows">
+        <div><dt>Đầu vào</dt><dd>Bản đã duyệt trong <code class="f">40_DaDuyet</code> và lịch đăng (bước 4).</dd></div>
+        <div><dt>Người làm</dt><dd><ol><li>Rà lần cuối: link Shopee Mall teemoon.vn, giá khớp bảng sản phẩm. Bật nhãn "nội dung AI" nếu ảnh AI trông như thật.</li><li>Đặt lịch đăng: Facebook qua Meta Business Suite, TikTok qua TikTok Studio, Shopee qua Seller Centre.</li><li>Trực bình luận 48 giờ. Ai báo bỏng hay kích ứng thì báo trưởng nhóm ngay.</li></ol></dd></div>
+        <div><dt>AI làm</dt><dd><span class="tool">Claude Haiku 5.5</span>Liệt kê việc cần kiểm trước khi đăng. Phân loại bình luận, gợi ý câu trả lời.</dd></div>
+        <div><dt>Đầu ra</dt><dd>Bài đã đăng, link dán vào bảng theo dõi. Bình luận 48 giờ đầu đã được trả lời hoặc chuyển trưởng nhóm.</dd></div>
+        <div><dt>Xong khi</dt><dd>Bài lên đúng lịch. Câu hỏi được trả lời trong 4 giờ làm việc.</dd></div>
+      </dl>
+      <div class="prompt"><div class="ph"><span>Câu lệnh · Claude Haiku 5.5</span><button class="copy" type="button">Sao chép</button></div>
+<pre>Trước khi đăng ấn phẩm [mã]:
+Caption: [dán]. Link: [link]. Giờ đăng: [giờ]. Có ảnh AI trông như ảnh thật không: [có/không].
+Liệt kê những việc cần kiểm trước khi bấm đăng.
+
+Sau khi đăng, đây là các bình luận (đã bỏ tên người viết): [dán]
+1. Phân loại: hỏi thông tin, khen, chê, phản ánh an toàn (bỏng, kích ứng, dị ứng), spam.
+2. Gợi ý câu trả lời cho nhóm hỏi và khen, chỉ dùng thông tin có trong bảng sản phẩm.
+3. Với nhóm chê và phản ánh an toàn: không phủ nhận. Chỉ gợi ý câu ghi nhận và mời nhắn riêng, rồi đánh dấu "báo trưởng nhóm".</pre></div>
+    </article>
+  </div>
+</section>
+
+<!-- LỚP 3: CHẠY THỬ -->
+<section class="band alt" id="chay-thu">
+  <div class="wrap">
+    <h2>Kết quả chạy thử: Tết Dương lịch 2027</h2>
+    <p class="lead mute">Nhóm chạy quy trình cho chiến dịch "Năm mới, thương mình hơn", từ 21/12/2026 đến 05/01/2027. Dưới đây là kết quả của một số bước, dùng để tham khảo khi làm chiến dịch khác.</p>
+
+    <div class="run">
+      <div class="tag">Bước 1</div>
+      <h3>6 chỗ dữ liệu cần xử lý, kiểm ngày 18/12/2026</h3>
+      <p>Cùng một thông tin nằm ở nhiều file và mỗi file ghi khác nhau. Ví dụ, danh mục sản phẩm có ở 5 file; giá đai lưng trong file là 105.000đ, còn trên Shopee là 125.000–220.000đ.</p>
+      <ul class="issues">
+        <li><b>Một video hướng dẫn sai cách dán</b>Video trên YouTube dán miếng nhiệt thẳng lên da, trái với hướng dẫn trên bao bì, nên không dùng lại.</li>
+        <li><b>Câu chữ chưa có căn cứ</b>Tên một số listing có "giảm cổ rùa", "lưu thông máu", "chống lão hóa". Nội dung mới không nhắc lại những câu này.</li>
+        <li><b>Giá chưa khớp</b>Đai lưng, kẹp mi và đai cổ đang ghi khác nhau giữa file và Shopee, cần kiểm lại vào đúng ngày đăng.</li>
+        <li><b>Quy cách ghi nhầm</b>Ủ chân ghi 3 đôi trong khi thực tế là 2, một bài review ghi 8 miếng/túi trong khi thực tế là 7.</li>
+        <li><b>Bao bì đã đổi tên</b>Mặt nạ mắt nay ghi "Marigold Extract" thay cho "Lutein".</li>
+        <li><b>Link không chính hãng</b>Có shop khác đang bán hỏa tốc, nên bài đăng chỉ gắn link Shopee Mall teemoon.vn.</li>
+      </ul>
+    </div>
+
+    <div class="run">
+      <div class="tag">Bước 2</div>
+      <h3>Lượt bán 30 ngày trên Shopee của 5 thương hiệu</h3>
+      <p>Dữ liệu dùng cho research gồm 819 đánh giá của khách trên Shopee, số bán của đối thủ và các bài review của Chiaki, Nhà thuốc Ngọc Anh, VTV.</p>
+      <div class="bars" aria-label="Lượt bán 30 ngày trên Shopee, tháng 12/2026">
+        <div class="bar"><span>HANGY</span><i style="width:100%"></i><b>9.186</b></div>
+        <div class="bar"><span>Eyesme</span><i style="width:98.8%"></i><b>9.074</b></div>
+        <div class="bar me"><span>Teemoon</span><i style="width:98.5%"></i><b>9.046</b></div>
+        <div class="bar"><span>MISUMA</span><i style="width:98.1%"></i><b>9.009</b></div>
+        <div class="bar"><span>Ngải cứu DS 88</span><i style="width:95.5%"></i><b>8.776</b></div>
+      </div>
+      <p class="note">Theo dữ liệu Shopee Analytics cào ngày 17/12/2026. Lượt bán của 5 thương hiệu chênh nhau dưới 5%. Số liệu chỉ dùng nội bộ, không đưa lên bài.</p>
+    </div>
+
+    <div class="run">
+      <div class="tag">Bước 4</div>
+      <h3>28 ấn phẩm theo định dạng</h3>
+      <div class="bars or">
+        <div class="bar"><span>Post ảnh</span><i style="width:100%"></i><b>8</b></div>
+        <div class="bar"><span>Story</span><i style="width:100%"></i><b>8</b></div>
+        <div class="bar"><span>Carousel</span><i style="width:50%"></i><b>4</b></div>
+        <div class="bar"><span>Video</span><i style="width:50%"></i><b>4</b></div>
+        <div class="bar"><span>Banner sàn</span><i style="width:25%"></i><b>2</b></div>
+        <div class="bar"><span>Key visual</span><i style="width:12.5%"></i><b>1</b></div>
+        <div class="bar"><span>Ảnh bìa Facebook</span><i style="width:12.5%"></i><b>1</b></div>
+      </div>
+      <p class="note">Brief Tết trên Drive hiện là bản giả định, chưa được duyệt, cần chốt lại ở bước 3 trước khi sản xuất.</p>
+    </div>
+
+    <div class="run">
+      <div class="tag">Bước 5</div>
+      <h3>Bài viết theo template TB1, miếng dán bụng kinh</h3>
+      <div class="ex">Đầu năm đi làm, bụng lại lạnh? Ngày ấy rơi đúng tuần đầu năm, vẫn họp, vẫn chạy việc. Bỏ sẵn một miếng Teemoon trong túi nhé. Mở gói là tự ấm, khoảng 55°C, giữ ấm đến 8 tiếng, có gừng, ngải cứu, ích mẫu. Dán lên lớp áo, không dán trực tiếp lên da. Túi 7 miếng 106.000đ, combo 14 miếng 200.000đ.</div>
+    </div>
+
+    <div class="run">
+      <div class="tag">Bước 6</div>
+      <h3>45 ảnh mẫu trong kit design, chưa ảnh nào READY</h3>
+      <ul class="issues">
+        <li><b>T01–T08 · 33 ảnh</b>Bản nháp dùng ảnh sản phẩm thật nhưng làm trước khi cập nhật brand guideline. Phải kiểm lại logo, bố cục, giá, hướng dẫn.</li>
+        <li><b>T09–T12 · 12 ảnh</b>Concept đã thay logo chuẩn, nhưng bao bì vẫn do AI vẽ. Phải dựng lại bằng ảnh gốc trước khi đăng.</li>
+        <li><b>Giá và combo</b>Giá đề xuất, combo, quà tặng trong ảnh mẫu là giả định, chờ duyệt.</li>
+      </ul>
+    </div>
+
+    <div class="run">
+      <div class="tag">Bước 7</div>
+      <h3>Kịch bản video theo template TV2</h3>
+      <div class="ex">"POV: ngày làm việc đầu tiên của năm 2027." Tám tiếng trước màn hình. Giờ nghỉ, dán miếng cổ vai gáy. Mười phút mặt nạ mắt. Kết: "Năm mới, thương mình hơn một chút."</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHỤ LỤC -->
+<section class="band" id="phu-luc">
+  <div class="wrap">
+    <h2>Phụ lục</h2>
+    <p class="lead mute">Tra cứu khi làm bước 5 đến 8.</p>
+
+    <div class="apx">
+      <h3>A. 23 template <small>dùng ở bước 5, 6, 7</small></h3>
+
+      <div class="gal" data-g id="tpl-bai">
+        <div class="head"><h4>6 template bài viết</h4><button class="nb" data-dir="-1" aria-label="Trước">‹</button><button class="nb" data-dir="1" aria-label="Sau">›</button></div>
+        <div class="track" tabindex="0">
+          <div class="tc"><span class="code">TB1</span><h5>Giới thiệu sản phẩm</h5><span class="meta">80–150 chữ · có giá</span><p>Mở bằng một khoảnh khắc đời thường. Tình huống. Sản phẩm và 2–3 thông số. Cách dùng, lưu ý an toàn. Giá và link.</p></div>
+          <div class="tc"><span class="code">TB2</span><h5>Bài cảm xúc</h5><span class="meta">60–120 chữ · không bán</span><p>Câu mở. 3–5 điều nhỏ. Lồng một sản phẩm thật tự nhiên. Một câu hỏi cho người đọc.</p></div>
+          <div class="tc"><span class="code">TB3</span><h5>Quà tặng</h5><span class="meta">80–130 chữ</span><p>Tặng ai. Vì sao thiết thực. Trong hộp có gì. Thiệp viết tay. Giá và link.</p></div>
+          <div class="tc"><span class="code">TB4</span><h5>Carousel</h5><span class="meta">4–6 slide</span><p>Slide đầu là tiêu đề. Mỗi slide giữa một sản phẩm. Slide cuối là lời kêu gọi.</p></div>
+          <div class="tc"><span class="code">TB5</span><h5>Caption video</h5><span class="meta">Dưới 150 ký tự</span><p>Câu mở ngắn. Một lợi ích. Lời kêu gọi. 3–5 hashtag.</p></div>
+          <div class="tc"><span class="code">TB6</span><h5>Mô tả Shopee, website</h5><span class="meta">Tiêu đề dưới 120 ký tự</span><p>Tiêu đề. 5 ý lợi ích. Quy cách. Cách dùng. Lưu ý an toàn. 3 câu hỏi thường gặp.</p></div>
+        </div>
+      </div>
+
+      <div class="gal" data-g id="tpl-anh">
+        <div class="head"><h4>12 format ảnh T01–T12 (kit "Nhân viên design" v2.0)</h4><button class="nb" data-dir="-1" aria-label="Trước">‹</button><button class="nb" data-dir="1" aria-label="Sau">›</button></div>
+        <div class="track" tabindex="0">
+          <div class="tc"><span class="code">T01</span><h5>Product Hero</h5><span class="meta">1080×1350 · 4 ảnh mẫu</span><p>Hook → đồng cảm → tính tiện dụng → CTA. Đỏ cherry, vàng, kem.</p></div>
+          <div class="tc"><span class="code">T02</span><h5>Lifestyle</h5><span class="meta">1080×1350 · 4</span><p>Khoảnh khắc → thư giãn → thói quen → combo. Ảnh đời thường ấm.</p></div>
+          <div class="tc"><span class="code">T03</span><h5>Education</h5><span class="meta">1080×1920 · 5</span><p>Hook → tình huống → lời khuyên → sản phẩm → CTA. Nền kem, icon.</p></div>
+          <div class="tc"><span class="code">T04</span><h5>How-to</h5><span class="meta">1080×1080 · 4</span><p>Mở đầu → từng bước → lưu ý an toàn. Chữ to.</p></div>
+          <div class="tc"><span class="code">T05</span><h5>Self-care Checklist</h5><span class="meta">1080×1920 · 4</span><p>Cover → chăm cơ thể → thư giãn → lưu lại. Typography 2027.</p></div>
+          <div class="tc"><span class="code">T06</span><h5>Gifting</h5><span class="meta">1080×1350 · 4</span><p>Hook → hộp thật → thành phần → giá tham khảo. Ruy băng.</p></div>
+          <div class="tc"><span class="code">T07</span><h5>Community</h5><span class="meta">1080×1350 · 4</span><p>Câu hỏi → gợi ý → mục tiêu → bình luận.</p></div>
+          <div class="tc"><span class="code">T08</span><h5>Shopping</h5><span class="meta">1080×1080 · 4</span><p>Combo → giá tham khảo → quà đề xuất → CTA. Mảng đỏ, cam.</p></div>
+          <div class="tc"><span class="code">T09</span><h5>Quiet Ritual</h5><span class="meta">concept, dựng lại 1080×1350</span><p>Kem, sage, navy; serif editorial, ánh sáng tự nhiên; mặt nạ mắt.</p></div>
+          <div class="tc"><span class="code">T10</span><h5>New Year Pop</h5><span class="meta">concept, dựng lại theo vị trí</span><p>Cam, navy, raspberry, sage; ExtraBold, mảng màu; bộ 3 chăm sóc.</p></div>
+          <div class="tc"><span class="code">T11</span><h5>Midnight Celebration</h5><span class="meta">concept, dựng lại 1080×1350</span><p>Navy, cherry, champagne; nhung, ánh kim; hộp quà thật.</p></div>
+          <div class="tc"><span class="code">T12</span><h5>Cozy Diary</h5><span class="meta">concept, dựng lại 1080×1920</span><p>Kem, hồng pastel, sage; chữ bo tròn, collage; lời hẹn, checklist.</p></div>
+        </div>
+        <div class="sw">
+          <div><i style="background:#F36E26"></i>Cam #F36E26</div>
+          <div><i style="background:#192A56"></i>Navy #192A56</div>
+          <div><i style="background:#FFF6EE"></i>Kem #FFF6EE</div>
+          <div><i style="background:#D83A33"></i>Bụng kinh #D83A33</div>
+          <div><i style="background:#E84A6A"></i>Cổ vai gáy, lưng #E84A6A</div>
+          <div><i style="background:#8BBE9C"></i>Mắt #8BBE9C</div>
+          <div><i style="background:#F2B6D3"></i>Làm đẹp #F2B6D3</div>
+        </div>
+        <p class="note">Format là thư viện để chọn, không phải mẫu bắt buộc. T09–T12 có kích thước concept, khi làm thật dựng lại theo 1080×1350, 1080×1920 hoặc 1080×1080. Logo: bản standard trên nền sáng, navy trên nền navy, white trên nền màu sản phẩm. Font Be Vietnam Pro; điểm nhấn vòng "trăng ấm", tối đa 3 ngôi sao. Tết Dương lịch không dùng hoa mai, hoa đào, bao lì xì.</p>
+      </div>
+
+      <div class="gal" data-g id="tpl-video">
+        <div class="head"><h4>5 template video</h4><button class="nb" data-dir="-1" aria-label="Trước">‹</button><button class="nb" data-dir="1" aria-label="Sau">›</button></div>
+        <div class="track" tabindex="0">
+          <div class="tc"><span class="code">TV1</span><h5>Hướng dẫn dùng</h5><span class="meta">15–20 giây</span><p>3 giây đầu đặt câu hỏi. Cận tay mở gói, dán lên lớp áo. Hiện thông số. Lời kêu gọi.</p></div>
+          <div class="tc"><span class="code">TV2</span><h5>POV một khoảnh khắc</h5><span class="meta">20–30 giây</span><p>Chữ "POV: ...". Tình huống đời thường. Sản phẩm xuất hiện tự nhiên. Câu kết.</p></div>
+          <div class="tc"><span class="code">TV3</span><h5>Danh sách "3 món..."</h5><span class="meta">25–35 giây</span><p>Mỗi món 7–10 giây: tên, một lợi ích, cảnh cận.</p></div>
+          <div class="tc"><span class="code">TV4</span><h5>Mở hộp quà</h5><span class="meta">20–30 giây</span><p>Tặng ai. Mở hộp. Viết thiệp. Giá.</p></div>
+          <div class="tc"><span class="code">TV5</span><h5>Trả lời câu hỏi khách</h5><span class="meta">15–30 giây</span><p>Câu hỏi thật từ đánh giá, đã che tên. Trả lời bằng thao tác.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="apx" id="tieu-chi">
+      <h3>B. 8 tiêu chí kiểm tra <small>tự kiểm ở bước 5–7, người duyệt kiểm ở bước 8</small></h3>
+      <ol class="crit">
+        <li><b>Đúng số liệu</b>Giá, quy cách, thông số, link khớp bảng sản phẩm. Link chỉ về Shopee Mall teemoon.vn.</li>
+        <li><b>Không dùng từ cấm</b>Không dùng: chữa, điều trị, hết đau, dứt điểm, 100%, an toàn tuyệt đối, hàng đầu, số 1, tốt nhất.</li>
+        <li><b>Có lưu ý dán lên lớp áo</b>Sản phẩm giữ nhiệt luôn có câu "Dán lên lớp áo, không dán trực tiếp lên da". Hình và cảnh quay cũng vậy.</li>
+        <li><b>Ảnh đúng sản phẩm gốc</b>Bao bì, logo, chữ trên bao bì giống ảnh gốc. Tay, mặt, chữ không méo.</li>
+        <li><b>Đúng giọng thương hiệu</b>Ấm áp, thực tế, kín đáo, tươi vui. Không hù dọa cơn đau, không áp lực ngoại hình.</li>
+        <li><b>Không đưa số liệu nội bộ</b>Không đưa doanh số lên bài. Khuyến mại chỉ đăng khi đã duyệt.</li>
+        <li><b>Đúng kích thước, có lời kêu gọi</b>1080×1350, 1080×1080 hoặc 1080×1920. Có lời kêu gọi. Không lỗi chính tả.</li>
+        <li><b>Gắn nhãn nội dung AI</b>Ảnh AI trông như ảnh thật thì bật nhãn "nội dung AI" trên TikTok, Facebook.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Bài tập dự án: Phương tiện truyền thông &amp; Công nghệ số · Teemoon · Cập nhật 18/12/2026</span>
+    <span>Bộ quy trình đầy đủ cho từng vai trò nằm trong thư mục GitHub teemoon-quy-trinh-noi-dung.</span>
+  </div>
+</footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const pre = b.closest('.prompt').querySelector('pre');
+      try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Đã sao chép'; }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Đã chọn, nhấn Ctrl+C';
+      }
+      setTimeout(() => { b.textContent = 'Sao chép'; }, 1800);
+    });
+  }
+  for (const g of document.querySelectorAll('[data-g]')) {
+    const tr = g.querySelector('.track');
+    const go = d => tr.scrollBy({ left: d * (tr.querySelector('.tc').offsetWidth + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    for (const b of g.querySelectorAll('.nb')) b.addEventListener('click', () => go(+b.dataset.dir));
+    tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  }
+  // đánh dấu bước đã xong, lưu trên máy nếu trình duyệt cho phép
+  const KEY = 'teemoon-done';
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  for (const card of document.querySelectorAll('.card')) {
+    const cb = card.querySelector('.done input');
+    cb.setAttribute('aria-label', 'Đã xong ' + card.querySelector('h3').textContent);
+    const set = on => card.classList.toggle('is-done', on);
+    if (saved.includes(card.id)) { cb.checked = true; set(true); }
+    cb.addEventListener('change', () => {
+      set(cb.checked);
+      const ids = [...document.querySelectorAll('.card')].filter(c => c.querySelector('.done input').checked).map(c => c.id);
+      try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+    });
+  }
+  const links = [...document.querySelectorAll('nav .scroll a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      const i = secs.indexOf(e.target);
+      links.forEach((a, j) => a.classList.toggle('on', j === i));
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(s => s && io.observe(s));
+}
+</script>
+</body>
+</html>

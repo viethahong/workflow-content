@@ -1,0 +1,9 @@
+# Tài sản nặng và ảnh sản phẩm để trên Google Drive, không đưa lên GitHub
+*.jpg
+*.jpeg
+*.mp4
+*.mov
+*.zip
+!04_lam_anh/kit_design_v2.0/**/logo_*.png
+.DS_Store
+~$*
