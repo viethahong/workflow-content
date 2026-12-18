@@ -85,3 +85,17 @@ Mỗi thư mục vai trò có cùng cấu trúc:
 
 - Giá, thông số và công dụng trong bộ này lấy từ dữ liệu trên Drive ngày 17–18/12/2026. `Product_Claims.xlsx` của kit design đánh dấu mọi claim là CHỜ DUYỆT, nên trước khi đăng thật phải có người có thẩm quyền xác nhận.
 - Brief Tết Dương lịch 2027 là bản giả định, chưa duyệt.
+
+
+## Case áp dụng
+
+[08_case_ben_nang_mua_lanh](08_case_ben_nang_mua_lanh/): chạy quy trình cho chiến dịch "Bên nàng mùa lạnh" (22/12/2026 – 31/01/2027). Có brief đã chốt, lịch 17 ấn phẩm, phiếu từng ấn phẩm, bài và kịch bản đợt 1, kết quả rà duyệt mẫu, bảng theo dõi và khung báo cáo.
+
+## Nhóm
+
+| Vai trò | Thành viên | Phụ trách |
+|---|---|---|
+| Dữ liệu | [bổ sung] | Bước 1 |
+| Chiến lược | [bổ sung] | Bước 2–4, duyệt thêm |
+| Content | [bổ sung] | Bước 5–7 |
+| Kiểm duyệt và đăng | [bổ sung] | Bước 8–9 |
