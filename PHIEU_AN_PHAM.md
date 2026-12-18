@@ -56,7 +56,7 @@ Phiếu này gộp "brief ấn phẩm" của quy trình 9 bước và mẫu `Pos
 - Link kịch bản và danh sách cảnh:
 - Cảnh dán lên lớp áo có ở giây thứ: (bắt buộc với P01–P05)
 - File xuất / phụ đề:
-- Caption (lấy từ phần B hoặc viết theo TB5):
+- Caption (lấy từ phần B hoặc viết theo B11):
 - Trạng thái: NHÁP / CHỜ DUYỆT
 
 ## E. Duyệt (bước 8 · Người duyệt)

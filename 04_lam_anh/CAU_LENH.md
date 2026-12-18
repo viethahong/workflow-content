@@ -74,3 +74,23 @@ Chỉ sửa đúng các dòng trong phản hồi, giữ nguyên mọi thứ khá
 ```
 Điền phần C của Phiếu ấn phẩm [mã] cho bộ ảnh vừa xuất: format, kích thước, bố cục từng slide, ảnh gốc đã dùng, logo dùng và lý do, câu lệnh nền, alt text cho từng ảnh (dưới 125 ký tự, mô tả đúng những gì có trong ảnh), tên file. Trạng thái: CHỜ DUYỆT.
 ```
+
+## 6.7 Nền theo dạng bài
+
+Tra bảng trong [MAU_ANH_THEO_DANG_BAI.md](MAU_ANH_THEO_DANG_BAI.md) để lấy format kit và câu lệnh nền của dạng bài.
+
+```
+[câu lệnh nền của dạng bài, đã thay phần trong ngoặc]
+Leave clean empty space for text. No text, no letters, no logo, no product packaging, no brand names in the image. Warm, soft natural light. Palette: cream #FFF6EE background, accents of orange #F36E26 and navy #192A56. Vertical 4:5 (1080x1350).
+```
+
+Không dán câu lệnh ảnh trong file Drive "02_Prompt_Tao_Anh_Hang_Loat" nguyên văn: các câu đó bắt AI vẽ tiêu đề và chữ "Teemoon", trái quy tắc kit.
+
+## 6.8 Tạo nền hàng loạt
+
+```
+Tạo [N] ảnh nền, mỗi ảnh một dòng dưới đây. Mỗi ảnh tuân thủ đuôi chung (không chữ, không logo, không bao bì, bảng màu, 4:5).
+1. [mã ấn phẩm] – [câu lệnh nền]
+2. ...
+Đặt tên file theo mã ấn phẩm + "_nen".
+```

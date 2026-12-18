@@ -9,7 +9,7 @@ Mã ấn phẩm: ______  Template: ______  Ngày quay: ______  Người quay: __
 | 3 | Bàn làm việc | Dán lên lớp áo vùng vai | Cận | Áo thun lớp trong | 18–22 | [ ] |
 | … | | | | | | |
 
-Dòng 1–3 là ví dụ cho TV2. Xóa khi dùng.
+Dòng 1–3 là ví dụ cho V01. Xóa khi dùng.
 
 ## Trước khi quay
 - [ ] Sản phẩm thật đúng SKU, bao bì sạch, đúng mặt trước.

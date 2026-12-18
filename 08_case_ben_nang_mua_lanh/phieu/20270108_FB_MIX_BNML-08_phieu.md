@@ -5,7 +5,7 @@
 - Mã ấn phẩm: BNML-08
 - Ngày đăng / kênh / giai đoạn: 2027-01-08 20:00 / FB / Ấm cùng nàng
 - Định dạng: Carousel 5 slide
-- Template: TB4 · T05
+- Template: B06 · T05
 - Mục tiêu: [trưởng nhóm điền khi mở đợt 2]
 - Khách hàng / insight: Nàng 18–35 tuổi, đi học, đi làm
 - Sản phẩm (SKU): MIX

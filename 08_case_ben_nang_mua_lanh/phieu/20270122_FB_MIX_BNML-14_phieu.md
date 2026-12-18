@@ -5,7 +5,7 @@
 - Mã ấn phẩm: BNML-14
 - Ngày đăng / kênh / giai đoạn: 2027-01-22 20:00 / FB / Quà ấm trước Tết
 - Định dạng: Carousel 4 slide
-- Template: TB4 · T08
+- Template: B09 · T08
 - Mục tiêu: [trưởng nhóm điền khi mở đợt 2]
 - Khách hàng / insight: Người thương nàng: bạn trai, bạn thân, con gái mua cho mẹ
 - Sản phẩm (SKU): MIX

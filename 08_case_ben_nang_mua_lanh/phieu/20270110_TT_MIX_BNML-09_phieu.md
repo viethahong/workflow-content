@@ -5,7 +5,7 @@
 - Mã ấn phẩm: BNML-09
 - Ngày đăng / kênh / giai đoạn: 2027-01-10 19:00 / TT / Ấm cùng nàng
 - Định dạng: Video 25–35s
-- Template: TB5 · TV3
+- Template: B11 · V03
 - Mục tiêu: [trưởng nhóm điền khi mở đợt 2]
 - Khách hàng / insight: Nàng 18–35 tuổi, đi học, đi làm
 - Sản phẩm (SKU): MIX

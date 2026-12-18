@@ -17,8 +17,8 @@ AI viết kịch bản, danh sách cảnh, phụ đề và caption. Người là
 ## Quy trình làm một video
 
 ### Đầu vào
-- Phiếu ấn phẩm, phần A: template TV1–TV5, thời lượng, sản phẩm, thông điệp.
-- Nếu phần B đã có caption thì dùng; nếu chưa, video tự viết caption theo TB5 và người viết xem lại khi duyệt.
+- Phiếu ấn phẩm, phần A: template V01–V10, thời lượng, sản phẩm, thông điệp.
+- Nếu phần B đã có caption thì dùng; nếu chưa, video tự viết caption theo B11 và người viết xem lại khi duyệt.
 
 ### Các thao tác
 1. **Đọc phần A.** Kiểm template, thời lượng, sản phẩm.

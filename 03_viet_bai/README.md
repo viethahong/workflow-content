@@ -16,7 +16,7 @@ Người viết chịu trách nhiệm toàn bộ câu chữ của ấn phẩm: c
 ## Quy trình làm một ấn phẩm
 
 ### Đầu vào
-- Phiếu ấn phẩm, phần A đã xong: mã template TB1–TB6, sản phẩm, thông điệp, tối đa 3 ý, lời kêu gọi, link.
+- Phiếu ấn phẩm, phần A đã xong: mã template B01–B12, sản phẩm, thông điệp, tối đa 3 ý, lời kêu gọi, link.
 
 ### Các thao tác
 1. **Đọc phần A.** Kiểm template, sản phẩm, 3 ý được nói. Ý nào không có trong bảng sản phẩm thì hỏi trưởng nhóm, không tự thêm.

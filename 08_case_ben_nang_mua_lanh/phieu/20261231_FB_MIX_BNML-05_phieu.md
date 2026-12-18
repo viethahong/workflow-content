@@ -5,7 +5,7 @@
 - Mã ấn phẩm: BNML-05
 - Ngày đăng / kênh / giai đoạn: 2026-12-31 21:00 / FB / Chạm lạnh
 - Định dạng: Ảnh đơn
-- Template: TB2 · T12
+- Template: B04 · T12
 - Mục tiêu: Bài chúc năm mới trong mạch mùa lạnh, giữ tương tác qua kỳ nghỉ.
 - Khách hàng / insight: Nàng 18–35 tuổi, đi học, đi làm
 - Sản phẩm (SKU): MIX

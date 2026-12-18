@@ -59,11 +59,13 @@ Ba việc viết bài, làm ảnh, làm video có thể do một người làm h
 00_chuan_bi/        Tạo 6 Project AI, thư mục Drive, phân vai
 01_du_lieu/         Bước 1
 02_chien_luoc/      Bước 2, 3, 4
-03_viet_bai/        Bước 5 · 6 template bài viết TB1–TB6
-04_lam_anh/         Bước 6 · ghép từ kit "Nhân viên design" v2.0, 12 format ảnh T01–T12
-05_lam_video/       Bước 7 · 5 template video TV1–TV5
+03_viet_bai/        Bước 5 · 12 template bài viết B01–B12
+04_lam_anh/         Bước 6 · ghép từ kit "Nhân viên design" v2.0, 12 format ảnh T01–T12, ảnh theo dạng bài
+05_lam_video/       Bước 7 · 10 template video V01–V10
 06_duyet_dang/      Bước 8, 9 · 8 tiêu chí, phiếu duyệt, xử lý bình luận
 07_theo_doi/        Bảng theo dõi ấn phẩm
+08_case_ben_nang_mua_lanh/  Case áp dụng
+skills/             3 skill: viết bài, làm ảnh, làm video (kèm file zip)
 website/            Trang web giới thiệu quy trình
 ```
 

@@ -5,7 +5,7 @@
 - Mã ấn phẩm: BNML-17
 - Ngày đăng / kênh / giai đoạn: 2027-01-29 20:00 / FB / Quà ấm trước Tết
 - Định dạng: Ảnh đơn
-- Template: TB1 · T08
+- Template: B05 · T08
 - Mục tiêu: [trưởng nhóm điền khi mở đợt 2]
 - Khách hàng / insight: Người thương nàng: bạn trai, bạn thân, con gái mua cho mẹ
 - Sản phẩm (SKU): MIX

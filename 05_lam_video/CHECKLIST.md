@@ -17,6 +17,6 @@
 - [ ] Nhạc dùng được cho kênh doanh nghiệp.
 
 ## Bàn giao
-- [ ] Caption theo TB5, dưới 150 ký tự.
+- [ ] Caption theo B11, dưới 150 ký tự.
 - [ ] Lưu `30_BanNhap/video/`, tên file đúng quy tắc, kèm file phụ đề.
 - [ ] Phần D của phiếu đã điền, trạng thái CHỜ DUYỆT, đã báo người duyệt.

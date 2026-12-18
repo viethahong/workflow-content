@@ -5,7 +5,7 @@
 - Mã ấn phẩm: BNML-01
 - Ngày đăng / kênh / giai đoạn: 2026-12-22 20:00 / FB / Chạm lạnh
 - Định dạng: Ảnh đơn
-- Template: TB2 · T09
+- Template: B04 · T09
 - Mục tiêu: Mở chiến dịch bằng một khoảnh khắc mùa lạnh, tạo bình luận, chưa bán.
 - Khách hàng / insight: Nàng 18–35 tuổi, đi học, đi làm
 - Sản phẩm (SKU): MIX
