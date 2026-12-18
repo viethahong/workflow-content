@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trình bày: Đưa AI vào sản xuất nội dung · Teemoon</title>
+<meta name="description" content="Phần trình bày của nhóm: phân tích đề bài, hướng tiếp cận, dữ liệu, phân vai 9 thành viên, công cụ, quy trình, thực nghiệm, đối sánh, bài học, giới hạn, rủi ro và nhận định về AI trong sản xuất nội dung.">
+<meta property="og:title" content="Trình bày: Đưa AI vào sản xuất nội dung · Teemoon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1325);--alt:light-dark(#FFF6EE,#131c35);--card:light-dark(#ffffff,#18223f);
+--ink:light-dark(#192A56,#f4eee7);--mute:light-dark(#5b6478,#a9b1c6);--line:light-dark(#ece5dc,#28345a);
+--or:#F36E26;--orink:light-dark(#c4501a,#ff9a62);
+--d:light-dark(#192A56,#8ea7ee);--c:#F36E26;--n:#E84A6A;--r:light-dark(#3f8459,#7fc59a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--orink)}
+img{max-width:100%}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.01em;font-weight:800}
+h1{font-size:clamp(34px,5.6vw,58px)}
+h2{font-size:clamp(28px,4.2vw,44px)}
+h3{font-size:clamp(19px,2.2vw,23px);font-weight:700}
+h4{margin:0;font-size:16px;font-weight:700}
+p{margin:10px 0 0}
+.mute{color:var(--mute)}
+code.f{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--alt);padding:1px 7px;border-radius:6px;white-space:nowrap}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:0 max(4vw,16px);height:52px}
+.bar b{font-weight:800;white-space:nowrap}
+.bar .ttl{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.bar .ctrl{display:flex;align-items:center;gap:6px;margin-left:auto}
+.bar .cnt{font-size:14px;font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center;color:var(--mute)}
+.bar button{width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:18px;cursor:pointer}
+.bar button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.bar a.home{font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.prog{height:3px;background:var(--or);width:0;transition:width .25s}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:640px){.bar .ttl{display:none}}
+
+/* slides */
+.slide{min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);padding:clamp(36px,5vw,64px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;border-bottom:1px solid var(--line)}
+.slide:nth-of-type(even){background:var(--alt)}
+.slide>.w{max-width:1120px;width:100%;margin-inline:auto}
+.k{font-size:14px;font-weight:700;color:var(--orink);letter-spacing:.02em;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.k i{font-style:normal;display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--or);color:#fff;font-size:13px}
+.lead{font-size:clamp(17px,1.8vw,20px);max-width:46em;color:var(--mute)}
+.g2,.g3,.g4{display:grid;gap:16px;margin-top:26px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;font-size:16px}
+.c h3,.c h4{margin-bottom:6px}
+.c ul,.c ol{margin:6px 0 0;padding-left:20px}
+.c li+li{margin-top:4px}
+.c.top{border-top:4px solid var(--or)}
+.c.d{border-top:4px solid var(--d)}.c.n{border-top:4px solid var(--n)}.c.r{border-top:4px solid var(--r)}
+.num{font-size:clamp(34px,4.4vw,50px);font-weight:800;line-height:1;color:var(--orink)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* cover */
+.cover h1{max-width:18em}
+.cover .sub{font-size:clamp(18px,2.2vw,23px);color:var(--mute);max-width:36em;margin-top:18px;line-height:1.45}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;font-size:16px}
+.cover .meta b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.hint{font-size:14px;color:var(--mute);margin-top:36px}
+kbd{font:600 13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:var(--card)}
+.agenda{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.agenda a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px}
+.agenda a b{color:var(--orink);margin-right:6px}
+.agenda a:hover{border-color:var(--or)}
+
+/* quote */
+.quote{margin-top:22px;background:var(--card);border-left:5px solid var(--or);border-radius:6px 18px 18px 6px;padding:18px 24px;font-size:clamp(17px,1.9vw,20px);font-weight:500;max-width:52em}
+.req{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.req li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.req li span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--or) 15%,transparent);color:var(--orink);font-weight:800;font-size:13px;margin-top:1px}
+
+/* three questions */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:26px;counter-reset:q}
+.qs .c{counter-increment:q}
+.qs .c h3::before{content:counter(q);display:block;font-size:44px;line-height:1;color:var(--or);margin-bottom:8px}
+.qs .kw{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--alt);margin-top:10px}
+
+/* pipeline */
+.pipe{max-width:860px;margin:26px auto 0;border:1px solid var(--line);border-radius:26px;background:var(--card);padding:clamp(18px,3vw,30px)}
+.tier{border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--bg)}
+.tier.plain{border-color:transparent;background:transparent}
+.tier b{font-size:clamp(16px,2vw,21px);letter-spacing:.02em;font-weight:800}
+.tier .s{grid-column:1;color:var(--mute);font-size:15px}
+.tier .st{grid-row:1/3;grid-column:2;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.st.d{background:color-mix(in srgb,var(--d) 12%,transparent);color:var(--d)}
+.st.c{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--orink)}
+.st.n{background:color-mix(in srgb,var(--n) 13%,transparent);color:var(--n)}
+.st.r{background:color-mix(in srgb,var(--r) 14%,transparent);color:var(--r)}
+.arr{text-align:center;color:var(--mute);font-size:20px;line-height:1;padding:8px 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trio .tier{display:block;text-align:center}
+.trio .tier svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+.trio .tier .s{display:block}
+.loopnote{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;font-size:14px;color:var(--r);font-weight:600}
+@media(max-width:560px){.trio{grid-template-columns:1fr}.tier{grid-template-columns:1fr}.tier .st{grid-row:auto;grid-column:1;justify-self:start}}
+
+/* data flow */
+.dl{display:grid;gap:16px;margin-top:26px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.dl{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+.flow4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px;counter-reset:f}
+.flow4 div{counter-increment:f;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.flow4 div::before{content:counter(f);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--d);color:#fff;font-size:12px;font-weight:800;margin-right:8px;vertical-align:1px}
+.flow4 div b{font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:8px}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font-size:28px;color:var(--orink);line-height:1.1}
+
+/* tables */
+.tbl{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.tbl table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:700;background:var(--alt)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.lv.hi{background:color-mix(in srgb,var(--n) 15%,transparent);color:var(--n)}
+.lv.md{background:color-mix(in srgb,var(--or) 15%,transparent);color:var(--orink)}
+.lead-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--or);color:#fff;margin-left:6px;vertical-align:2px}
+
+/* web vs repo */
+.vs .c h3{display:flex;gap:10px;align-items:center}
+.vs .c h3 small{font-size:14px;font-weight:600;color:var(--mute)}
+.log{margin-top:18px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;background:#121a30;color:#e9e4dc;border-radius:16px;padding:14px 18px;overflow-x:auto}
+.log span{color:#ff9a62}
+
+/* results */
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,190px));gap:14px;margin-top:22px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* compare */
+.cmp{display:grid;gap:12px;margin-top:24px}
+.cmp>div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:stretch}
+.cmp .a,.cmp .b,.cmp .l{border-radius:14px;padding:12px 16px;font-size:15px}
+.cmp .a{background:color-mix(in srgb,var(--n) 8%,var(--card));border:1px solid var(--line)}
+.cmp .b{background:color-mix(in srgb,var(--r) 9%,var(--card));border:1px solid var(--line)}
+.cmp .l{background:var(--card);border:1px dashed var(--line)}
+.cmp .x{display:grid;place-items:center;color:var(--mute);font-size:20px}
+.cmp small{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.cmp .hd{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:820px){.cmp>div{grid-template-columns:1fr}.cmp .x{transform:rotate(90deg);height:20px}.cmp .hdr{display:none}}
+
+/* lessons */
+.lessons{counter-reset:l;list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 34px}
+.lessons li{counter-increment:l;font-size:16px}
+.lessons li::before{content:counter(l,decimal-leading-zero);display:block;font-size:30px;font-weight:800;line-height:1;color:var(--or);margin-bottom:6px}
+.lessons b{display:block;font-size:18px;margin-bottom:2px}
+
+/* pros cons */
+.pc .c h3{display:flex;align-items:center;gap:8px}
+.pc .c h3 span{font-size:20px}
+.pc .c li b{font-weight:700}
+
+/* views */
+.view{font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.3}
+.trend{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.trend li{display:grid;grid-template-columns:32px 1fr;gap:10px;font-size:16px}
+.trend li::before{content:"↗";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--or) 15%,transparent);color:var(--orink);font-weight:800}
+
+.answers{display:grid;gap:12px;margin-top:24px}
+.answers div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:17px}
+.answers b{color:var(--orink)}
+@media(max-width:640px){.answers div{grid-template-columns:1fr;gap:4px}}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--or);color:#fff !important;text-decoration:none;font-weight:600}
+.btn.o{background:transparent;border:1px solid var(--line);color:var(--ink) !important}
+.btn:hover{filter:brightness(1.06)}
+
+footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute)}
+footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog{transition:none}}
+@media print{.bar{display:none}.slide{min-height:auto;break-after:page;border:0}html{scroll-snap-type:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="in">
+    <b>Teemoon</b>
+    <span class="ttl">Trình bày: đưa AI vào sản xuất nội dung</span>
+    <div class="ctrl">
+      <a class="home" href="./">Quy trình ↗</a>
+      <button type="button" id="prev" aria-label="Trang trước">←</button>
+      <span class="cnt" id="cnt" aria-live="polite">1 / 17</span>
+      <button type="button" id="next" aria-label="Trang sau">→</button>
+    </div>
+  </div>
+  <div class="prog" id="prog"></div>
+</div>
+
+<main id="deck">
+
+<!-- 1 · BÌA -->
+<section class="slide cover" id="bia" aria-label="Bìa">
+  <div class="w">
+    <div class="k">Bài tập dự án · Phương tiện truyền thông &amp; Công nghệ số</div>
+    <h1>Đưa AI vào sản xuất nội dung mạng xã hội: thực nghiệm với Teemoon</h1>
+    <p class="sub">Từ phân tích đề bài đến quy trình 9 bước, chạy thử trên chiến dịch “Bên nàng mùa lạnh”, và những gì nhóm rút ra về AI.</p>
+    <div class="meta">
+      <div><b>Nhóm trưởng</b>Hạ Hồng Việt</div>
+      <div><b>Thành viên</b>9 người</div>
+      <div><b>Thương hiệu thực nghiệm</b>Teemoon · Shopee Mall teemoon.vn</div>
+      <div><b>Cập nhật</b>12/2026</div>
+    </div>
+    <ul class="agenda">
+      <li><a href="#de-bai"><b>1</b>Đề bài</a></li>
+      <li><a href="#tiep-can"><b>2</b>Hướng tiếp cận</a></li>
+      <li><a href="#du-lieu"><b>3</b>Dữ liệu</a></li>
+      <li><a href="#con-nguoi"><b>4</b>Con người</a></li>
+      <li><a href="#cong-cu"><b>5</b>Công cụ</a></li>
+      <li><a href="#quy-trinh"><b>6</b>Quy trình</a></li>
+      <li><a href="#thuc-nghiem"><b>7</b>Thực nghiệm, đối sánh</a></li>
+      <li><a href="#bai-hoc"><b>8</b>Bài học, giới hạn, rủi ro</a></li>
+      <li><a href="#quan-diem"><b>9</b>Quan điểm</a></li>
+    </ul>
+    <p class="hint">Bấm <kbd>→</kbd> <kbd>←</kbd> hoặc <kbd>Space</kbd> để chuyển trang, hoặc cuộn như trang web thường.</p>
+  </div>
+</section>
+
+<!-- 2 · ĐỀ BÀI -->
+<section class="slide" id="de-bai" aria-label="Đề bài">
+  <div class="w">
+    <div class="k"><i>1</i>Đề bài</div>
+    <h2>Đề bài yêu cầu gì</h2>
+    <div class="quote">Tổ chức nghiên cứu thực nghiệm <b>một công việc</b> có thể đưa AI vào hỗ trợ sản xuất nội dung, phục vụ truyền thông sản phẩm trên mạng xã hội hoặc sàn thương mại điện tử.</div>
+    <div class="g2">
+      <div class="c d">
+        <h3>Phải thiết lập</h3>
+        <ul class="req">
+          <li><span>1</span><div><b>Dữ liệu</b> trên Google Drive</div></li>
+          <li><span>2</span><div><b>Con người:</b> giao ai làm gì, cần kỹ năng gì, việc cụ thể là gì</div></li>
+          <li><span>3</span><div><b>Công cụ:</b> dùng công cụ nào, phiên bản gì</div></li>
+          <li><span>4</span><div><b>Quy trình</b> và bộ câu lệnh hướng dẫn theo từng bước</div></li>
+        </ul>
+      </div>
+      <div class="c top">
+        <h3>Phải trả lời</h3>
+        <ul class="req">
+          <li><span>5</span><div><b>Output</b> của sản phẩm là gì</div></li>
+          <li><span>6</span><div><b>Báo cáo kết luận:</b> rút ra gì để cải thiện chất lượng, quy trình cho project sau</div></li>
+          <li><span>7</span><div><b>Giới hạn</b> của công nghệ</div></li>
+          <li><span>8</span><div><b>Suy nghĩ, nhận định</b> khi đưa AI vào sản xuất nội dung, và <b>xu hướng</b> ứng dụng AI</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PHÂN TÍCH ĐỀ -->
+<section class="slide" id="phan-tich" aria-label="Phân tích đề bài">
+  <div class="w">
+    <div class="k"><i>1</i>Phân tích đề bài</div>
+    <h2>Tám yêu cầu, thực chất là ba câu hỏi</h2>
+    <p class="lead">Nhóm gom 8 yêu cầu thành 3 câu hỏi và lấy 3 câu đó làm tiêu chí tự chấm cho cả bài.</p>
+    <div class="qs">
+      <div class="c top"><h3>AI làm được việc này không?</h3><p>Phải chạy thật trên một việc cụ thể, sản phẩm cụ thể, có đầu ra xem được. Không dừng ở việc giới thiệu công cụ.</p><span class="kw">“thực nghiệm” · yêu cầu 5</span></div>
+      <div class="c top"><h3>Người khác làm lại được không?</h3><p>Dữ liệu, người, công cụ, câu lệnh phải đủ để một nhóm khác cầm lên chạy mà không cần hỏi lại.</p><span class="kw">“quy trình”, “câu lệnh” · yêu cầu 1–4</span></div>
+      <div class="c top"><h3>Nên dùng AI tới đâu?</h3><p>Phải có đối sánh trước và sau, chỉ ra chỗ AI sai, chỗ người phải giữ, và nói rõ quan điểm của nhóm.</p><span class="kw">“giới hạn”, “nhận định” · yêu cầu 6–8</span></div>
+    </div>
+    <p class="note">Từ đó nhóm đặt 4 việc phải có: <b>có thử nghiệm</b>, <b>có đối sánh</b>, <b>có rút kinh nghiệm</b>, <b>có quan điểm</b>.</p>
+  </div>
+</section>
+
+<!-- 4 · CHỌN VIỆC -->
+<section class="slide" id="chon-viec" aria-label="Chọn công việc thực nghiệm">
+  <div class="w">
+    <div class="k"><i>1</i>Chọn công việc thực nghiệm</div>
+    <h2>Một việc: làm nội dung Facebook, TikTok dẫn về Shopee cho Teemoon</h2>
+    <p class="lead">Teemoon bán miếng dán giữ nhiệt, mặt nạ xông hơi và đồ chăm sóc cá nhân cho nữ, kênh bán chính là Shopee Mall. Nhóm chọn việc này vì 4 lý do.</p>
+    <div class="g4">
+      <div class="c"><h4>Lặp lại hàng tuần</h4>Bài viết, ảnh, video ngắn đều phải ra đều. Đủ để thử AI ở cả ba loại nội dung.</div>
+      <div class="c"><h4>Có dữ liệu thật</h4>Drive có 16 sản phẩm Shopee, 819 đánh giá của khách, ảnh sản phẩm, bộ nhận diện thương hiệu.</div>
+      <div class="c"><h4>Rủi ro thật</h4>Sản phẩm nhiệt, liên quan sức khỏe phụ nữ. Nói sai công dụng hay sai cách dùng đều gây hại. Đây là chỗ thử được giới hạn của AI.</div>
+      <div class="c"><h4>Có chiến dịch để chạy</h4>Mùa lạnh trước Tết Nguyên đán 2027, 6 tuần, 17 ấn phẩm.</div>
+    </div>
+    <p class="note">Ngoài phạm vi: quảng cáo trả phí, livestream, chăm sóc khách hàng.</p>
+  </div>
+</section>
+
+<!-- 5 · HƯỚNG TIẾP CẬN -->
+<section class="slide" id="tiep-can" aria-label="Hướng tiếp cận">
+  <div class="w">
+    <div class="k"><i>2</i>Hướng tiếp cận</div>
+    <h2>Năm tầng: dữ liệu vào, AI làm nháp, người duyệt, đăng rồi đo</h2>
+    <p class="lead">Mỗi tầng ứng với một nhóm bước trong quy trình 9 bước và một vai trò cụ thể.</p>
+    <div class="pipe" role="img" aria-label="Sơ đồ 5 tầng: Brand Knowledge Base, AI Content Strategy, AI Copy, AI Visual, AI Video, Human Review, Publish và Measure. Kết quả đo quay lại cập nhật dữ liệu.">
+      <div class="tier plain"><b>BRAND KNOWLEDGE BASE</b><span class="s">Dữ liệu thương hiệu, sản phẩm, pháp lý</span><span class="st d">Bước 1 · Dữ liệu</span></div>
+      <div class="arr">↓</div>
+      <div class="tier"><b>AI CONTENT STRATEGY</b><span class="s">Insight · Content pillar · Content angle</span><span class="st c">Bước 2–4 · Chiến lược</span></div>
+      <div class="arr">↓</div>
+      <div class="trio">
+        <div class="tier"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17l1-3 5-5 2 2-5 5z"/></svg><b>AI Copy</b><span class="s">Bài, caption, kịch bản</span><span class="st n" style="display:inline-block;margin-top:8px">Bước 5</span></div>
+        <div class="tier"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="15" cy="9" r="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg><b>AI Visual</b><span class="s">Hình ảnh</span><span class="st n" style="display:inline-block;margin-top:8px">Bước 6</span></div>
+        <div class="tier"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg><b>AI Video</b><span class="s">Video ngắn</span><span class="st n" style="display:inline-block;margin-top:8px">Bước 7</span></div>
+      </div>
+      <div class="arr">↓</div>
+      <div class="tier"><b>HUMAN REVIEW</b><span class="s">Kiểm duyệt chuyên môn, thương hiệu, pháp lý theo 8 tiêu chí</span><span class="st r">Bước 8 · Duyệt</span></div>
+      <div class="arr">↓</div>
+      <div class="tier plain"><b>PUBLISH &amp; MEASURE</b><span class="s">TikTok · Facebook · Shopee · Đo lường · Tối ưu</span><span class="st r">Bước 9 · Đăng</span></div>
+      <div class="loopnote">↺ Số đo sau khi đăng quay về tầng dữ liệu. Bài chưa đạt ở tầng duyệt quay về tầng nháp, tối đa 2 vòng.</div>
+    </div>
+    <p class="note" style="text-align:center">Nguyên tắc xuyên suốt: <b>AI làm nháp, người chốt.</b> Chỉ người duyệt được ghi READY, AI không bao giờ ghi READY.</p>
+  </div>
+</section>
+
+<!-- 6 · DỮ LIỆU -->
+<section class="slide" id="du-lieu" aria-label="Dữ liệu">
+  <div class="w">
+    <div class="k"><i>3</i>Dữ liệu</div>
+    <h2>Gom trên Drive, lọc về một nguồn chuẩn rồi mới cho AI đọc</h2>
+    <div class="dl">
+      <div class="c d">
+        <h3>Đầu vào trên Drive</h3>
+        <div class="stats"><div><b>16</b>sản phẩm Shopee</div><div><b>819</b>đánh giá khách</div><div><b>15</b>thư mục ảnh</div></div>
+        <ul>
+          <li>Kit design v2.0: logo, màu, 12 format ảnh, file claim sản phẩm</li>
+          <li>Tổng hợp thương hiệu, brand guideline</li>
+          <li>10 mẫu bài, 10 mẫu video (thêm ngày 18/12)</li>
+        </ul>
+      </div>
+      <div class="c d">
+        <h3>Chu trình xử lý</h3>
+        <div class="flow4">
+          <div><b>Kiểm kê.</b> AI đọc cả thư mục, mỗi file một dòng: nội dung, ngày cập nhật.</div>
+          <div><b>Lọc trùng, chỉ chỗ lệch.</b> AI so các nguồn ghi giá, quy cách, thông số khác nhau.</div>
+          <div><b>Chốt nguồn chuẩn.</b> Người mở file gốc kiểm chỗ lệch lớn và quyết định.</div>
+          <div><b>Nạp vào 6 Project AI.</b> Bảng sản phẩm P01–P16 và quy tắc chung, đổi là thay cả 6.</div>
+        </div>
+        <h4 style="margin-top:18px">Đầu ra cho chiến dịch</h4>
+        <p style="margin-top:4px">7 SKU, mỗi SKU có giá, quy cách, câu bắt buộc và trạng thái claim. Kèm <b>6 chỗ phải xử lý trước khi viết</b>: mã mẫu bài trùng với mã format ảnh; mẫu bài có từ cấm (“giảm đau”, “ấm sâu”, “100%”); thông số mới chưa xác minh; mẫu minigame là khuyến mại có giải; một video cũ dán miếng nhiệt thẳng lên da; giá đai lưng lệch giữa file và Shopee.</p>
+      </div>
+    </div>
+    <p class="note">Ảnh gốc, video và số liệu nội bộ để trên Drive, không đưa lên repo công khai.</p>
+  </div>
+</section>
+
+<!-- 7 · CON NGƯỜI -->
+<section class="slide" id="con-nguoi" aria-label="Con người">
+  <div class="w">
+    <div class="k"><i>4</i>Con người</div>
+    <h2>9 người, 4 vai trò, người làm khác người duyệt</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Thành viên</th><th>Vai trò</th><th>Bước</th><th>Kỹ năng cần</th><th>Việc cụ thể</th><th>AI dùng</th></tr></thead>
+      <tbody>
+        <tr><td>Hạ Hồng Việt<span class="lead-tag">Nhóm trưởng</span></td><td><span class="dot" style="background:var(--c)"></span>Chiến lược</td><td>2–4</td><td>Ra quyết định, viết brief, thiết kế quy trình</td><td>Chốt chiến lược, brief, lịch 17 ấn phẩm; chốt các điểm còn treo; dựng repo và website</td><td>Opus 5.5, Claude Code</td></tr>
+        <tr><td>Chu Ngọc Quỳnh</td><td><span class="dot" style="background:var(--c)"></span>Chiến lược</td><td>2–4</td><td>Research, tổng hợp insight</td><td>Research khách hàng, mùa vụ; viết 17 phiếu ấn phẩm</td><td>Opus 5.5</td></tr>
+        <tr><td>Phùng Thị Bích Hải</td><td><span class="dot" style="background:var(--d)"></span>Dữ liệu</td><td>1</td><td>Bảng tính, đối chiếu số, cẩn thận</td><td>Đối chiếu giá, quy cách, thông số giữa file, bao bì, Shopee; giữ bảng P01–P16</td><td>Haiku 5.5</td></tr>
+        <tr><td>Nguyễn Huy Hoàng</td><td><span class="dot" style="background:var(--d)"></span>Dữ liệu</td><td>1</td><td>Thu thập, xử lý dữ liệu</td><td>Tổng hợp 16 sản phẩm, 819 đánh giá Shopee; kiểm kê thư mục ảnh</td><td>Haiku 5.5</td></tr>
+        <tr><td>Hà Thị Diệu Linh</td><td><span class="dot" style="background:var(--n)"></span>Content · viết</td><td>5</td><td>Viết ngắn, tự nhiên, đúng giọng</td><td>Bài, caption, chữ trên ảnh theo mẫu B01–B12</td><td>Sonnet 5.5</td></tr>
+        <tr><td>Phạm Hạnh Quyên</td><td><span class="dot" style="background:var(--n)"></span>Content · ảnh</td><td>6</td><td>Bố cục, màu, công cụ thiết kế</td><td>Ảnh đơn theo format T01–T12, giữ đúng bao bì gốc</td><td>ChatGPT Astra 6.3</td></tr>
+        <tr><td>Hà Thị Thanh Huệ</td><td><span class="dot" style="background:var(--n)"></span>Content · ảnh</td><td>6</td><td>Bố cục, tách nền, thiết kế carousel</td><td>Carousel, tách nền ảnh sản phẩm, gắn nhãn nội dung AI</td><td>ChatGPT Astra 6.3</td></tr>
+        <tr><td>Nguyễn Tiến Anh</td><td><span class="dot" style="background:var(--n)"></span>Content · video</td><td>7</td><td>Quay dựng bằng điện thoại</td><td>Kịch bản theo V01–V10, animatic, quay cảnh thật</td><td>Opus 5.5</td></tr>
+        <tr><td>Lê Thị Thắm</td><td><span class="dot" style="background:var(--r)"></span>Duyệt &amp; đăng</td><td>8–9</td><td>Tỉ mỉ, chắc chính tả, nắm luật nền tảng</td><td>Rà 8 tiêu chí, ghi READY, đăng đúng lịch, cập nhật bảng theo dõi</td><td>Haiku 5.5</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Đo vai trò bằng kết quả: 0 lỗi giá trên bài đăng (dữ liệu) · từ 70% ấn phẩm duyệt ngay vòng 1 (viết) · 0 lỗi bao bì, logo (ảnh) · duyệt trong 1 ngày làm việc (kiểm duyệt).</p>
+  </div>
+</section>
+
+<!-- 8 · CÔNG CỤ -->
+<section class="slide" id="cong-cu" aria-label="Công cụ">
+  <div class="w">
+    <div class="k"><i>5</i>Công cụ và phiên bản</div>
+    <h2>Mỗi việc một công cụ, mỗi vai trò một Project AI riêng</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Công cụ · phiên bản</th><th>Dùng ở</th><th>Vì sao chọn</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Haiku 5.5</td><td>Bước 1, 8, 9</td><td>Đọc nhiều file, đối chiếu, rà theo checklist. Nhanh, rẻ, kết quả ổn định giữa các lần chạy.</td></tr>
+        <tr><td>Claude Opus 5.5</td><td>Bước 2–4, 7</td><td>Việc cần suy luận nhiều bước: chốt chiến lược, viết brief, kịch bản video nhiều cảnh.</td></tr>
+        <tr><td>Claude Sonnet 5.5</td><td>Bước 5</td><td>Viết tiếng Việt tự nhiên theo mẫu, số lượng nhiều.</td></tr>
+        <tr><td>ChatGPT Astra 6.3 + kit design v2.0</td><td>Bước 6</td><td>Tạo nền, gợi ý bố cục ảnh. Kit design của thương hiệu đã nằm sẵn trong Project ChatGPT.</td></tr>
+        <tr><td>Veo, Kling</td><td>Bước 7, chỉ cảnh phụ</td><td>Cảnh nền không có sản phẩm. Câu lệnh đi kèm mẫu video V01–V10.</td></tr>
+        <tr><td>Google Drive</td><td>Mọi bước</td><td>Kho dữ liệu, ảnh gốc, bản nháp, bản đã duyệt. Mỗi bước một thư mục, chỉ người duyệt ghi vào thư mục đã duyệt.</td></tr>
+        <tr><td>GitHub + Claude Code (CLI)</td><td>Quy trình</td><td>Lưu quy trình, câu lệnh, skill dạng file chữ; sửa và theo dõi thay đổi bằng dòng lệnh.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">6 Project AI: Dữ liệu · Chiến lược · Viết bài · Social Content + Design · Video · Duyệt &amp; đăng. Tách theo vai trò để mỗi AI chỉ đọc tài liệu và quy tắc của việc mình, câu lệnh ngắn hơn, ít nhầm hơn.</p>
+  </div>
+</section>
+
+<!-- 9 · QUY TRÌNH -->
+<section class="slide" id="quy-trinh" aria-label="Quy trình và câu lệnh">
+  <div class="w">
+    <div class="k"><i>6</i>Quy trình và bộ câu lệnh</div>
+    <h2>9 bước, mỗi bước cùng một khuôn</h2>
+    <div class="g4" style="margin-top:22px">
+      <div class="c"><div class="num">9</div>bước, từ dữ liệu đến bài đăng</div>
+      <div class="c"><div class="num">6</div>Project AI theo vai trò</div>
+      <div class="c"><div class="num">34</div>mẫu: 12 dạng bài, 12 format ảnh, 10 video</div>
+      <div class="c"><div class="num">3</div>skill: viết bài, làm ảnh, làm video</div>
+    </div>
+    <div class="g2">
+      <div class="c">
+        <h3>Khuôn của mỗi bước</h3>
+        <p>Nhận gì · Người làm gì · AI làm gì · Giao gì · Khi nào là xong · Câu lệnh để chạy.</p>
+        <p>Mỗi thư mục vai trò trong repo có đủ 4 file: <code class="f">README</code> cách làm, <code class="f">INSTRUCTION</code> dán vào Project, <code class="f">CAU_LENH</code> câu lệnh từng bước, <code class="f">CHECKLIST</code> tự kiểm trước khi bàn giao.</p>
+      </div>
+      <div class="c">
+        <h3>Thứ đi theo mỗi ấn phẩm</h3>
+        <p><b>Một phiếu ấn phẩm</b> từ bước 4 đến bước 9, mỗi người điền phần của mình: brief, chữ, ảnh, video, duyệt, đăng.</p>
+        <p><b>Bốn trạng thái:</b> NHÁP → CHỜ DUYỆT → READY → ĐÃ ĐĂNG.</p>
+        <p><b>Tám tiêu chí</b> tự kiểm ở bước 5–7, người duyệt kiểm lại ở bước 8.</p>
+      </div>
+    </div>
+    <div class="links"><a class="btn" href="./#cac-buoc">Xem 9 bước và câu lệnh sao chép được</a><a class="btn o" href="./#so-do">Xem sơ đồ 4 làn</a></div>
+  </div>
+</section>
+
+<!-- 10 · WEB + REPO -->
+<section class="slide" id="web-repo" aria-label="Vì sao website và repo GitHub">
+  <div class="w">
+    <div class="k"><i>6</i>Cách trình bày quy trình</div>
+    <h2>Website để xem, repo GitHub để làm</h2>
+    <div class="g2 vs">
+      <div class="c top">
+        <h3>Website HTML <small>minh họa</small></h3>
+        <ul>
+          <li>Một đường link, mở được trên điện thoại, không cần cài gì.</li>
+          <li>Sơ đồ bấm được, câu lệnh có nút sao chép, tích “Xong” cho từng bước.</li>
+          <li>Kết quả thật (bài, ảnh, video) đặt ngay cạnh bước tạo ra nó.</li>
+        </ul>
+      </div>
+      <div class="c d">
+        <h3>Repo GitHub <small>nơi làm việc</small></h3>
+        <ul>
+          <li><b>AI đọc được trực tiếp.</b> Quy trình, câu lệnh, mẫu là file Markdown: người đọc được, AI đọc được, không phải chép qua lại.</li>
+          <li><b>Làm việc qua dòng lệnh (CLI).</b> Với Claude Code, đổi mã mẫu, sửa câu lệnh hàng loạt chỉ bằng một yêu cầu.</li>
+          <li><b>Dễ cập nhật.</b> Mỗi thay đổi là một commit: biết sửa gì, khi nào, quay lại được bản cũ.</li>
+          <li><b>Sửa một chỗ, đúng mọi nơi.</b> Skill được đóng gói lại từ file gốc bằng một script.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="log" aria-label="Lịch sử cập nhật repo ngày 18/12/2026">
+<span>17:02</span>  Bộ quy trình nội dung Teemoon 9 bước, 4 vai trò<br>
+<span>21:31</span>  Thêm case chiến dịch Bên nàng mùa lạnh và dựng lại website 5 phần<br>
+<span>21:47</span>  Gộp 10 mẫu bài, 10 mẫu video từ Drive và thêm 3 skill<br>
+<span>22:21</span>  Thêm kết quả case: 5 bài, 5 ảnh, 3 video animatic và rà 8 tiêu chí
+    </div>
+    <p class="note">Bốn lần cập nhật trong một buổi tối, từ bộ quy trình gốc đến kết quả case. Khi Drive có thêm 20 mẫu mới, nhóm gộp vào quy trình mà không phải làm lại.</p>
+  </div>
+</section>
+
+<!-- 11 · THỰC NGHIỆM -->
+<section class="slide" id="thuc-nghiem" aria-label="Thực nghiệm">
+  <div class="w">
+    <div class="k"><i>7</i>Thực nghiệm</div>
+    <h2>Chạy quy trình trên chiến dịch “Bên nàng mùa lạnh”</h2>
+    <p class="lead">22/12/2026 – 31/01/2027 · 17 ấn phẩm: 10 bài Facebook, 7 video TikTok · link mua về Shopee Mall.</p>
+    <div class="g4">
+      <div class="c"><div class="num">10/17</div>ấn phẩm đã có bài hoặc kịch bản</div>
+      <div class="c"><div class="num">5 + 12</div>bài viết và khung ảnh (5 ấn phẩm ảnh)</div>
+      <div class="c"><div class="num">3</div>video animatic theo mẫu V04, V10, V07</div>
+      <div class="c"><div class="num">8</div>ấn phẩm rà đủ 8 tiêu chí. Chưa cái nào READY</div>
+    </div>
+    <div class="shots">
+      <figure><img src="ket-qua/BNML-01_T09.jpg" alt="Ảnh BNML-01: Đông chí, đêm dài nhất năm" loading="lazy" width="1080" height="1350"><figcaption>BNML-01 · Đông chí</figcaption></figure>
+      <figure><img src="ket-qua/BNML-03_T03_s1.jpg" alt="Ảnh BNML-03: Ngày ấy rơi vào mùa lạnh, carousel 5 slide" loading="lazy" width="1080" height="1350"><figcaption>BNML-03 · Carousel 5 slide</figcaption></figure>
+      <figure><img src="ket-qua/BNML-12_T06.jpg" alt="Ảnh BNML-12: Hộp quà yêu thương" loading="lazy" width="1080" height="1350"><figcaption>BNML-12 · Hộp quà</figcaption></figure>
+      <figure><img src="ket-qua/BNML-04_V04_poster.jpg" alt="Khung hình video BNML-04: Dán ở đâu mới đúng" loading="lazy" width="720" height="1280"><figcaption>BNML-04 · Video đúng và sai</figcaption></figure>
+    </div>
+    <p class="note">Tình trạng ngày 18/12/2026, trước ngày chiến dịch bắt đầu: chưa đăng bài nào, nên phần đo lường (view, tương tác) chưa có số. <a href="./#ket-qua">Xem đủ bài, ảnh, video và bảng rà duyệt</a>.</p>
+  </div>
+</section>
+
+<!-- 12 · ĐỐI SÁNH -->
+<section class="slide" id="doi-sanh" aria-label="Đối sánh">
+  <div class="w">
+    <div class="k"><i>7</i>Đối sánh</div>
+    <h2>Trước và sau khi có quy trình</h2>
+    <div class="cmp">
+      <div class="hdr"><span class="hd">Trước</span><span></span><span class="hd">Sau</span><span class="hd">Nhóm nhận ra</span></div>
+      <div><div class="a"><small>Chữ</small>Mẫu bài AI trên Drive, chưa có quy tắc: có “giảm đau”, “ấm sâu”, “100%”, “tuyệt đối”, gọi “ngày dâu”.</div><div class="x">→</div><div class="b">Bài viết theo quy trình: 8/8 ấn phẩm đạt tiêu chí “không dùng từ cấm”.</div><div class="l">AI viết theo thói quen của ngành. Quy tắc phải nằm sẵn trong Project, không trông vào việc nhắc từng lần.</div></div>
+      <div><div class="a"><small>Duyệt</small>BNML-06 vòng 1: số 55°C, 8 tiếng (claim đang chờ duyệt) in thẳng lên ảnh.</div><div class="x">→</div><div class="b">Vòng 2: bỏ số khỏi ảnh, chỉ giữ trong caption kèm nhãn CHỜ DUYỆT.</div><div class="l">Bước duyệt bắt được lỗi thật trước khi đăng. Ảnh khó sửa hơn chữ, nên số chưa duyệt không lên ảnh.</div></div>
+      <div><div class="a"><small>Hình</small>Để AI vẽ cả sản phẩm: bao bì, logo, chữ tiếng Việt trên bao bì dễ sai.</div><div class="x">→</div><div class="b">AI chỉ tạo nền, cảnh phụ. Sản phẩm dùng ảnh gốc, mockup theo bao bì thật, hoặc quay thật.</div><div class="l">7/8 ấn phẩm vẫn còn dấu “!” ở tiêu chí “ảnh đúng sản phẩm”, vì đang dùng mockup 3D hoặc cảnh chờ quay.</div></div>
+      <div><div class="a"><small>Dữ liệu</small>Miếng dán cổ vai gáy: bao bì ghi 40°C, 4 tiếng; website và Drive ghi 44°C, 6 tiếng.</div><div class="x">→</div><div class="b">Chưa nói con số nào về sản phẩm này cho đến khi trưởng nhóm chốt một nguồn.</div><div class="l">AI chỉ ra chỗ lệch rất nhanh. Chọn nguồn nào là đúng vẫn là việc của người.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · BÀI HỌC -->
+<section class="slide" id="bai-hoc" aria-label="Rút kinh nghiệm">
+  <div class="w">
+    <div class="k"><i>8</i>Rút kinh nghiệm cho project sau</div>
+    <h2>Sáu điều sẽ làm khác ngay từ đầu</h2>
+    <ol class="lessons">
+      <li><b>Chốt dữ liệu và claim trước khi viết</b>Mọi thông số phải có trạng thái duyệt trước ngày sản xuất. Lần này nhiều bài phải treo vì claim còn CHỜ DUYỆT.</li>
+      <li><b>Xin bộ ảnh sản phẩm chụp thật, nền trong</b>Phần lớn ảnh trong kho đã in chữ, icon cũ. Thiếu ảnh sạch là nút thắt lớn nhất của bước làm ảnh.</li>
+      <li><b>Thống nhất mã mẫu trước khi nhận mẫu mới</b>Mẫu bài T01–T10 trùng mã với format ảnh T01–T12, phải đổi thành B01–B12.</li>
+      <li><b>Chạy thử một ấn phẩm qua đủ 9 bước</b>Trước khi vào chiến dịch, để lộ chỗ vướng khi còn sửa rẻ.</li>
+      <li><b>Đo thời gian từng bước từ ấn phẩm đầu tiên</b>Lần này chưa đo, nên chưa nói được AI tiết kiệm bao nhiêu thời gian.</li>
+      <li><b>Sửa ở file gốc, rồi đóng gói lại</b>Quy tắc chung, câu lệnh, skill chỉ sửa một nơi trong repo; không sửa riêng trong từng Project.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 14 · ƯU NHƯỢC -->
+<section class="slide" id="uu-nhuoc" aria-label="Ưu điểm, nhược điểm">
+  <div class="w">
+    <div class="k"><i>8</i>Đánh giá</div>
+    <h2>Làm tốt gì, ưu điểm và nhược điểm</h2>
+    <div class="g3 pc">
+      <div class="c r">
+        <h3><span>✓</span>Làm tốt</h3>
+        <ul>
+          <li>Quy trình đủ để người ngoài nhóm cầm lên chạy lại.</li>
+          <li>Bước duyệt bắt được lỗi thật (BNML-06).</li>
+          <li>Không bài nào dùng từ cấm; mỗi bài ghi rõ nguồn số liệu bên dưới.</li>
+          <li>Phát hiện sớm 6 chỗ cần xử lý trong dữ liệu trước khi viết.</li>
+          <li>Vai trò rõ, người làm khác người duyệt.</li>
+        </ul>
+      </div>
+      <div class="c top">
+        <h3><span>+</span>Ưu điểm</h3>
+        <ul>
+          <li>Ra nháp nhanh cho cả bài, ảnh, kịch bản cùng lúc.</li>
+          <li>Giọng nhất quán nhờ mẫu và quy tắc chung.</li>
+          <li>Dùng lại cho chiến dịch sau: chỉ đổi brief và dữ liệu.</li>
+          <li>Cập nhật một chỗ, cả nhóm và cả 6 Project dùng bản mới.</li>
+        </ul>
+      </div>
+      <div class="c n">
+        <h3><span>−</span>Nhược điểm</h3>
+        <ul>
+          <li>Thiết lập ban đầu tốn công: 6 Project, kit, 34 mẫu.</li>
+          <li>Đầu ra chỉ tốt bằng dữ liệu đầu vào.</li>
+          <li>Ảnh và video có sản phẩm vẫn phải làm tay.</li>
+          <li>Chưa có số đo hiệu quả vì chưa đăng.</li>
+          <li>Nhiều công cụ: tốn phí thuê bao, cần người biết GitHub.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · GIỚI HẠN, RỦI RO -->
+<section class="slide" id="gioi-han" aria-label="Giới hạn và rủi ro">
+  <div class="w">
+    <div class="k"><i>8</i>Giới hạn và rủi ro</div>
+    <h2>Chỗ AI chưa làm được, và chỗ có thể gây hại</h2>
+    <div class="g2">
+      <div class="c d">
+        <h3>Giới hạn của công nghệ</h3>
+        <ul>
+          <li><b>Không biết số nào đúng</b> khi các nguồn mâu thuẫn: chỉ ra lệch, không tự quyết được.</li>
+          <li><b>Chưa giữ đúng sản phẩm thật</b> trong ảnh, video: bao bì, logo, chữ tiếng Việt.</li>
+          <li><b>Lặp văn mẫu của ngành</b>, kéo theo claim và từ cấm nếu không có quy tắc.</li>
+          <li><b>Không chắc về thời gian thực</b>: ngày Đông chí, mốc giao hàng trước Tết đều phải kiểm lại.</li>
+          <li><b>Không thay được cảnh quay thật</b> cần tay người, sản phẩm thật, cảm xúc thật.</li>
+          <li><b>Không đoán được hiệu quả</b> trước khi đăng.</li>
+        </ul>
+      </div>
+      <div class="c n" style="padding:0;overflow:hidden">
+        <div class="tbl" style="margin:0;border:0;border-radius:0">
+        <table style="min-width:0">
+          <thead><tr><th>Rủi ro</th><th>Mức</th><th>Cách chặn trong quy trình</th></tr></thead>
+          <tbody>
+            <tr><td style="white-space:normal">Nói quá công dụng sức khỏe</td><td><span class="lv hi">Cao</span></td><td>Danh sách từ cấm, claim CHỜ DUYỆT, chỉ người ghi READY</td></tr>
+            <tr><td style="white-space:normal">Hướng dẫn sai cách dùng, gây bỏng</td><td><span class="lv hi">Cao</span></td><td>Câu bắt buộc “dán lên lớp áo”, cảnh quay trên lớp áo</td></tr>
+            <tr><td style="white-space:normal">Ảnh AI bị hiểu là ảnh thật</td><td><span class="lv md">Vừa</span></td><td>Gắn nhãn nội dung AI trên nền tảng</td></tr>
+            <tr><td style="white-space:normal">Lộ số liệu nội bộ</td><td><span class="lv md">Vừa</span></td><td>Tiêu chí 6; số thị trường chỉ dùng nội bộ</td></tr>
+            <tr><td style="white-space:normal">Người duyệt tin AI, duyệt cho qua</td><td><span class="lv md">Vừa</span></td><td>Người làm khác người duyệt; duyệt theo 8 tiêu chí có ghi chú</td></tr>
+            <tr><td style="white-space:normal">Công cụ đổi phiên bản, đầu ra lệch</td><td><span class="lv md">Vừa</span></td><td>Câu lệnh, skill lưu trên repo; chạy lại kiểm khi đổi bản</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · QUAN ĐIỂM, XU HƯỚNG -->
+<section class="slide" id="quan-diem" aria-label="Quan điểm và xu hướng">
+  <div class="w">
+    <div class="k"><i>9</i>Quan điểm và xu hướng</div>
+    <h2>Nhóm nghĩ gì về AI trong sản xuất nội dung</h2>
+    <div class="g3">
+      <div class="c top"><p class="view" style="margin:0">AI làm nháp, người chịu trách nhiệm.</p><p>Giá trị lớn nhất nhóm thấy không nằm ở tốc độ viết, mà ở chỗ AI buộc cả nhóm chuẩn hóa dữ liệu và quy tắc.</p></div>
+      <div class="c top"><p class="view" style="margin:0">Quy trình quan trọng hơn câu lệnh.</p><p>Câu lệnh hay mà dữ liệu sai thì chỉ ra bài sai nhanh hơn. Đầu tư vào tầng dữ liệu và tầng duyệt trước.</p></div>
+      <div class="c top"><p class="view" style="margin:0">Chữ đi trước, hình theo sau.</p><p>AI viết đã dùng được hằng ngày. Ảnh, video có sản phẩm thật vẫn cần người làm và quay thật.</p></div>
+    </div>
+    <div class="c" style="margin-top:16px">
+      <h3>Xu hướng nhóm dự đoán cho việc làm nội dung, 1–3 năm tới</h3>
+      <ul class="trend">
+        <li>AI đọc thẳng kho dữ liệu của doanh nghiệp (Drive, sàn thương mại điện tử) thay cho việc chép dán.</li>
+        <li>Bộ nhận diện, quy tắc, skill trở thành tài sản thương hiệu: thương hiệu “đóng gói” giọng nói của mình cho AI.</li>
+        <li>AI rà duyệt lớp đầu (từ cấm, số liệu, kích thước) thành mặc định; người giữ lớp duyệt cuối.</li>
+        <li>Video AI giữ đúng sản phẩm thật sẽ khá lên, nhưng cảnh cần lòng tin vẫn quay thật.</li>
+        <li>Quy định về nhãn nội dung AI và quảng cáo sức khỏe chặt hơn.</li>
+        <li>Người làm content chuyển dần sang biên tập, kiểm chứng và đạo diễn.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · KẾT -->
+<section class="slide" id="ket" aria-label="Kết luận">
+  <div class="w">
+    <div class="k">Kết luận</div>
+    <h2>Trả lời ba câu hỏi ban đầu</h2>
+    <div class="answers">
+      <div><b>AI làm được việc này không?</b><span>Có với chữ. Được một phần với ảnh và video: AI làm nền, cảnh phụ; sản phẩm vẫn cần ảnh gốc và quay thật.</span></div>
+      <div><b>Người khác làm lại được không?</b><span>Được. Dữ liệu, vai trò, công cụ, câu lệnh, mẫu và skill đều nằm trong repo; website là bản xem nhanh.</span></div>
+      <div><b>Nên dùng AI tới đâu?</b><span>AI làm nháp, đối chiếu, rà lớp đầu. Người giữ dữ liệu chuẩn, claim, hình ảnh sản phẩm và quyết định đăng.</span></div>
+    </div>
+    <div class="links">
+      <a class="btn" href="./">Xem quy trình đầy đủ</a>
+      <a class="btn o" href="./#ket-qua">Kết quả: bài, ảnh, video</a>
+      <a class="btn o" href="https://github.com/viethahong/workflow-content">Repo GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="w">
+    <span>Bài tập dự án: Phương tiện truyền thông &amp; Công nghệ số · Teemoon · Cập nhật 18/12/2026</span>
+    <span>Nhóm trưởng: Hạ Hồng Việt</span>
+  </div>
+</footer>
+
+<script>
+{
+  const slides = [...document.querySelectorAll('.slide')];
+  const cnt = document.getElementById('cnt'), prog = document.getElementById('prog');
+  let cur = 0;
+  const show = i => {
+    cur = i;
+    cnt.textContent = (i + 1) + ' / ' + slides.length;
+    prog.style.width = ((i + 1) / slides.length * 100) + '%';
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = i => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    show(i);
+  };
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) show(slides.indexOf(e.target));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  slides.forEach(s => io.observe(s));
+  // trang dài hơn màn hình: cuộn hết phần còn lại rồi mới sang trang sau
+  const TOP = 52;
+  const next = () => {
+    const r = slides[cur].getBoundingClientRect();
+    if (r.bottom > innerHeight + 8) scrollBy({ top: Math.min(r.bottom - innerHeight, innerHeight - TOP - 60), behavior: reduce ? 'auto' : 'smooth' });
+    else go(cur + 1);
+  };
+  const prev = () => {
+    const r = slides[cur].getBoundingClientRect();
+    if (r.top < TOP - 8) scrollBy({ top: -Math.min(TOP - r.top, innerHeight - TOP - 60), behavior: reduce ? 'auto' : 'smooth' });
+    else go(cur - 1);
+  };
+  document.getElementById('prev').addEventListener('click', prev);
+  document.getElementById('next').addEventListener('click', next);
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest('input,textarea,select')) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  show(0);
+}
+</script>
+</body>
+</html>
