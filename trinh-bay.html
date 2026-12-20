@@ -32,7 +32,8 @@ code.f{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
 .bar .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:0 max(4vw,16px);height:52px}
 .bar b{font-weight:800;white-space:nowrap}
-.bar .brand{margin-left:-10px}
+.bar .brand{margin-left:-10px;width:auto;height:auto;border-radius:999px;font-size:inherit;background:none;padding:6px 10px}
+.bar .brand:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .bar .ttl{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .bar .ctrl{display:flex;align-items:center;gap:6px;margin-left:auto}
 .bar .cnt{font-size:14px;font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center;color:var(--mute)}
@@ -225,6 +226,17 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog{transition:none}}
 @media print{.bar{display:none}.slide{min-height:auto;break-after:page;border:0}html{scroll-snap-type:none}}
 
+
+/* link tài nguyên Drive */
+.res{display:flex;align-items:center;gap:12px;max-width:640px;margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink) !important;text-decoration:none !important;font-size:15px;line-height:1.35}
+.res:hover{border-color:var(--or)}
+.res svg{flex:none;width:26px;height:26px;fill:color-mix(in srgb,var(--or) 18%,transparent);stroke:var(--orink);stroke-width:1.6;stroke-linejoin:round}
+.res span{flex:1}
+.res b{display:block;font-weight:700}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res i{font-style:normal;color:var(--orink);font-weight:700}
+.res-row{display:flex;flex-wrap:wrap;gap:0 14px}
+.res-row .res{flex:1 1 300px}
 /* Nhóm 7: nút góc trái + hộp giới thiệu nhóm */
 .brand{font:inherit;font-weight:800;white-space:nowrap;flex:none;color:var(--ink);background:none;border:0;padding:6px 10px;margin-left:-10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .brand::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.55}
@@ -393,6 +405,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
           <li>Tổng hợp thương hiệu, brand guideline</li>
           <li>10 mẫu bài, 10 mẫu video (thêm ngày 18/12)</li>
         </ul>
+        <a class="res" href="https://drive.google.com/drive/folders/1h4BuCr9t-jsvDHMvN1FOrWK2rve9hhf8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Mở thư mục “Chuẩn bị dữ liệu”</b><small>Toàn bộ dữ liệu đầu vào trên Drive</small></span><i aria-hidden="true">↗</i></a>
       </div>
       <div class="c d">
         <h3>Chu trình xử lý</h3>
@@ -650,6 +663,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
         <span class="kw">Báo cáo kiểm thử 10 trang</span>
       </div>
     </div>
+    <a class="res" href="https://drive.google.com/drive/folders/140_TTQWMWiXPTvvBWHvnqzW8rl2wyEbT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Thư mục “workflow-content” trên Drive</b><small>Đầu ra kiểm thử và so sánh: bộ v03 (8 bài, 19 ảnh, 8 phiếu)</small></span><i aria-hidden="true">↗</i></a>
     <div class="g4">
       <div class="c"><div class="num">3</div>hướng kiểm thử: đổi công cụ, đổi phiên, đổi người</div>
       <div class="c"><div class="num">2</div>AI không đọc được link GitHub: Gemini, Copilot</div>
@@ -727,7 +741,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
         <tr><td>Người làm khác người duyệt</td><td>Toàn bộ để CHỜ DUYỆT, phần duyệt để trống cho người duyệt độc lập ký.</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Bộ v03 ngày 19/12/2026, theo repo workflow-content (nhánh main, commit 3367397). Vẫn CHỜ DUYỆT, chưa đăng.</p>
+    <p class="note">Bộ v03 ngày 19/12/2026, theo repo workflow-content (nhánh main, commit 3367397). Vẫn CHỜ DUYỆT, chưa đăng. <a href="https://drive.google.com/drive/folders/140_TTQWMWiXPTvvBWHvnqzW8rl2wyEbT" target="_blank" rel="noopener">Xem đủ 19 ảnh, bài và phiếu trên Drive ↗</a></p>
   </div>
 </section>
 

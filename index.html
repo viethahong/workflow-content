@@ -237,6 +237,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 table.ra td.c{text-align:center;font-weight:700}table.ra td.ok{color:#1f7a4d}table.ra td.no{color:#c0392b}table.ra td.wip{color:#b7791f}
 table.ra th small,table.ra td small{font-weight:500;color:var(--mute)}
 
+
+/* link tài nguyên Drive */
+.res{display:flex;align-items:center;gap:12px;max-width:640px;margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink) !important;text-decoration:none !important;font-size:15px;line-height:1.35}
+.res:hover{border-color:var(--or)}
+.res svg{flex:none;width:26px;height:26px;fill:color-mix(in srgb,var(--or) 18%,transparent);stroke:var(--orink);stroke-width:1.6;stroke-linejoin:round}
+.res span{flex:1}
+.res b{display:block;font-weight:700}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res i{font-style:normal;color:var(--orink);font-weight:700}
+.res-row{display:flex;flex-wrap:wrap;gap:0 14px}
+.res-row .res{flex:1 1 300px}
 /* Nhóm 7: nút góc trái + hộp giới thiệu nhóm */
 .brand{font:inherit;font-weight:800;white-space:nowrap;flex:none;color:var(--ink);background:none;border:0;padding:6px 10px;margin-left:-10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .brand::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.55}
@@ -445,6 +456,7 @@ table.ra th small,table.ra td small{font-weight:500;color:var(--mute)}
       <li>
         <h3>Tạo thư mục trên Drive</h3>
         <p>Mỗi bước lưu kết quả vào đúng thư mục để người làm bước sau biết lấy ở đâu.</p>
+        <div class="res-row"><a class="res" href="https://drive.google.com/drive/folders/1h4BuCr9t-jsvDHMvN1FOrWK2rve9hhf8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Thư mục “Chuẩn bị dữ liệu” trên Drive</b><small>Sản phẩm website, Shopee, dữ liệu thương hiệu, kit Nhân viên design, 10 template bài</small></span><i aria-hidden="true">↗</i></a><a class="res" href="https://drive.google.com/drive/folders/140_TTQWMWiXPTvvBWHvnqzW8rl2wyEbT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Thư mục “workflow-content” trên Drive</b><small>Đầu ra kiểm thử (bộ v03: 8 bài, 19 ảnh, phiếu) và so sánh</small></span><i aria-hidden="true">↗</i></a></div>
         <div class="folders">
           <div><b>10_DuLieuSach</b>Bảng sản phẩm chuẩn, báo cáo đối chiếu (bước 1)</div>
           <div><b>20_ChienLuoc</b>Research, chiến lược, brief, lịch đăng, phiếu ấn phẩm (bước 2–4)</div>
@@ -1001,6 +1013,7 @@ Sau khi đăng, đây là các bình luận (đã bỏ tên người viết): [d
   <div class="wrap">
     <h2>Kết quả: 5 bài, 5 ảnh, 3 video</h2>
     <p class="lead mute">Ấn phẩm làm theo đúng quy trình: chọn dạng bài B, format ảnh T, mẫu video V; lấy số từ bảng sản phẩm; tự rà 8 tiêu chí. Tất cả đang ở trạng thái CHỜ DUYỆT hoặc chờ quay, chưa đăng. Chỉ người duyệt mới chuyển READY.</p>
+    <div class="res-row"><a class="res" href="https://drive.google.com/drive/folders/140_TTQWMWiXPTvvBWHvnqzW8rl2wyEbT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Thư mục “workflow-content” trên Drive</b><small>Đầu ra kiểm thử (bộ v03: 8 bài, 19 ảnh, phiếu) và so sánh</small></span><i aria-hidden="true">↗</i></a><a class="res" href="https://drive.google.com/drive/folders/1h4BuCr9t-jsvDHMvN1FOrWK2rve9hhf8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Thư mục “Chuẩn bị dữ liệu” trên Drive</b><small>Sản phẩm website, Shopee, dữ liệu thương hiệu, kit Nhân viên design, 10 template bài</small></span><i aria-hidden="true">↗</i></a></div>
     <div class="kv"><div><b>Bảng sản phẩm</b><span>01_DU_LIEU.md của case: giá, quy cách, câu bắt buộc</span></div><div><b>Ảnh listing Shopee Mall Teemoon</b><span>Shopee/…: bao bì P01 ghi khoảng 55°C, giữ ấm đến 8 tiếng; ảnh Hộp quà 1</span></div><div><b>Đánh giá Shopee</b><span>tong_hop_danh_gia_shopee.csv: 819 đánh giá, lấy 1 câu cho V10</span></div><div><b>Ảnh bao bì</b><span>P06: ảnh tách nền từ Drive. P01, P03: mockup 3D theo bao bì thật (thư mục brand guideline)</span></div><div><b>Nền AI trong kit</b><span>Warm_Lifestyle_Portrait, New_Year_Satin_Gold: gắn nhãn AI trên ảnh</span></div><div><b>Nhận diện</b><span>Logo SVG, Be Vietnam Pro, cam #F36E26, navy #192A56, kem #FFF6EE</span></div></div>
     <p class="note">Ảnh ghép từ tài sản gốc theo bố cục của kit, dựng bằng HTML thay cho bước ghép thủ công. Video là animatic: khung hình, chữ, thời lượng đúng kịch bản; ô nét đứt là cảnh cần quay thật.</p>
 
