@@ -419,7 +419,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
         <p style="margin-top:4px">7 SKU, mỗi SKU có giá, quy cách, câu bắt buộc và trạng thái khẳng định. Kèm <b>6 chỗ phải xử lý trước khi viết</b>: mã mẫu bài trùng với mã format ảnh; mẫu bài có từ cấm (“giảm đau”, “ấm sâu”, “100%”); thông số mới chưa xác minh; mẫu minigame là khuyến mại có giải; một video cũ dán miếng nhiệt thẳng lên da; giá đai lưng lệch giữa file và Shopee.</p>
       </div>
     </div>
-    <p class="note">Ảnh gốc, video và số liệu nội bộ để trên Drive, không đưa lên repo công khai.</p>
+    <p class="note">Repo GitHub chỉ chứa quy trình, câu lệnh, mẫu và quy tắc. Dữ liệu đầu vào (ảnh gốc, kit thiết kế, đánh giá Shopee) để trên Drive và chia sẻ qua link để người xem đối chiếu.</p>
   </div>
 </section>
 
@@ -477,12 +477,12 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
         <tr><td>Claude Haiku 5.5</td><td>Bước 1, 8, 9</td><td>Đọc nhiều file, đối chiếu, rà theo checklist. Nhanh, rẻ, kết quả ổn định giữa các lần chạy.</td></tr>
         <tr><td>Claude Opus 5.5</td><td>Bước 2–4, 7</td><td>Việc cần suy luận nhiều bước: chốt chiến lược, viết brief, kịch bản video nhiều cảnh.</td></tr>
         <tr><td>Claude Sonnet 5.5</td><td>Bước 5</td><td>Viết tiếng Việt tự nhiên theo mẫu, số lượng nhiều.</td></tr>
-        <tr><td>ChatGPT Astra 6.3 + kit design v2.0</td><td>Bước 6</td><td>Tạo nền, gợi ý bố cục ảnh. Kit design của thương hiệu đã nằm sẵn trong Project ChatGPT.</td></tr>
+        <tr><td>ChatGPT Astra 6.3</td><td>Bước 6</td><td>Tạo nền, gợi ý bố cục ảnh trong Project “Teemoon · Làm ảnh”, dùng skill teemoon-image và kit design của thương hiệu.</td></tr>
         <tr><td>Google Drive</td><td>Mọi bước</td><td>Kho dữ liệu, ảnh gốc, bản nháp, bản đã duyệt. Mỗi bước một thư mục, chỉ người duyệt ghi vào thư mục đã duyệt.</td></tr>
         <tr><td>GitHub + Claude Code (CLI)</td><td>Quy trình</td><td>Lưu quy trình, câu lệnh, skill dạng file chữ; sửa và theo dõi thay đổi bằng dòng lệnh.</td></tr>
       </tbody>
     </table></div>
-    <p class="note">6 Project AI: Dữ liệu · Chiến lược · Viết bài · Social Content + Design · Video · Duyệt &amp; đăng. Tách theo vai trò để mỗi AI chỉ đọc tài liệu và quy tắc của việc mình, câu lệnh ngắn hơn, ít nhầm hơn.</p>
+    <p class="note">6 Project AI: Dữ liệu · Chiến lược · Viết bài · Làm ảnh · Video · Duyệt &amp; đăng. Tách theo vai trò để mỗi AI chỉ đọc tài liệu và quy tắc của việc mình, câu lệnh ngắn hơn, ít nhầm hơn.</p>
   </div>
 </section>
 
@@ -494,14 +494,14 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     <div class="g4" style="margin-top:22px">
       <div class="c"><div class="num">9</div>bước, từ dữ liệu đến bài đăng</div>
       <div class="c"><div class="num">6</div>Project AI theo vai trò</div>
-      <div class="c"><div class="num">34</div>mẫu: 12 dạng bài, 12 format ảnh, 10 video</div>
-      <div class="c"><div class="num">3</div>skill: viết bài, làm ảnh, làm video</div>
+      <div class="c"><div class="num">43</div>template: 12 bài, 12 ảnh, 10 video, 9 kiểu dựng video</div>
+      <div class="c"><div class="num">4</div>skill: viết bài, làm ảnh, làm video, dựng video</div>
     </div>
     <div class="g2">
       <div class="c">
         <h3>Khuôn của mỗi bước</h3>
         <p>Nhận gì · Người làm gì · AI làm gì · Giao gì · Khi nào là xong · Câu lệnh để chạy.</p>
-        <p>Mỗi thư mục vai trò trong repo có đủ 4 file: <code class="f">README</code> cách làm, <code class="f">INSTRUCTION</code> dán vào Project, <code class="f">CAU_LENH</code> câu lệnh từng bước, <code class="f">CHECKLIST</code> tự kiểm trước khi bàn giao.</p>
+        <p>Mỗi thư mục vai trò trong repo có đủ 4 file: <code class="f">README.md</code> cách làm, <code class="f">instruction.md</code> dán vào Project, <code class="f">prompts.md</code> câu lệnh từng bước, <code class="f">checklist.md</code> tự kiểm trước khi bàn giao.</p>
       </div>
       <div class="c">
         <h3>Thứ đi theo mỗi ấn phẩm</h3>
@@ -579,7 +579,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
         <tr><th>Dùng lại lần sau</th><td>Nằm trong đầu người làm.</td><td>Nằm rải rác trong lịch sử chat của từng người.</td><td class="best">Nằm trong repo: người mới cầm lên chạy được, chiến dịch sau chỉ đổi brief và dữ liệu.</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Đánh giá định tính từ case “Bên nàng mùa lạnh”. Số phút, số lần sửa và chi phí cụ thể cho từng cách làm do Team 2 bổ sung khi tổng hợp thử nghiệm.</p>
+    <p class="note">Đánh giá định tính từ case “Bên nàng mùa lạnh”. Số phút, số lần sửa và chi phí cụ thể cho từng cách làm do Team 2 bổ sung khi tổng hợp thử nghiệm. <a href="https://drive.google.com/drive/folders/1qEAG_WaWvNnUVU_v4GhIwOdt5K4lPjbx" target="_blank" rel="noopener">Báo cáo so sánh của Team 2 trên Drive ↗</a></p>
   </div>
 </section>
 
@@ -793,6 +793,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
           <li>Hướng 1 chỉ chấm file PDF xuất ra, không thấy phiên chat, nên không biết AI đã được nạp những gì.</li>
           <li>Không xác định được phiên bản model cụ thể của các bản miễn phí.</li>
           <li>Kiểm thử đo độ bám quy trình, chưa đo thời gian tiết kiệm hay hiệu quả sau đăng.</li>
+          <li>Báo cáo gốc: <a href="https://drive.google.com/drive/folders/1MwTkJk31QkMldnGy7nwMJu4-gTUyXPy3" target="_blank" rel="noopener">thư mục kiểm thử trên Drive ↗</a> (báo cáo 3 AI, báo cáo kiểm thử ảnh Team 3, bộ v03).</li>
         </ul>
       </div>
     </div>
@@ -823,7 +824,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
       <div class="c r">
         <h3><span>✓</span>Làm tốt</h3>
         <ul>
-          <li>Quy trình đủ để người ngoài nhóm cầm lên chạy lại.</li>
+          <li>Quy trình đủ để người ngoài nhóm cầm lên chạy lại: đã kiểm thử với một phiên AI mới (<a href="#kiem-thu-repo">mục 8</a>).</li>
           <li>Bước duyệt bắt được lỗi thật (BNML-06).</li>
           <li>Không bài nào dùng từ cấm; mỗi bài ghi rõ nguồn số liệu bên dưới.</li>
           <li>Phát hiện sớm 6 chỗ cần xử lý trong dữ liệu trước khi viết.</li>
@@ -842,7 +843,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
       <div class="c n">
         <h3><span>−</span>Nhược điểm</h3>
         <ul>
-          <li>Thiết lập ban đầu tốn công: 6 Project, kit, 34 mẫu.</li>
+          <li>Thiết lập ban đầu tốn công: 6 Project, kit, 43 template.</li>
           <li>Đầu ra chỉ tốt bằng dữ liệu đầu vào.</li>
           <li>Ảnh và video có sản phẩm vẫn phải làm tay.</li>
           <li>Nhiều công cụ: tốn phí thuê bao, cần người biết GitHub.</li>
