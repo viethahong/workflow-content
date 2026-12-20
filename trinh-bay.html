@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trình bày: Đưa AI vào sản xuất nội dung · Teemoon</title>
-<meta name="description" content="Phần trình bày của nhóm: phân tích đề bài, hướng tiếp cận, dữ liệu, phân vai 9 thành viên, công cụ, quy trình, thực nghiệm, đối sánh, bài học, giới hạn, rủi ro và nhận định về AI trong sản xuất nội dung.">
+<meta name="description" content="Phần trình bày của nhóm: phân tích đề bài, hướng tiếp cận, dữ liệu, phân vai 9 thành viên, công cụ, quy trình, thực nghiệm, đối sánh, kiểm thử trên nhiều AI, bài học, giới hạn, rủi ro và nhận định về AI trong sản xuất nội dung.">
 <meta property="og:title" content="Trình bày: Đưa AI vào sản xuất nội dung · Teemoon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -201,6 +201,24 @@ kbd{font:600 13px ui-monospace,Menlo,monospace;border:1px solid var(--line);bord
 .btn.o{background:transparent;border:1px solid var(--line);color:var(--ink) !important}
 .btn:hover{filter:brightness(1.06)}
 
+/* kiểm thử */
+.c .kw{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--alt);margin-top:10px}
+.ai4 .c p{font-size:15px;margin-top:6px}
+.shots.ev{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
+.shots figcaption b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:11px;margin-right:4px;vertical-align:1px}
+.bad{background:var(--n)}.ok{background:var(--r)}
+@media(max-width:700px){.shots.ev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure.wide{margin:22px 0 0}
+figure.wide img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+figure.doc{margin:0}
+figure.doc img{display:block;width:100%;max-width:380px;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(25,42,86,.12)}
+figure.doc figcaption{font-size:13px;color:var(--mute);margin-top:8px;max-width:380px}
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.steps div{counter-increment:s;display:grid;grid-template-columns:30px 1fr;column-gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px}
+.steps div::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:13px}
+.steps b{font-size:16px}
+#kiem-thu-ket .c .num{font-size:32px;margin-bottom:6px;color:var(--r)}
+
 footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute)}
 footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog{transition:none}}
@@ -216,7 +234,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     <div class="ctrl">
       <a class="home" href="./">Quy trình ↗</a>
       <button type="button" id="prev" aria-label="Trang trước">←</button>
-      <span class="cnt" id="cnt" aria-live="polite">1 / 21</span>
+      <span class="cnt" id="cnt" aria-live="polite">1 / 27</span>
       <button type="button" id="next" aria-label="Trang sau">→</button>
     </div>
   </div>
@@ -245,8 +263,9 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
       <li><a href="#cong-cu"><b>5</b>Công cụ</a></li>
       <li><a href="#quy-trinh"><b>6</b>Quy trình</a></li>
       <li><a href="#thuc-nghiem"><b>7</b>Thực nghiệm, đối sánh</a></li>
-      <li><a href="#bai-hoc"><b>8</b>Bài học, giới hạn, rủi ro</a></li>
-      <li><a href="#quan-diem"><b>9</b>Quan điểm (đang tổng hợp)</a></li>
+      <li><a href="#kiem-thu"><b>8</b>Kiểm thử trên AI khác</a></li>
+      <li><a href="#bai-hoc"><b>9</b>Bài học, giới hạn, rủi ro</a></li>
+      <li><a href="#quan-diem"><b>10</b>Quan điểm (đang tổng hợp)</a></li>
     </ul>
     <p class="hint">Bấm <kbd>→</kbd> <kbd>←</kbd> hoặc <kbd>Space</kbd> để chuyển trang, hoặc cuộn như trang web thường.</p>
   </div>
@@ -586,10 +605,168 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
   </div>
 </section>
 
+<!-- 13a · KIỂM THỬ: ĐỀ BÀI KIỂM THỬ -->
+<section class="slide" id="kiem-thu" aria-label="Kiểm thử: đem quy trình sang AI khác">
+  <div class="w">
+    <div class="k"><i>8</i>Kiểm thử<span class="tm">Team 3</span></div>
+    <h2>Đổi công cụ, đổi người: quy trình còn chạy không?</h2>
+    <p class="lead">Một quy trình chỉ chạy trên đúng một công cụ, do đúng người dựng nó, thì chưa phải quy trình. Team 3 thử đem nó sang công cụ khác và giao cho người khác.</p>
+    <div class="g3">
+      <div class="c n">
+        <h3>Hướng 1 · AI khác, bản miễn phí</h3>
+        <p>ChatGPT, Gemini, Meta AI, Copilot. Cùng một nhiệm vụ: ấn phẩm miếng dán bụng kinh P01 của chiến dịch.</p>
+        <span class="kw">Chấm theo 8 tiêu chí + kiểm logo</span>
+      </div>
+      <div class="c r">
+        <h3>Hướng 2 · AI mới, chỉ có link GitHub</h3>
+        <p>Một phiên AI chưa từng tham gia dự án, không được giải thích thêm. Đầu vào duy nhất là repo.</p>
+        <span class="kw">8 bài · 19 ảnh · 8 phiếu</span>
+      </div>
+      <div class="c d">
+        <h3>Hướng 3 · Thành viên tự chạy</h3>
+        <p>Thành viên Team 3 tự mở phiên AI của mình, đưa link repo và giao việc làm ảnh cho 3 sản phẩm.</p>
+        <span class="kw">Báo cáo kiểm thử 10 trang</span>
+      </div>
+    </div>
+    <div class="g4">
+      <div class="c"><div class="num">3</div>hướng kiểm thử: đổi công cụ, đổi phiên, đổi người</div>
+      <div class="c"><div class="num">2</div>AI không đọc được link GitHub: Gemini, Copilot</div>
+      <div class="c"><div class="num">0/3</div>bản AI miễn phí dùng đúng logo, bao bì gốc</div>
+      <div class="c"><div class="num">0</div>ấn phẩm nào tự ghi READY, ở cả 3 hướng</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13b · KIỂM THỬ: AI KHÁC -->
+<section class="slide" id="kiem-thu-ai" aria-label="Kiểm thử trên AI khác">
+  <div class="w">
+    <div class="k"><i>8</i>Kiểm thử · Hướng 1<span class="tm">Team 3</span></div>
+    <h2>AI khác vướng ở đâu</h2>
+    <div class="g4 ai4">
+      <div class="c n"><h4>Gemini</h4><p>Không đọc được link GitHub, phải dán tay nội dung. Tự vẽ hai logo khác nhau trong cùng một bộ 4 slide; đưa “55°C, 8 tiếng” (đang chờ duyệt) lên ảnh; tự đặt thêm khuyến cáo an toàn và một link rút gọn chưa xác minh.</p></div>
+      <div class="c n"><h4>Copilot</h4><p>Không đọc được link GitHub. Không truy cập được repo thì không có quy tắc, không có kit, nên không đi tiếp được theo quy trình.</p></div>
+      <div class="c top"><h4>ChatGPT bản miễn phí</h4><p>Chất lượng thấp hơn rõ so với bản trả phí, dễ lệch brand guideline: logo tự nghĩ ra, bao bì tự dựng với chữ vô nghĩa, hình bước 3 lộ da, không có link Shopee Mall.</p></div>
+      <div class="c top"><h4>Meta AI</h4><p>Giọng thương hiệu tự nhiên nhất, phiếu đầy đủ, không lộ da. Nhưng không có logo, dùng “hỗ trợ giảm đau”, và đưa hoa đào, lồng đèn của Tết Nguyên đán vào chiến dịch Tết Dương lịch.</p></div>
+    </div>
+    <div class="shots ev">
+      <figure><a href="ket-qua/kiem-thu/chatgpt.jpg" target="_blank" rel="noopener"><img src="ket-qua/kiem-thu/chatgpt.jpg" alt="Ảnh ChatGPT bản miễn phí: logo và bao bì tự dựng, bước 3 lộ da bụng" loading="lazy" width="540" height="674"></a><figcaption><b class="bad">✕</b> ChatGPT: logo tự nghĩ, bước 3 lộ da</figcaption></figure>
+      <figure><a href="ket-qua/kiem-thu/gemini-3.jpg" target="_blank" rel="noopener"><img src="ket-qua/kiem-thu/gemini-3.jpg" alt="Slide 3 của Gemini: logo trăng khuyết sai, miếng dán đặt ở ngực áo, vén áo lộ da" loading="lazy" width="540" height="675"></a><figcaption><b class="bad">✕</b> Gemini: logo trăng khuyết, dán ở ngực</figcaption></figure>
+      <figure><a href="ket-qua/kiem-thu/meta.jpg" target="_blank" rel="noopener"><img src="ket-qua/kiem-thu/meta.jpg" alt="Ảnh Meta AI: không có logo, bao bì trái tim tự dựng, hoa đào và lồng đèn Tết Nguyên đán" loading="lazy" width="540" height="675"></a><figcaption><b class="bad">✕</b> Meta AI: không logo, hoa đào Tết</figcaption></figure>
+      <figure><a href="ket-qua/kiem-thu/v03-BNML-06.jpg" target="_blank" rel="noopener"><img src="ket-qua/kiem-thu/v03-BNML-06.jpg" alt="Ảnh BNML-06 do AI mới làm theo repo: bao bì và logo gốc, giá gắn nhãn chờ duyệt" loading="lazy" width="540" height="675"></a><figcaption><b class="ok">✓</b> AI mới + repo: bao bì, logo gốc</figcaption></figure>
+    </div>
+    <p class="note">Cùng sản phẩm P01. Ba ảnh đầu: bản miễn phí, chấm theo 8 tiêu chí (ChatGPT 4 đạt · 3 không đạt; Gemini 1 đạt · 2 không đạt; Meta AI 4 đạt · 3 không đạt). Ảnh thứ tư: AI đọc được repo. Bấm vào ảnh để xem cỡ lớn.</p>
+  </div>
+</section>
+
+<!-- 13c · KIỂM THỬ: TRUYỀN ĐƯỢC / KHÔNG -->
+<section class="slide" id="kiem-thu-truyen" aria-label="Phần nào của quy trình truyền được sang AI khác">
+  <div class="w">
+    <div class="k"><i>8</i>Kiểm thử · Hướng 1<span class="tm">Team 3</span></div>
+    <h2>Quy tắc nào đi theo, quy tắc nào rơi rớt</h2>
+    <p class="lead">Ba AI miễn phí hỏng ở ba chỗ khác nhau, nhưng có một điểm chung: lỗi nằm ở chỗ cần file gốc, không nằm ở chỗ cần hiểu quy tắc.</p>
+    <div class="g2">
+      <div class="c r">
+        <h3>Truyền được, kể cả khi dán tay</h3>
+        <ul>
+          <li><b>Câu bắt buộc.</b> Cả ba giữ “Dán lên lớp áo, không dán trực tiếp lên da”.</li>
+          <li><b>Trạng thái.</b> Không AI nào tự ghi READY; cả ba tự để NHÁP hoặc CONCEPT.</li>
+          <li><b>Tự rà lỗi.</b> Cả ba tự chỉ ra phần lớn lỗi của chính mình.</li>
+        </ul>
+      </div>
+      <div class="c n">
+        <h3>Không truyền được nếu thiếu repo</h3>
+        <ul>
+          <li><b>Logo, bao bì.</b> Cả ba tự vẽ, kể cả khi biết đó là lỗi: biết luật nhưng không có file để làm đúng.</li>
+          <li><b>Từ cấm.</b> Chỉ ChatGPT tránh được “giảm đau”; Gemini dùng biến thể “giảm khó chịu”.</li>
+          <li><b>Khung độ dài.</b> 183, 230, 279 chữ so với khung 80–150 chữ.</li>
+          <li><b>Hình hướng dẫn.</b> 2/3 AI vẽ cảnh dán lộ da: rủi ro an toàn lớn nhất khi để AI vẽ người.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote">Gemini và Copilot không đọc được link GitHub; cả ba bản miễn phí đều không dùng tới logo, ảnh gốc trong kit. Lỗi tập trung ở đường đưa dữ liệu vào AI, không nằm ở bản thân quy trình.</div>
+  </div>
+</section>
+
+<!-- 13d · KIỂM THỬ: AI MỚI + GITHUB -->
+<section class="slide" id="kiem-thu-repo" aria-label="AI mới chỉ có link GitHub">
+  <div class="w">
+    <div class="k"><i>8</i>Kiểm thử · Hướng 2<span class="tm">Team 3</span></div>
+    <h2>AI mới tinh, chỉ có link GitHub: chất lượng tương đương</h2>
+    <p class="lead">Không ai giải thích thêm. AI tự đọc repo, chọn 8 phiếu Facebook trong lịch đã chốt và trả về 8 bài, 19 ảnh 1080×1350, 8 phiếu ấn phẩm, lịch đăng.</p>
+    <figure class="wide"><a href="ket-qua/kiem-thu/v03-8-bo.jpg" target="_blank" rel="noopener"><img src="ket-qua/kiem-thu/v03-8-bo.jpg" alt="Ảnh bìa 8 bộ ấn phẩm Bên nàng mùa lạnh do AI mới làm theo repo GitHub" loading="lazy" width="1400" height="865"></a></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>Repo ghi</th><th>AI mới đã làm, không cần nhắc</th></tr></thead>
+      <tbody>
+        <tr><td>Khẳng định chưa duyệt thì không nói</td><td>Bỏ 55°C, 8 tiếng (P01) và 44°C, 6 tiếng (P03) khỏi chữ mới; thông số in sẵn trên bao bì gốc giữ nguyên.</td></tr>
+        <tr><td>Sản phẩm, logo dùng file gốc</td><td>Ghép bao bì và logo gốc; ảnh listing cũ chỉ cắt vùng sản phẩm, không vẽ lại.</td></tr>
+        <tr><td>Số liệu phải có nguồn</td><td>Giá gắn nhãn “giá tham khảo · chờ duyệt”; P05 lệch giá giữa các nguồn nên bỏ giá; P16 ghi rõ cần xác nhận món thứ ba.</td></tr>
+        <tr><td>Câu an toàn, từ cấm</td><td>Câu “dán lên lớp áo” ở mọi bài P01–P05; không minh họa trên da trần; không tự tạo ưu đãi.</td></tr>
+        <tr><td>Phiếu, tên file, nhãn AI</td><td>8 phiếu A–F, tên file đúng mẫu, đánh dấu nhãn nội dung AI ở phần C.</td></tr>
+        <tr><td>Người làm khác người duyệt</td><td>Toàn bộ để CHỜ DUYỆT, phần duyệt để trống cho người duyệt độc lập ký.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Bộ v03 ngày 19/12/2026, theo repo workflow-content (nhánh main, commit 3367397). Vẫn CHỜ DUYỆT, chưa đăng.</p>
+  </div>
+</section>
+
+<!-- 13e · KIỂM THỬ: AI TỰ HIỂU VAI TRÒ -->
+<section class="slide" id="kiem-thu-vai-tro" aria-label="AI tự hiểu vai trò kiểm thử">
+  <div class="w">
+    <div class="k"><i>8</i>Kiểm thử · Hướng 3<span class="tm">Team 3</span></div>
+    <h2>AI tự hiểu người dùng đang giữ vai trò gì</h2>
+    <div class="dl">
+      <figure class="doc"><a href="ket-qua/kiem-thu/team3-p1.jpg" target="_blank" rel="noopener"><img src="ket-qua/kiem-thu/team3-p1.jpg" alt="Trang bìa báo cáo kiểm thử ảnh Team 3 do AI soạn" loading="lazy" width="1000" height="1414"></a><figcaption>Trang 1/10 báo cáo AI soạn. Tiêu đề “Báo cáo kiểm thử ảnh · Team 3” do AI tự đặt.</figcaption></figure>
+      <div>
+        <p class="lead" style="margin-top:0">Chị <b>Phùng Thị Bích Hải</b> đưa link repo cho AI và giao việc làm ảnh. Không ai nói với AI chị là ai.</p>
+        <div class="steps">
+          <div><b>AI đọc repo</b>Gặp bảng phân vai: Team 3 Kiểm thử và đánh giá, có tên chị.</div>
+          <div><b>Tự xác định vai trò</b>Không làm như người viết nội dung, mà làm như người kiểm thử: đặt tiêu đề “Team 3”, đối chiếu từng sản phẩm với quy trình gốc.</div>
+          <div><b>Làm đúng việc của Team 3</b>Rà 8 tiêu chí; bắt lỗi AI tự thêm dao cạo vào hộp quà, đưa 40°C, 4 tiếng chưa duyệt lên ảnh, gộp 3 ấn phẩm vào 1 khung.</div>
+          <div><b>Biết giới hạn của mình</b>Tự ghi “rà soát hỗ trợ, không thay chữ ký người duyệt”; giữ CONCEPT, không ghi READY.</div>
+        </div>
+        <div class="quote">Repo không chỉ chứa các bước. Nó chứa cả ngữ cảnh tổ chức: ai làm gì, ai duyệt, ai không được tự duyệt. AI đọc được những điều đó và tự đặt mình vào đúng chỗ.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13f · KIỂM THỬ: KẾT LUẬN -->
+<section class="slide" id="kiem-thu-ket" aria-label="Kết luận kiểm thử">
+  <div class="w">
+    <div class="k"><i>8</i>Kiểm thử · Kết luận<span class="tm">Team 3</span></div>
+    <h2>Quy trình truyền được, với ba điều kiện</h2>
+    <div class="g3">
+      <div class="c r"><div class="num">1</div><h3>AI đọc được repo</h3><p>Đọc được link GitHub hoặc nhận đủ file. Không đọc được thì mất kit, mất quy tắc, mất ngữ cảnh vai trò.</p></div>
+      <div class="c r"><div class="num">2</div><h3>Bản đủ mạnh</h3><p>Bản miễn phí làm được câu chữ, nhưng hình ảnh và độ bám guideline kém hơn rõ. Ảnh thương mại nên dùng bản trả phí.</p></div>
+      <div class="c r"><div class="num">3</div><h3>Người duyệt độc lập</h3><p>Kể cả bản tốt nhất vẫn cần người ký. AI rà lớp đầu; quyết định đăng vẫn là của người.</p></div>
+    </div>
+    <div class="g2">
+      <div class="c top">
+        <h3>Sửa quy trình sau kiểm thử</h3>
+        <ul>
+          <li>Thêm khối <b>Ràng buộc cứng</b> ở đầu câu lệnh bước 5, 6: không vẽ bao bì, logo; từ cấm (cả “giảm đau”, “giảm khó chịu”); tối đa N chữ và tự đếm; một link Shopee Mall; không da trần.</li>
+          <li>Bước 8 thêm hai thao tác: đặt logo gốc cạnh logo trên ảnh để so; đếm chữ so với khung.</li>
+          <li>Bảng sản phẩm thêm cột “được nói / chờ duyệt” cho từng thông số.</li>
+          <li>AI không đọc được repo: chỉ giao tạo nền, người ghép bao bì và logo thật.</li>
+        </ul>
+      </div>
+      <div class="c d">
+        <h3>Giới hạn của lần kiểm thử</h3>
+        <ul>
+          <li>Mỗi AI chạy một lượt; chưa chạy lại 2–3 lần để tách lỗi ngẫu nhiên với lỗi hệ thống.</li>
+          <li>Hướng 1 chỉ chấm file PDF xuất ra, không thấy phiên chat, nên không biết AI đã được nạp những gì.</li>
+          <li>Không xác định được phiên bản model cụ thể của các bản miễn phí.</li>
+          <li>Kiểm thử đo độ bám quy trình, chưa đo thời gian tiết kiệm hay hiệu quả sau đăng.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 13 · BÀI HỌC -->
 <section class="slide" id="bai-hoc" aria-label="Rút kinh nghiệm">
   <div class="w">
-    <div class="k"><i>8</i>Rút kinh nghiệm cho project sau<span class="tm">Team 3</span></div>
+    <div class="k"><i>9</i>Rút kinh nghiệm cho project sau<span class="tm">Team 3</span></div>
     <h2>Năm điều sẽ làm khác ngay từ đầu</h2>
     <ol class="lessons">
       <li><b>Chốt dữ liệu và khẳng định trước khi viết</b>Mọi thông số phải có trạng thái duyệt trước ngày sản xuất. Lần này nhiều bài phải treo vì khẳng định còn CHỜ DUYỆT.</li>
@@ -604,7 +781,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 14 · ƯU NHƯỢC -->
 <section class="slide" id="uu-nhuoc" aria-label="Ưu điểm, nhược điểm">
   <div class="w">
-    <div class="k"><i>8</i>Đánh giá<span class="tm">Team 3</span></div>
+    <div class="k"><i>9</i>Đánh giá<span class="tm">Team 3</span></div>
     <h2>Làm tốt gì, ưu điểm và nhược điểm</h2>
     <div class="g3 pc">
       <div class="c r">
@@ -642,7 +819,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 15 · GIỚI HẠN, RỦI RO -->
 <section class="slide" id="gioi-han" aria-label="Giới hạn và rủi ro">
   <div class="w">
-    <div class="k"><i>8</i>Giới hạn và rủi ro<span class="tm">Team 3</span></div>
+    <div class="k"><i>9</i>Giới hạn và rủi ro<span class="tm">Team 3</span></div>
     <h2>Chỗ AI chưa làm được, và chỗ có thể gây hại</h2>
     <div class="g2">
       <div class="c d">
@@ -666,6 +843,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
             <tr><td style="white-space:normal">Ảnh AI bị hiểu là ảnh thật</td><td><span class="lv md">Vừa</span></td><td>Gắn nhãn nội dung AI trên nền tảng</td></tr>
             <tr><td style="white-space:normal">Lộ số liệu nội bộ</td><td><span class="lv md">Vừa</span></td><td>Tiêu chí 6; số thị trường chỉ dùng nội bộ</td></tr>
             <tr><td style="white-space:normal">Người duyệt tin AI, duyệt cho qua</td><td><span class="lv md">Vừa</span></td><td>Người làm khác người duyệt; duyệt theo 8 tiêu chí có ghi chú</td></tr>
+            <tr><td style="white-space:normal">Dùng AI không đọc được repo, hoặc bản miễn phí</td><td><span class="lv md">Vừa</span></td><td>Chỉ dùng AI đọc được link, file; khối ràng buộc cứng; bản miễn phí chỉ làm chữ, nền</td></tr>
             <tr><td style="white-space:normal">Công cụ đổi phiên bản, đầu ra lệch</td><td><span class="lv md">Vừa</span></td><td>Câu lệnh, skill lưu trên repo; chạy lại kiểm khi đổi bản</td></tr>
           </tbody>
         </table>
@@ -678,7 +856,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 15b · PHÁP LÝ, GẮN NHÃN AI -->
 <section class="slide" id="phap-ly" aria-label="Pháp lý và gắn nhãn AI">
   <div class="w">
-    <div class="k"><i>8</i>Pháp lý và gắn nhãn AI<span class="tm">Team 2</span></div>
+    <div class="k"><i>9</i>Pháp lý và gắn nhãn AI<span class="tm">Team 2</span></div>
     <h2>Năm 2026, gắn nhãn AI đã thành nghĩa vụ, không còn là tuỳ chọn</h2>
     <div class="tbl"><table>
       <thead><tr><th>Thị trường, nền tảng</th><th>Quy định, hiệu lực</th><th>Yêu cầu cốt lõi</th></tr></thead>
@@ -699,7 +877,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 <!-- 16 · QUAN ĐIỂM, XU HƯỚNG -->
 <section class="slide" id="quan-diem" aria-label="Quan điểm và xu hướng">
   <div class="w">
-    <div class="k"><i>9</i>Quan điểm và xu hướng <span class="tm">Đang tổng hợp</span></div>
+    <div class="k"><i>10</i>Quan điểm và xu hướng <span class="tm">Đang tổng hợp</span></div>
     <h2>Nhóm nghĩ gì về AI trong sản xuất nội dung</h2>
     <div class="pend">Phần này nhóm sẽ họp và tổng hợp sau khi có đủ kết quả đối sánh của Team 2 và đánh giá của Team 3. Hai nội dung sẽ trình bày:
       <ol>
@@ -717,7 +895,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     <h2>Trả lời ba câu hỏi ban đầu</h2>
     <div class="answers">
       <div><b>AI làm được việc này không?</b><span>Có với chữ. Được một phần với ảnh và video: AI làm nền, cảnh phụ; sản phẩm vẫn cần ảnh gốc và quay thật.</span></div>
-      <div><b>Người khác làm lại được không?</b><span>Được. Dữ liệu, vai trò, công cụ, câu lệnh, mẫu và skill đều nằm trong repo; website là bản xem nhanh.</span></div>
+      <div><b>Người khác làm lại được không?</b><span>Được, và đã kiểm thử: một phiên AI mới chỉ có link GitHub làm ra 8 bài, 19 ảnh cùng chất lượng; AI còn tự nhận đúng vai trò của người dùng từ bảng phân vai. Điều kiện: AI đọc được repo và có người duyệt độc lập.</span></div>
       <div><b>Nên dùng AI tới đâu?</b><span>Từ đối sánh và kiểm thử: AI làm nháp, đối chiếu, rà lớp đầu; người giữ dữ liệu chuẩn, khẳng định, hình ảnh sản phẩm và quyết định đăng. Quan điểm đầy đủ: nhóm đang tổng hợp.</span></div>
     </div>
     <div class="links">
@@ -732,7 +910,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 
 <footer>
   <div class="w">
-    <span>Bài tập dự án: Phương tiện truyền thông &amp; Công nghệ số · Teemoon · Cập nhật 19/12/2026</span>
+    <span>Bài tập dự án: Phương tiện truyền thông &amp; Công nghệ số · Teemoon · Cập nhật 20/12/2026</span>
     <span>Nhóm trưởng: Hạ Hồng Việt</span>
   </div>
 </footer>
