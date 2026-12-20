@@ -32,6 +32,7 @@ code.f{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
 .bar .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:0 max(4vw,16px);height:52px}
 .bar b{font-weight:800;white-space:nowrap}
+.bar .brand{margin-left:-10px}
 .bar .ttl{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .bar .ctrl{display:flex;align-items:center;gap:6px;margin-left:auto}
 .bar .cnt{font-size:14px;font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center;color:var(--mute)}
@@ -223,13 +224,34 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute)}
 footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog{transition:none}}
 @media print{.bar{display:none}.slide{min-height:auto;break-after:page;border:0}html{scroll-snap-type:none}}
+
+/* Nhóm 7: nút góc trái + hộp giới thiệu nhóm */
+.brand{font:inherit;font-weight:800;white-space:nowrap;flex:none;color:var(--ink);background:none;border:0;padding:6px 10px;margin-left:-10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.brand::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.55}
+.brand:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--orink)}
+.tdlg{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 40px);max-height:calc(100svh - 40px);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(12,19,37,.35)}
+.tdlg::backdrop{background:rgba(12,19,37,.55);backdrop-filter:blur(3px)}
+.tdlg-hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.tdlg-k{font-size:13px;font-weight:700;color:var(--orink);margin-bottom:6px}
+.tdlg h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0}
+.tdlg-x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.tdlg-x:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.tdlg-lead{color:var(--mute);margin:10px 0 0;font-size:16px}
+.tdlg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:18px}
+.tdlg-grid>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px}
+.tdlg-grid>div:first-child{border-left:4px solid var(--or)}
+.tdlg-grid .av{width:42px;height:42px;border-radius:50%;background:var(--alt);border:2px solid var(--line);display:grid;place-items:center;color:var(--orink);font-size:14px;font-weight:800}
+.tdlg-grid h4{margin:8px 0 0;font-size:16px}
+.tdlg-grid p{margin:4px 0 0;color:var(--mute);line-height:1.45}
+.tdlg-grid p b{color:var(--ink)}
+.tdlg-ft{margin:16px 0 0;font-size:14px}
 </style>
 </head>
 <body>
 
 <div class="bar">
   <div class="in">
-    <b>Teemoon</b>
+    <button type="button" class="brand" id="team-btn" aria-haspopup="dialog" aria-controls="team-dlg">Nhóm 7</button>
     <span class="ttl">Trình bày: đưa AI vào sản xuất nội dung</span>
     <div class="ctrl">
       <a class="home" href="./">Quy trình ↗</a>
@@ -959,6 +981,25 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
   });
   show(0);
+}
+</script>
+
+<dialog class="tdlg" id="team-dlg" aria-labelledby="team-dlg-t">
+  <div class="tdlg-hd">
+    <div><div class="tdlg-k">Bài tập dự án · Phương tiện truyền thông &amp; Công nghệ số</div><h2 id="team-dlg-t">Nhóm 7 · Nhóm thực hiện</h2></div>
+    <button type="button" class="tdlg-x" data-close aria-label="Đóng">×</button>
+  </div>
+  <p class="tdlg-lead">9 thành viên chia 3 team: xây dựng quy trình, thử nghiệm và đối sánh, kiểm thử và đánh giá.</p>
+  <div class="tdlg-grid"><div><span class="av">HV</span><h4>Hạ Hồng Việt</h4><p><b>Nhóm trưởng</b></p><p>Bao quát và chịu trách nhiệm chung: điều phối 3 team, chốt phạm vi, tổng hợp báo cáo cuối</p></div><div><span class="av">LT</span><h4>Lê Thị Thắm</h4><p><b>Team 1 · Xây dựng quy trình</b></p><p>Dựng 9 bước, 4 vai trò, câu lệnh, mẫu, skill và quy tắc chung</p></div><div><span class="av">HH</span><h4>Hà Thị Thanh Huệ</h4><p><b>Team 1 · Xây dựng quy trình</b></p><p>Dựng 9 bước, 4 vai trò, câu lệnh, mẫu, skill và quy tắc chung</p></div><div><span class="av">NH</span><h4>Nguyễn Huy Hoàng</h4><p><b>Team 1 · Xây dựng quy trình</b></p><p>Dựng 9 bước, 4 vai trò, câu lệnh, mẫu, skill và quy tắc chung</p></div><div><span class="av">HL</span><h4>Hà Thị Diệu Linh</h4><p><b>Team 2 · Thử nghiệm và đối sánh</b></p><p>Làm nội dung khi có và không có quy trình, đưa ra đối sánh</p></div><div><span class="av">CQ</span><h4>Chu Ngọc Quỳnh</h4><p><b>Team 2 · Thử nghiệm và đối sánh</b></p><p>Làm nội dung khi có và không có quy trình, đưa ra đối sánh</p></div><div><span class="av">NA</span><h4>Nguyễn Tiến Anh</h4><p><b>Team 3 · Kiểm thử và đánh giá</b></p><p>Kiểm thử quy trình theo nhiều hướng, đánh giá ưu nhược, giới hạn, rủi ro</p></div><div><span class="av">PH</span><h4>Phùng Thị Bích Hải</h4><p><b>Team 3 · Kiểm thử và đánh giá</b></p><p>Kiểm thử quy trình theo nhiều hướng, đánh giá ưu nhược, giới hạn, rủi ro</p></div><div><span class="av">PQ</span><h4>Phạm Hạnh Quyên</h4><p><b>Team 3 · Kiểm thử và đánh giá</b></p><p>Kiểm thử quy trình theo nhiều hướng, đánh giá ưu nhược, giới hạn, rủi ro</p></div></div>
+  <p class="tdlg-ft"><a href="trinh-bay.html#con-nguoi">Xem phân vai chi tiết trong phần trình bày →</a></p>
+</dialog>
+
+<script>
+{
+  const d=document.getElementById('team-dlg'), b=document.getElementById('team-btn');
+  b.addEventListener('click',()=>d.showModal());
+  d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('[data-close]')) d.close(); });
+  d.querySelectorAll('a[href^="#"],a[href^="trinh-bay.html#"]').forEach(a=>a.addEventListener('click',()=>d.close()));
 }
 </script>
 </body>
