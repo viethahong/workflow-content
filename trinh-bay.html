@@ -268,7 +268,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     <div class="ctrl">
       <a class="home" href="./">Quy trình ↗</a>
       <button type="button" id="prev" aria-label="Trang trước">←</button>
-      <span class="cnt" id="cnt" aria-live="polite">1 / 27</span>
+      <span class="cnt" id="cnt" aria-live="polite">1 / 28</span>
       <button type="button" id="next" aria-label="Trang sau">→</button>
     </div>
   </div>
@@ -299,7 +299,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
       <li><a href="#thuc-nghiem"><b>7</b>Thực nghiệm, đối sánh</a></li>
       <li><a href="#kiem-thu"><b>8</b>Kiểm thử trên AI khác</a></li>
       <li><a href="#bai-hoc"><b>9</b>Bài học, giới hạn, rủi ro</a></li>
-      <li><a href="#quan-diem"><b>10</b>Quan điểm (đang tổng hợp)</a></li>
+      <li><a href="#quan-diem"><b>10</b>Quan điểm, nhận định</a></li>
     </ul>
     <p class="hint">Bấm <kbd>→</kbd> <kbd>←</kbd> hoặc <kbd>Space</kbd> để chuyển trang, hoặc cuộn như trang web thường.</p>
   </div>
@@ -912,15 +912,56 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
 </section>
 
 <!-- 16 · QUAN ĐIỂM, XU HƯỚNG -->
-<section class="slide" id="quan-diem" aria-label="Quan điểm và xu hướng">
+<section class="slide" id="quan-diem" aria-label="Quan điểm và nhận định">
   <div class="w">
-    <div class="k"><i>10</i>Quan điểm và xu hướng <span class="tm">Đang tổng hợp</span></div>
-    <h2>Nhóm nghĩ gì về AI trong sản xuất nội dung</h2>
-    <div class="pend">Phần này nhóm sẽ họp và tổng hợp sau khi có đủ kết quả đối sánh của Team 2 và đánh giá của Team 3. Hai nội dung sẽ trình bày:
-      <ol>
-        <li>Suy nghĩ và nhận định của nhóm khi đưa AI vào quy trình sản xuất nội dung.</li>
-        <li>Phán đoán về xu hướng ứng dụng AI trong những việc nhóm đang thực nghiệm.</li>
-      </ol>
+    <div class="k"><i>10</i>Quan điểm và nhận định<span class="tm">Cả nhóm</span></div>
+    <h2>AI đã đủ thông minh để hiểu quy trình, nhưng không đồng đều</h2>
+    <div class="qs">
+      <div class="c r">
+        <h3>AI hiểu được cả quy trình</h3>
+        <p>Các mô hình hiện nay đủ thông minh để hiểu cả quy trình và biết ở từng bước mình làm được gì. Một phiên AI mới chỉ có link repo vẫn làm đúng cơ chế; AI còn tự nhận ra vai trò của người dùng.</p>
+        <span class="kw">Bằng chứng: <a href="#kiem-thu-repo">mục 8 · Hướng 2, 3</a></span>
+      </div>
+      <div class="c n">
+        <h3>Nhưng không đồng đều</h3>
+        <p>Mức thông minh khác nhau giữa các mô hình, giữa các hãng. Trả phí cũng cho kết quả tốt hơn: bản miễn phí giữ được câu chữ nhưng dễ lệch guideline ở hình ảnh.</p>
+        <span class="kw">Bằng chứng: <a href="#kiem-thu-ai">mục 8 · Hướng 1</a></span>
+      </div>
+      <div class="c top">
+        <h3>Phải thử thật, chấm thật</h3>
+        <p>Muốn dùng AI hiệu quả thì phải đưa AI vào việc thật, rồi đánh giá kết quả nghiêm khắc và chi tiết theo tiêu chí. Chỉ như vậy mới thấy giới hạn của AI nằm ở đâu.</p>
+        <span class="kw">Cách làm: 8 tiêu chí, người duyệt độc lập</span>
+      </div>
+    </div>
+    <div class="boss"><span class="lead-tag" style="margin:0">Chọn công cụ</span><b>Chữ và video dùng Claude, ảnh dùng ChatGPT</b><span class="mute">Theo kinh nghiệm của những người xây quy trình trong nhóm, Claude làm ảnh chưa tốt bằng ChatGPT. Lựa chọn này dựa trên kinh nghiệm của nhóm, không phải phép đo so sánh.</span></div>
+  </div>
+</section>
+
+<!-- 19b · QUAN ĐIỂM (2) -->
+<section class="slide" id="quan-diem-2" aria-label="Viết quy trình cho người khác và AI khác">
+  <div class="w">
+    <div class="k"><i>10</i>Quan điểm và nhận định<span class="tm">Cả nhóm</span></div>
+    <h2>Viết quy trình để người khác, với AI khác, vẫn làm được</h2>
+    <div class="g2">
+      <div class="c d">
+        <h3>Mô tả thật rõ, cho cả người và AI</h3>
+        <p>Người viết quy trình dùng Claude và ChatGPT, nhưng người dùng có thể mang theo AI quen tay của họ: ChatGPT, Gemini, Copilot. Vì vậy nhóm viết kỹ <code class="f">README.md</code> cho người đọc và <code class="f">AGENTS.md</code> cho AI đọc, để AI nào nhận repo cũng biết phải ứng xử thế nào.</p>
+      </div>
+      <div class="c n">
+        <h3>Không phải AI nào cũng đọc được link</h3>
+        <p>AI không phải agent thì thiếu khả năng duyệt web: Gemini, Copilot không xem được GitHub và gặp giới hạn với Google Drive, dù cả hai đã để công khai. Với người dùng các AI này, repo cần cô đọng hơn nữa thành vài file Markdown quan trọng để tải về máy rồi tải lên.</p>
+      </div>
+      <div class="c r">
+        <h3>Human-in-the-loop, chưa tự động hóa toàn bộ</h3>
+        <p>Đây là dự án thử nghiệm hiệu quả của AI trong sản xuất nội dung, nên nhóm chưa hướng tới tự động hóa hết. AI vẫn làm, nhưng người tham gia vào từng bước để thật sự hiểu AI đang làm gì và kiểm soát được quá trình.</p>
+      </div>
+      <div class="c top">
+        <h3>Giới hạn của chính nhóm</h3>
+        <p>Nhóm chưa có cơ hội dùng các mô hình chuyên sâu hơn về ảnh và video đang được nhắc nhiều gần đây, hay các công cụ hỗ trợ AI chỉnh ảnh tốt hơn. Các nhận định trên dựa trên kinh nghiệm cá nhân và kinh nghiệm tập thể của nhóm.</p>
+      </div>
+    </div>
+    <div class="answers">
+      <div><b>Bước tiếp theo nhóm thấy cần</b><span>Gói repo cô đọng cho AI không duyệt được web; thử các mô hình chuyên sâu cho ảnh, video; tự động hóa dần những bước đã chạy ổn, khi đã hiểu rõ AI làm gì ở bước đó.</span></div>
     </div>
   </div>
 </section>
@@ -933,7 +974,7 @@ footer .w{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;
     <div class="answers">
       <div><b>AI làm được việc này không?</b><span>Có với chữ. Được một phần với ảnh và video: AI làm nền, cảnh phụ; sản phẩm vẫn cần ảnh gốc và quay thật.</span></div>
       <div><b>Người khác làm lại được không?</b><span>Được, và đã kiểm thử: một phiên AI mới chỉ có link GitHub làm ra 8 bài, 19 ảnh cùng chất lượng; AI còn tự nhận đúng vai trò của người dùng từ bảng phân vai. Điều kiện: AI đọc được repo và có người duyệt độc lập.</span></div>
-      <div><b>Nên dùng AI tới đâu?</b><span>Từ đối sánh và kiểm thử: AI làm nháp, đối chiếu, rà lớp đầu; người giữ dữ liệu chuẩn, khẳng định, hình ảnh sản phẩm và quyết định đăng. Quan điểm đầy đủ: nhóm đang tổng hợp.</span></div>
+      <div><b>Nên dùng AI tới đâu?</b><span>Từ đối sánh và kiểm thử: AI làm nháp, đối chiếu, rà lớp đầu; người giữ dữ liệu chuẩn, khẳng định, hình ảnh sản phẩm và quyết định đăng. Muốn biết giới hạn thì phải thử thật và chấm nghiêm (<a href="#quan-diem">mục 10</a>).</span></div>
     </div>
     <div class="links">
       <a class="btn" href="./">Xem quy trình đầy đủ</a>
