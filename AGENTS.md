@@ -24,7 +24,7 @@ Bộ quy trình làm nội dung mạng xã hội có ứng dụng AI cho thươn
 | `skills/<tên>/SKILL.md` | 4 skill: `teemoon-copy`, `teemoon-image`, `teemoon-video`, `video-production` | ✅ |
 | `cases/` | Case áp dụng quy trình vào chiến dịch cụ thể | Ví dụ, không phải quy tắc |
 | `dist/` | File `.zip` tải lên từng Project và từng skill | ❌ **Tự sinh, không sửa tay** |
-| `website/index.html` | Trang giới thiệu quy trình | Bản trình bày |
+| `website/` | `index.html` trang quy trình, `trinh-bay.html` phần trình bày (bản chạy ở nhánh `gh-pages`) | Bản trình bày |
 
 ## Thứ tự nguồn khi thông tin mâu thuẫn
 

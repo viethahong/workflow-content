@@ -2,7 +2,11 @@
 
 Bộ quy trình 9 bước, 4 vai trò để một nhóm làm nội dung Facebook, TikTok, Shopee cho thương hiệu Teemoon với Claude và ChatGPT. Mỗi bước có hướng dẫn cho người, Instructions dán vào Project AI, câu lệnh, checklist và mẫu bàn giao.
 
-Bài tập dự án môn Phương tiện truyền thông & Công nghệ số. Cập nhật 18/12/2026. Bản xem nhanh: [website/index.html](website/index.html).
+Bài tập dự án môn Phương tiện truyền thông & Công nghệ số, Nhóm 7. Cập nhật 20/12/2026.
+
+- **Website:** [viethahong.github.io/workflow-content](https://viethahong.github.io/workflow-content/) · **Phần trình bày:** [trinh-bay.html](https://viethahong.github.io/workflow-content/trinh-bay.html) (mã nguồn trong [website/](website/))
+- **Dữ liệu đầu vào trên Drive:** [Chuẩn bị dữ liệu](https://drive.google.com/drive/folders/1h4BuCr9t-jsvDHMvN1FOrWK2rve9hhf8) (sản phẩm, Shopee, dữ liệu thương hiệu, kit Nhân viên design, template)
+- **Đầu ra kiểm thử và so sánh trên Drive:** [workflow-content](https://drive.google.com/drive/folders/140_TTQWMWiXPTvvBWHvnqzW8rl2wyEbT)
 
 > **AI đọc repo này:** bắt đầu ở [AGENTS.md](AGENTS.md).
 
@@ -84,7 +88,7 @@ skills/             4 skill: teemoon-copy, teemoon-image, teemoon-video, video-p
 cases/              Case áp dụng: "Bên nàng mùa lạnh", brief giả định Tết Dương lịch 2027
 dist/               Tự sinh: file .zip tải lên từng Project và từng skill
 scripts/            build.py (sinh dist/), check-links.py (kiểm link)
-website/            Trang giới thiệu quy trình
+website/            index.html (quy trình) và trinh-bay.html (phần trình bày); bản chạy ở nhánh gh-pages
 ```
 
 ## Claude và ChatGPT dùng chung thế nào
@@ -120,7 +124,17 @@ Quy ước đặt tên và các nguyên tắc khác: [AGENTS.md](AGENTS.md#khi-s
 
 [cases/2026-12-ben-nang-mua-lanh](cases/2026-12-ben-nang-mua-lanh/README.md): chạy quy trình cho chiến dịch "Bên nàng mùa lạnh" (22/12/2026 – 31/01/2027). Có brief đã chốt, lịch 17 ấn phẩm, phiếu từng ấn phẩm, bài và kịch bản đợt 1, kết quả rà duyệt mẫu, bảng theo dõi và khung báo cáo.
 
-## Nhóm
+## Kiểm thử
+
+Team 3 đem quy trình sang công cụ và người khác (chi tiết ở [phần trình bày, mục 8](https://viethahong.github.io/workflow-content/trinh-bay.html#kiem-thu); báo cáo gốc trên [Drive](https://drive.google.com/drive/folders/140_TTQWMWiXPTvvBWHvnqzW8rl2wyEbT)):
+
+- **AI khác, bản miễn phí** (ChatGPT, Gemini, Meta AI, Copilot): giữ được câu bắt buộc và trạng thái, nhưng tự vẽ logo, bao bì. Gemini và Copilot không đọc được link GitHub.
+- **Một phiên AI mới, chỉ có link repo:** làm ra 8 bài, 19 ảnh, 8 phiếu đúng cơ chế trong repo, toàn bộ CHỜ DUYỆT.
+- **Thành viên tự chạy:** AI đọc bảng Nhóm bên dưới và tự nhận đúng vai trò kiểm thử của người dùng.
+
+Điều kiện để quy trình chạy được: AI đọc được repo, dùng bản đủ mạnh cho ảnh, và có người duyệt độc lập.
+
+## Nhóm 7
 
 Nhóm trưởng **Hạ Hồng Việt**: bao quát và chịu trách nhiệm chung.
 
